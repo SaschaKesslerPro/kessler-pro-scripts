@@ -26,9 +26,9 @@
   /* ---- i18n (DE/PL/EN) ------------------------------------------------- */
   var LOC = (function(){ var p=kpLP(); return p==='/pl-pl'?'pl':(p==='/en'?'en':'de'); })();
   var STR = {
-    de:{ ph:'Suche nach Tischplatte, Schreibtisch, Eiche \u2026', search:'Suche', clear:'Leeren', remove:'Entfernen', close:'Schlie\u00dfen', recent:'Letzte Suchen', clearHist:'Verlauf l\u00f6schen', popular:'Beliebt', byRoom:'Nach Raum', cats:'Kategorien', best:'Bestseller', hint:'\u2191 \u2193 navigieren \u00b7 \u21b5 alle Treffer \u00b7 ESC schlie\u00dfen', toAllA:'Zu allen', toAllB:'Ergebnissen', hits:'Treffer', products:'Produkte', allBefore:'Alle ', allAfter:' ansehen', noResA:'\u2014 keine Treffer f\u00fcr \u201e', noResB:'\u201c. Versuch ein Material oder Ma\u00df (z.&nbsp;B. \u201eEiche\u201c, \u201e25&nbsp;mm\u201c).' },
-    pl:{ ph:'Szukaj blat\u00f3w, biurek, d\u0119bu \u2026', search:'Szukaj', clear:'Wyczy\u015b\u0107', remove:'Usu\u0144', close:'Zamknij', recent:'Ostatnie wyszukiwania', clearHist:'Wyczy\u015b\u0107 histori\u0119', popular:'Popularne', byRoom:'Wed\u0142ug pomieszczenia', cats:'Kategorie', best:'Bestsellery', hint:'\u2191 \u2193 nawiguj \u00b7 \u21b5 wszystkie wyniki \u00b7 ESC zamknij', toAllA:'Zobacz wszystkie', toAllB:'wynik\u00f3w', hits:'wynik\u00f3w', products:'produkt\u00f3w', allBefore:'Zobacz wszystkie ', allAfter:'', noResA:'\u2014 brak wynik\u00f3w dla \u201e', noResB:'\u201c. Spr\u00f3buj materia\u0142 lub wymiar (np. \u201ed\u0105b\u201c, \u201e25&nbsp;mm\u201c).' },
-    en:{ ph:'Search tabletops, desks, oak \u2026', search:'Search', clear:'Clear', remove:'Remove', close:'Close', recent:'Recent searches', clearHist:'Clear history', popular:'Popular', byRoom:'By room', cats:'Categories', best:'Bestsellers', hint:'\u2191 \u2193 navigate \u00b7 \u21b5 all results \u00b7 ESC close', toAllA:'See all', toAllB:'results', hits:'results', products:'products', allBefore:'View all ', allAfter:'', noResA:'\u2014 no results for \u201c', noResB:'\u201d. Try a material or size (e.g. \u201coak\u201d, \u201c25&nbsp;mm\u201d).' }
+    de:{ ph:'Suche nach Tischplatte, Schreibtisch, Eiche \u2026', search:'Suche', clear:'Leeren', remove:'Entfernen', close:'Schlie\u00dfen', recent:'Letzte Suchen', clearHist:'Verlauf l\u00f6schen', popular:'Beliebt', byRoom:'Nach Raum', cats:'Kategorien', best:'Bestseller', toAllA:'Zu allen', toAllB:'Ergebnissen', hits:'Treffer', products:'Produkte', allBefore:'Alle ', allAfter:' ansehen', noResA:'\u2014 keine Treffer f\u00fcr \u201e', noResB:'\u201c. Versuch ein Material oder Ma\u00df (z.&nbsp;B. \u201eEiche\u201c, \u201e25&nbsp;mm\u201c).' },
+    pl:{ ph:'Szukaj blat\u00f3w, biurek, d\u0119bu \u2026', search:'Szukaj', clear:'Wyczy\u015b\u0107', remove:'Usu\u0144', close:'Zamknij', recent:'Ostatnie wyszukiwania', clearHist:'Wyczy\u015b\u0107 histori\u0119', popular:'Popularne', byRoom:'Wed\u0142ug pomieszczenia', cats:'Kategorie', best:'Bestsellery', toAllA:'Zobacz wszystkie', toAllB:'wynik\u00f3w', hits:'wynik\u00f3w', products:'produkt\u00f3w', allBefore:'Zobacz wszystkie ', allAfter:'', noResA:'\u2014 brak wynik\u00f3w dla \u201e', noResB:'\u201c. Spr\u00f3buj materia\u0142 lub wymiar (np. \u201ed\u0105b\u201c, \u201e25&nbsp;mm\u201c).' },
+    en:{ ph:'Search tabletops, desks, oak \u2026', search:'Search', clear:'Clear', remove:'Remove', close:'Close', recent:'Recent searches', clearHist:'Clear history', popular:'Popular', byRoom:'By room', cats:'Categories', best:'Bestsellers', toAllA:'See all', toAllB:'results', hits:'results', products:'products', allBefore:'View all ', allAfter:'', noResA:'\u2014 no results for \u201c', noResB:'\u201d. Try a material or size (e.g. \u201coak\u201d, \u201c25&nbsp;mm\u201d).' }
   };
   var T = STR[LOC] || STR.de;
   // Suchtext ueber ALLE Sprachvarianten (de + nL.pl + nL.en) -> Matching locale-uebergreifend
@@ -290,8 +290,7 @@
 .kp-catjump .kp-k{margin-left:auto;font-size:12px;color:#6f6a63;font-weight:400}
 .kp-panel mark,.kp-search mark{background:transparent;color:#1E1E1E;font-weight:600}
 .kp-muted{color:#a9a399;font-size:13.5px;padding:8px 0;line-height:1.5}
-.kp-foot{border-top:1px solid #E5E5E5;padding:15px 26px;display:flex;justify-content:space-between;align-items:center}
-.kp-foot .kp-hint{font-size:12px;color:#a9a399}
+.kp-foot{border-top:1px solid #E5E5E5;padding:15px 26px;display:flex;justify-content:flex-end;align-items:center}
 .kp-foot a{color:#1E1E1E;font-weight:500;font-size:14.5px;text-decoration:none;cursor:pointer}
 .kp-foot a .kp-u{border-bottom:1.5px solid #1E1E1E;padding-bottom:1px}
 .kp-stg{animation:kp-rise .26s ease both}
@@ -309,7 +308,6 @@
 .kp-panel--sheet .kp-col{overflow:visible}
 .kp-panel--sheet .kp-c1{border-right:0;border-bottom:0.5px solid #E5E5E5}
 .kp-panel--sheet .kp-c1{display:none}
-.kp-panel--sheet .kp-hint{display:none}
 .kp-panel--sheet .kp-foot{justify-content:center;padding:14px 16px}
 .kp-panel--sheet .kp-foot a{white-space:nowrap}
 /* ---- V2 mobile suggestions / recent / popular (sheet only) ---- */
@@ -356,7 +354,7 @@
       +     '<p class="kp-eyebrow" style="margin-top:26px">' + T.cats + '</p><div class="kp-chips" data-kp-cats></div></div>'
       +   '<div class="kp-col kp-c2"><p class="kp-eyebrow"><span data-kp-plabel>' + T.best + '</span><span class="kp-meta" data-kp-pmeta></span></p><div data-kp-products></div></div>'
       + '</div>'
-      + '<div class="kp-foot"><span class="kp-hint">' + T.hint + '</span>'
+      + '<div class="kp-foot">'
       +   '<a data-kp-all><span class="kp-u">' + T.toAllA + ' <span data-kp-count>0</span> ' + T.toAllB + '</span> →</a></div>';
     var scrim = document.createElement('div'); scrim.className = 'kp-scrim';
     document.body.appendChild(scrim); document.body.appendChild(panel);
