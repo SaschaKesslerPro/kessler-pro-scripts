@@ -92,10 +92,10 @@ const DICHTE = { dekor:0.00070, mpx:0.00068, compact:0.00140, szwal:0.00072 };
    verspricht es der Konfigurator), darueber die Sperrgut-Staffel aus dem Shopify-
    Profil "Dostawa (przesylka niestandardowa)" nach berechnetem Gewicht.
    Ueberschreibbar per Umgebungsvariable VERSAND (gleiche Struktur als JSON). */
-/* Versand fuer Massanfertigungen: Pauschale wie im Shopify-Profil "Massanfertigung
-   (pauschal)" — seit 08.10.2026 29,99 EUR / 124,90 zl (bis 18.11. stand hier noch
-   19,99 / 84,90; Sascha 18.11.: Shopify gilt). Lagerartikel laufen nicht hier,
-   sondern als Cart-Permalink mit Shopifys eigenen Versandregeln. Ueberschreibbar
+/* Versand fuer Massanfertigungen: Pauschale 29,99 EUR / 124,90 zl — wie das Shopify-Profil
+   "Massanfertigung (pauschal)" seit 08.10.2026 (Sascha 18.11.: Shopify gilt; vorher 19,99 / 84,90). Lagerartikel
+   laufen nicht hier, sondern als Cart-Permalink mit Shopifys eigenen Versandregeln.
+   Ueberschreibbar
    per Variable VERSAND, z. B. {"pauschal":{"eur":29.99,"pln":124.90}}. Der Konfigurator
    zeigt denselben Betrag (VERSAND_MASS) unter dem Preis. */
 const VERSAND_STANDARD = {
@@ -542,7 +542,7 @@ export async function warenkorb(body, env, ctx){
     /* Ohne das Versandprofil ginge die Massplatte versandkostenfrei raus — dann lieber kein Warenkorb (Rueckfall: Sofortkauf per Draft Order).
        Reserven haben das Profil schon seit dem Anlegen. */
     /* Ab 150 cm laengster Seite ins Profil "Massanfertigung gross" (49,99) — auch eine
-       Reserve, die noch im 19,99-Profil steckt; Shopify haengt die Variante um. */
+       Reserve, die noch im Pauschal-Profil steckt; Shopify haengt die Variante um. */
     const gross = istGross(S, K, env) && meta.versandprofil_gross;
     if(gross) await SH.versandprofilZuordnen(env, meta.versandprofil_gross, [variante.id]);
     else if(!ausVorrat) await SH.versandprofilZuordnen(env, meta.versandprofil, [variante.id]);

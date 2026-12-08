@@ -18,6 +18,7 @@ import { konfigAusAttributen, konfigAusRoh, konfigZuZeichnung } from './zeichnun
 import { zeichnung } from './zeichnung/zeichnung.js';
 import { dxf } from './zeichnung/dxf.js';
 import { svgZuPdf } from './zeichnung/pdf.js';
+import * as I from './zeichnung/i18n.js';
 import * as SH from './shopify.js';
 import { sendeMail, kundenMail, internMail, freigabeMail, aenderungMail, fristText } from './mail.js';
 
@@ -46,6 +47,10 @@ export function internAn(env){
     if(!gesehen.has(a.toLowerCase())) gesehen.set(a.toLowerCase(), a);
   return gesehen.size ? [...gesehen.values()] : ['shop@kessler-pro.com'];
 }
+/* Antwortadresse der internen Mail (Sascha 23.11.): shop@, nicht mehr der Kunde. Seit die
+   Mail auch an Monika und die Werkstatt geht, wuerde ein "ok, zrobione" sonst beim Kunden
+   landen. Die Kundenadresse steht weiter im Mailtext. */
+const internAntwort = (env) => env.SHOP_MAIL || 'shop@kessler-pro.com';
 const dateiKey = (nummer, name) => `datei:${nummer}:${name}`;
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,64}$/;
@@ -157,7 +162,44 @@ export async function dateienFuerPosition(best, pos, idx, n, spr, freigabe){
     [dateien.svg]: new TextEncoder().encode(svgKunde),
   };
   const kurz = kurzTitel(S, k);
-  return { S, k, dateien, inhalte, kurz, titel: pos.titel, lineItemId: pos.id };
+  const bearb = bearbeitungPl(k);
+  return { S, k, dateien, inhalte, kurz, menge: meta.menge, bearb: bearb.lang, bearbKurz: bearb.kurz, titel: pos.titel, lineItemId: pos.id };
+}
+
+/* Bearbeitung einer Position auf Polnisch, fuer Betreff und Text der internen Mail.
+   Sascha 23.11.: Bohrung (KP-2026-1166) und Eckradius (KP-2026-1159) standen nur in der
+   Zeichnung. Betreff und Mailtext nannten "dekor 25 1200×600", beides wurde uebersehen.
+   lang = Zeilen fuer den Mailtext, kurz = eine Zeile fuer den Betreff. */
+const ECKE_PL = { hl:'tył lewy', hr:'tył prawy', vr:'przód prawy', vl:'przód lewy' };
+export function bearbeitungPl(k){
+  const lang = [], kurz = [];
+  const z = (v) => String(Math.round((+v || 0) * 10) / 10).replace('.', ',');
+  const zaehlen = (arr) => { const m = new Map(); for(const a of arr) m.set(a, (m.get(a) || 0) + 1); return [...m].map(([t, n]) => n > 1 ? `${n} × ${t}` : t); };
+  const aL = [], aK = [];
+  for(const a of k.ausschnitte || []){
+    const lbl = a.label ? I.text(a.label, 'pl') : '';
+    if(a.typ === 'kreis'){ aL.push(/Ø/.test(lbl) ? lbl : `${lbl || 'Wycięcie okrągłe'} Ø ${z(a.d)} mm`); aK.push(`OTWÓR Ø${z(a.d)}`); }
+    else if(a.typ === 'rechteck'){ aL.push(`${lbl || 'Wycięcie'} ${z(a.b)} × ${z(a.h)} mm`); aK.push(`WYCIĘCIE ${z(a.b)}×${z(a.h)}`); }
+    else if(a.typ === 'kanal'){ aL.push('Kanał kablowy'); aK.push('KANAŁ KABLOWY'); }
+    else { aL.push('Wycięcie o dowolnym konturze'); aK.push('WYCIĘCIE KONTUR'); }
+  }
+  lang.push(...zaehlen(aL)); kurz.push(...zaehlen(aK));
+  const ecken = Object.entries(k.eckradien_mm || {}).filter(([, r]) => r > 0);
+  if(ecken.length === 4 && ecken.every(([, r]) => r === ecken[0][1])){ lang.push(`Narożniki R${z(ecken[0][1])}, wszystkie 4`); kurz.push(`4× R${z(ecken[0][1])}`); }
+  else if(ecken.length){ for(const [wo, r] of ecken) lang.push(`Narożnik R${z(r)}: ${ECKE_PL[wo] || wo}`); kurz.push([...new Set(ecken.map(([, r]) => `R${z(r)}`))].join('/')); }
+  if(k.lform){
+    lang.push(`Kształt L: wycięcie ${z(k.lform.aw)} × ${z(k.lform.ah)} mm${k.lform.schraeg ? ', ukośne' : ''}`);
+    if((k.lform.radien || []).some(r => r > 0)){ lang.push('Promienie narożników: według rysunku'); kurz.push('PROMIENIE'); }
+  }
+  if(k.bauch){
+    lang.push(`Wycięcie brzuszne (${k.bauch.welle ? 'fala' : 'trapez'})`); kurz.push('WYC. BRZUSZNE');
+    if((k.bauch.radien || []).some(r => r > 0)){ lang.push('Promienie narożników: według rysunku'); kurz.push('PROMIENIE'); }
+  }
+  if((k.bohrungen || []).length){ lang.push(`Otwory montażowe ${k.bohrungen.length} × Ø ${z(k.bohrungen[0].d)} mm`); kurz.push('OTW. MONT.'); }
+  if(k.kante_abs_farbe && k.kante_abs_farbe !== 'dekor'){ lang.push(`ABS w kolorze: ${I.bez(I.ABS_FARBE, k.kante_abs_farbe, 'pl')}`); kurz.push('ABS KOLOR'); }
+  if(k.kante_lackiert){ lang.push('Krawędź lakierowana'); kurz.push('LAKIER'); }
+  if(k.massband && k.massband.len > 0){ lang.push(`Miarka ${Math.round(k.massband.len / 10)} cm (${k.massband.typ === 'laser' ? 'laserowana' : 'naklejka'})`); kurz.push('MIARKA'); }
+  return { lang, kurz: kurz.join(' + ') };
 }
 function kurzTitel(S, k){
   const m = k.form === 'rund' ? `Ø ${k.durchmesser_mm}` : k.form === 'lform' ? `L ${k.lform.L}×${k.lform.B}` : `${k.laenge_mm}×${k.breite_mm}`;
@@ -198,7 +240,7 @@ export async function bestellungVerarbeiten(best, env, opt = {}){
     catch(err){ auftrag.protokoll.push(`Position ${idx}: Zeichnung fehlgeschlagen — ${err.message}`); continue; }
     if(!e) continue;
     erzeugt.push(e);
-    auftrag.positionen.push({ idx, lineItemId: e.lineItemId, titel: e.titel, kurz: e.kurz, dateien: e.dateien });
+    auftrag.positionen.push({ idx, lineItemId: e.lineItemId, titel: e.titel, kurz: e.kurz, menge: e.menge, bearb: e.bearb, bearbKurz: e.bearbKurz, dateien: e.dateien });
     if(KV){
       for(const [name, daten] of Object.entries(e.inhalte)) await KV.put(dateiKey(nummer, name), daten, { metadata:{ typ: name.split('.').pop() } });
       await KV.delete(dateiKey(nummer, e.dateien.png));   /* altes Bild (erneut) verwerfen */
@@ -225,7 +267,7 @@ export async function bestellungVerarbeiten(best, env, opt = {}){
   // Mails
   const anhaenge = erzeugt.flatMap(e => Object.entries(e.inhalte).filter(([n]) => !n.endsWith('.svg')).map(([name, daten]) => ({ name, daten })));
   const intern = internMail(auftrag, urls, 'neu');
-  const ri = await sendeMail(env, { an: internAn(env), betreff: intern.betreff, html: intern.html, anhaenge, antwortAn: auftrag.email || undefined });
+  const ri = await sendeMail(env, { an: internAn(env), betreff: intern.betreff, html: intern.html, anhaenge, antwortAn: internAntwort(env) });
   auftrag.protokoll.push(`Mail intern: ${JSON.stringify(ri)}`);
   if(auftrag.email){
     const km = kundenMail(auftrag, spr, urls);
@@ -306,6 +348,9 @@ export async function freigabeSetzen(env, auftrag, aktion, daten = {}){
         const e = await dateienFuerPosition(best, pos, idx, mitKonfig.length, spr, auftrag.freigabe);
         if(!e) continue;
         erzeugt.push(e);
+        /* Auftraege von vor dem 23.11. tragen Menge und Bearbeitung noch nicht: nachziehen */
+        const ap = (auftrag.positionen || []).find(x => x.idx === idx);
+        if(ap){ ap.menge = e.menge; ap.bearb = e.bearb; ap.bearbKurz = e.bearbKurz; }
         if(KV){
           for(const [name, d] of Object.entries(e.inhalte)) await KV.put(dateiKey(auftrag.nummer, name), d, { metadata:{ typ: name.split('.').pop() } });
           await KV.delete(dateiKey(auftrag.nummer, e.dateien.png));   /* Bild traegt den Freigabestand -> neu rendern */
@@ -330,7 +375,7 @@ export async function freigabeSetzen(env, auftrag, aktion, daten = {}){
 
   const anhaenge = erzeugt.flatMap(e => Object.entries(e.inhalte).filter(([n]) => !n.endsWith('.svg')).map(([name, d]) => ({ name, daten: d })));
   const im = internMail(auftrag, urls, aktion === 'ok' ? 'freigegeben' : aktion);
-  auftrag.protokoll.push(`Mail intern (${aktion}): ${JSON.stringify(await sendeMail(env, { an: internAn(env), betreff: im.betreff, html: im.html, anhaenge, antwortAn: auftrag.email || undefined }))}`);
+  auftrag.protokoll.push(`Mail intern (${aktion}): ${JSON.stringify(await sendeMail(env, { an: internAn(env), betreff: im.betreff, html: im.html, anhaenge, antwortAn: internAntwort(env) }))}`);
   if(auftrag.email && aktion !== 'auto'){
     const km = aktion === 'aenderung' ? aenderungMail(auftrag, spr) : freigabeMail(auftrag, spr, urls);
     const kundenAnh = aktion === 'aenderung' ? [] : erzeugt.map(e => ({ name: e.dateien.kunde_pdf, daten: e.inhalte[e.dateien.kunde_pdf] }));

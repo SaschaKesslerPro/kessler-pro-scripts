@@ -633,6 +633,10 @@ export function zeichnung(k, sprache) {
   s += massV(ky, ky + kh, lx + kb + 8, mm(k.staerke_mm), { von: lx + kb, size: 2.7 });
   s += txt(lx, ky - 2.5, t('kantenansicht'), { size: 2.8, bold: true });
 
+  /* --- Endkontrolle, nur Werkstattexemplar (Sascha 23.11.): eine zweite Person prueft
+     die Platte vor dem Verpacken gegen diese Zeichnung und unterschreibt hier. */
+  if (k.exemplar === 'produktion') s += kontrollfeld(lx, ky - 7, SPALTE - 4);
+
   // --- Tabelle der Bearbeitungen + Hinweise: unten links neben dem Schriftfeld
   const tx0 = BLATT.rand + 2, ty0 = BLATT.h - BLATT.rand - SCHRIFTFELD.h + 2.5;
   const tb0 = BLATT.b - 2 * BLATT.rand - SCHRIFTFELD.b - 6;
@@ -674,6 +678,31 @@ export function zeichnung(k, sprache) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${BLATT.b}mm" height="${BLATT.h}mm" `
        + `viewBox="0 0 ${BLATT.b} ${BLATT.h}">${s}</svg>`;
+}
+
+/** Feld "Endkontrolle" in der Randspalte: Liste zum Abhaken, Datum, Unterschrift.
+    Unten buendig an yUnten, damit es nie in die Kantenansicht laeuft. */
+function kontrollfeld(x, yUnten, b) {
+  const punkte = t('kontrolle_punkte');
+  const zh = 4.0, h = 9.5 + punkte.length * zh + 13 + 5;
+  const y = yUnten - h;
+  let s = `<rect x="${n(x)}" y="${n(y)}" width="${n(b)}" height="${n(h)}" fill="#ffffff" stroke="${F.linie}" stroke-width="0.35"/>`;
+  s += txt(x + 2, y + 4.6, t('kontrolle_titel'), { size: 2.9, bold: true });
+  s += txt(x + 2, y + 7.9, t('kontrolle_wer'), { size: 2.2, fill: F.grau });
+  let yy = y + 12.6;
+  for (const p of punkte) {
+    s += `<rect x="${n(x + 2)}" y="${n(yy - 2.3)}" width="2.6" height="2.6" fill="#ffffff" stroke="${F.linie}" stroke-width="0.3"/>`;
+    s += txt(x + 6.2, yy, p, { size: 2.5 });
+    yy += zh;
+  }
+  yy += 2.4;
+  for (const l of [t('kontrolle_datum'), t('kontrolle_unterschrift')]) {
+    s += txt(x + 2, yy, l, { size: 2.3, fill: F.grau });
+    s += linie(x + 13, yy + 0.4, x + b - 2, yy + 0.4, { w: 0.25 });
+    yy += 6;
+  }
+  s += txt(x + 2, y + h - 2, t('kontrolle_fuss'), { size: 2.2, bold: true, fill: F.kante });
+  return s;
 }
 
 /** Textzeile einer Bearbeitung fuer die Tabelle — Lage in mm ab hinten links. */

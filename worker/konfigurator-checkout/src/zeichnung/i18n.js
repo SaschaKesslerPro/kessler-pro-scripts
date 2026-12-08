@@ -45,6 +45,9 @@ export const T = {
     maschine: (name) => `Nähmaschine: ${name}`,
     lackiert: 'lackiert (seidenmatt)',
     abs_farbe: 'ABS-Farbe',
+    kontrolle_titel: 'ENDKONTROLLE', kontrolle_wer: 'Prüft eine zweite Person',
+    kontrolle_punkte: ['Dekor und Stärke', 'Maße', 'Ecken und Radien', 'Bohrungen, Ausschnitte', 'Kante', 'Stückzahl, Zubehör'],
+    kontrolle_datum: 'Datum', kontrolle_unterschrift: 'Unterschrift', kontrolle_fuss: 'Ohne Unterschrift nicht verpacken.',
   },
   pl: {
     untertitel: 'Rysunek techniczny — zwolnienie do produkcji',
@@ -83,6 +86,9 @@ export const T = {
     maschine: (name) => `Maszyna: ${name}`,
     lackiert: 'lakierowana (półmat)',
     abs_farbe: 'Kolor ABS',
+    kontrolle_titel: 'KONTROLA KOŃCOWA', kontrolle_wer: 'Sprawdza druga osoba',
+    kontrolle_punkte: ['dekor i grubość', 'wymiary', 'narożniki i promienie', 'otwory i wycięcia', 'obrzeże', 'ilość i akcesoria'],
+    kontrolle_datum: 'Data', kontrolle_unterschrift: 'Podpis', kontrolle_fuss: 'Bez podpisu nie pakować.',
   },
   en: {
     untertitel: 'Technical drawing for production release',
@@ -121,6 +127,9 @@ export const T = {
     maschine: (name) => `Sewing machine: ${name}`,
     lackiert: 'lacquered (satin)',
     abs_farbe: 'ABS colour',
+    kontrolle_titel: 'FINAL CHECK', kontrolle_wer: 'Checked by a second person',
+    kontrolle_punkte: ['decor and thickness', 'dimensions', 'corners and radii', 'holes and cut-outs', 'edge', 'quantity, accessories'],
+    kontrolle_datum: 'Date', kontrolle_unterschrift: 'Signature', kontrolle_fuss: 'Do not pack without signature.',
   },
 };
 

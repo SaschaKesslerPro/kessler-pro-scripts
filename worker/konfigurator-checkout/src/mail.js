@@ -210,21 +210,50 @@ export function kundenMail(auftrag, spr, urls){
   return { betreff: T.kunde_betreff(auftrag.name), html };
 }
 
-/** Interne Mail an shop@ mit allen Dateien und Links. */
+/* Interne Mail, polnischer Teil (Sascha 23.11.): die Mail geht auch an Monika und die
+   Werkstatt. Betreff und Text nennen Status, Stueckzahl und Bearbeitung auf Polnisch,
+   dazu die Regel fuer die Endkontrolle. Wer prueft, steht bewusst nicht drin: das
+   klaert Sascha mit dem Senior. */
+const STATUS_KURZ_PL = { neu:'CZEKA NA KLIENTA', freigegeben:'DO PRODUKCJI', auto:'DO PRODUKCJI', aenderung:'STOP' };
+const STATUS_PL = {
+  neu: (bis) => `Nowe zamówienie na wymiar. <b>Jeszcze nie produkować.</b> Czekamy na potwierdzenie rysunku przez klienta, najpóźniej do ${bis}.`,
+  freigegeben: () => 'Klient potwierdził rysunek. <b>Do produkcji.</b>',
+  auto: () => 'Klient nie odpowiedział w ciągu 72 godzin. Rysunek jest zatwierdzony automatycznie. <b>Do produkcji.</b>',
+  aenderung: () => 'Klient zgłasza zmianę. <b>Wstrzymać produkcję.</b>',
+};
+const KASTEN = (inhalt) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px"><tr><td style="border:1px solid #1E1E1E;border-radius:8px;padding:16px 16px 8px;font-size:14px;line-height:1.5;color:#1E1E1E">${inhalt}</td></tr></table>`;
+export const KONTROLLE_PL = `<p style="margin:0 0 8px;font-size:16px;line-height:1.3;font-weight:700">Kontrola przed pakowaniem (obowiązkowa)</p>
+<ol style="margin:0 0 8px;padding-left:20px">
+<li style="margin:0 0 4px">Blat sprawdza druga osoba, a nie ta, która go wykonała.</li>
+<li style="margin:0 0 4px">Sprawdzamy z rysunkiem warsztatowym z załącznika: dekor, grubość, wymiary, narożniki i promienie, otwory i wycięcia, obrzeże, ilość sztuk, akcesoria.</li>
+<li style="margin:0 0 4px">Osoba sprawdzająca podpisuje wydruk rysunku w polu „Kontrola końcowa”: data i podpis.</li>
+<li style="margin:0 0 4px">Dopiero po podpisie pakujemy. Bez kontroli żaden blat nie wychodzi.</li>
+</ol>
+<p style="margin:0 0 8px;color:#6D6A63">Dotyczy także ponownej wysyłki po reklamacji: zawsze według tego rysunku.</p>`;
+/** Stueckzahl und Bearbeitung einer Position, kurz fuer den Betreff. */
+const posKurz = (p) => `${(p.menge || 1) > 1 ? p.menge + ' szt. ' : ''}${p.kurz}${p.bearbKurz ? ' + ' + p.bearbKurz : ''}`;
+
+/** Interne Mail an shop@, den Senior, Monika und drawings@ mit allen Dateien und Links. */
 export function internMail(auftrag, urls, was){
   const st = { neu: 'Neue Konfigurator-Bestellung — Zeichnungen erzeugt', freigegeben: 'Kunde hat die Maße BESTÄTIGT', aenderung: 'Kunde meldet eine ÄNDERUNG — Fertigung stoppen', auto: 'Auto-Freigabe nach 72 h ohne Antwort' }[was] || was;
   /* Interne Links mit dem internen Token — der Kundenlink liefert Werkstatt-PDF und DXF nicht */
-  const zeilen = auftrag.positionen.map(p => ZEILE(`Position ${p.idx}`, `${esc(p.titel)}<br><a href="${urls.intern(p.dateien.kunde_pdf)}" style="color:#1E1E1E">Kundenzeichnung (PDF)</a> · <a href="${urls.intern(p.dateien.werkstatt_pdf)}" style="color:#1E1E1E">Werkstatt PL (PDF)</a> · <a href="${urls.intern(p.dateien.dxf)}" style="color:#1E1E1E">DXF</a> · <a href="${urls.intern(p.dateien.svg)}" style="color:#1E1E1E">SVG</a>`)).join('')
+  const zeilen = auftrag.positionen.map(p => ZEILE(`Position ${p.idx}`, `${esc(p.titel)}<br><a href="${urls.intern(p.dateien.kunde_pdf)}" style="color:#1E1E1E">Kundenzeichnung (PDF)</a> · <a href="${urls.intern(p.dateien.werkstatt_pdf)}" style="color:#1E1E1E">Werkstatt PL (PDF)</a> · <a href="${urls.intern(p.dateien.dxf)}" style="color:#1E1E1E">DXF</a> · <a href="${urls.intern(p.dateien.svg)}" style="color:#1E1E1E">SVG</a>`)
+      /* aeltere Auftraege ohne Bearbeitungsliste: Zeile weglassen statt Falsches behaupten */
+      + (Array.isArray(p.bearb) ? ZEILE('Ilość · Obróbka', `<b>${p.menge || 1} szt.</b><br>${p.bearb.length ? p.bearb.map(b => `<b>${esc(b)}</b>`).join('<br>') : 'bez dodatkowej obróbki'}`) : '')).join('')
     + ZEILE('Status', `<b>${esc(auftrag.status)}</b>${auftrag.status==='offen' ? ` · Frist ${fristText(auftrag.frist,'de')}` : ''}${auftrag.freigabe ? ` · ${esc(auftrag.freigabe.name||'')} ${esc(auftrag.freigabe.zeit||'')}` : ''}`, true);
+  const statusPl = (STATUS_PL[was] || (() => ''))(fristText(auftrag.frist, 'pl'));
   const html = RAHMEN(
     H1(st)
+    + (statusPl ? P(statusPl, '#1E1E1E', '0 0 16px') : '')
     + P(`Bestellung <b>${esc(auftrag.name)}</b> · ${esc(auftrag.kunde)} · ${esc(auftrag.email)} · Sprache ${auftrag.sprache}${auftrag.test ? ' · <b>TESTBESTELLUNG</b>' : ''}`, '#1E1E1E', '0')
     + TABELLE(zeilen)
     + (auftrag.aenderung ? P(`<b>Änderungswunsch des Kunden:</b><br>${esc(auftrag.aenderung.text).replace(/\n/g,'<br>')}`, '#1E1E1E') : '')
+    + (was === 'aenderung' ? '' : KASTEN(KONTROLLE_PL))
     + KNOEPFE(KNOPF(urls.shopify, 'Bestellung in Shopify', true), KNOPF(urls.uebersicht, 'Alle Dateien (intern)', false), KNOPF(urls.freigabe, 'Freigabe-Seite des Kunden', false))
     + KLEIN('Alle Dateien hängen an. Die Werkstattzeichnung trägt den Freigabestand; nach Bestätigung kommt sie noch einmal aktualisiert. Die Links in dieser Mail sind intern — bitte nicht an Kunden weitergeben.'),
     { sprache:'de', kopf: `Intern &nbsp;·&nbsp; ${was === 'neu' ? 'Zeichnungen' : was === 'aenderung' ? 'Änderung' : 'Freigabe'} &nbsp;·&nbsp; <span style="color:#FFFFFF;font-weight:500">${esc(auftrag.name)}</span>`, titel: `Intern · ${auftrag.name}`, fuss:false });
-  return { betreff: `${was==='neu' ? 'Zeichnungen' : was==='aenderung' ? 'ÄNDERUNG' : 'Freigabe'} ${auftrag.name} · ${auftrag.kunde} · ${auftrag.positionen.map(p=>p.kurz).join(' | ')}`, html };
+  const kopf = was==='neu' ? 'Zeichnungen' : was==='aenderung' ? 'ÄNDERUNG' : 'Freigabe';
+  return { betreff: `${kopf} ${auftrag.name}${STATUS_KURZ_PL[was] ? ` [${STATUS_KURZ_PL[was]}]` : ''} · ${auftrag.kunde} · ${auftrag.positionen.map(posKurz).join(' | ')}`, html };
 }
 
 export function freigabeMail(auftrag, spr, urls){
