@@ -328,6 +328,7 @@ export function zeichnung(k, sprache) {
       s += `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r + 0.9)}" fill="none" stroke="${F.kante}" stroke-width="1.2"/>`;
     }
     s += `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="${F.flaeche}" stroke="${F.linie}" stroke-width="0.5"/>`;
+    if (k.kante_schweiz) s += `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(Math.max(0, r - S(k.kante_schweiz.ruecksprung)))}" fill="none" stroke="${F.linie}" stroke-width="0.3" stroke-dasharray="2 1.2"/>`;
     s += linie(cx - r - 5, cy, cx + r + 5, cy, { c: F.hilfs, w: 0.18, dash: '5 1.2 0.8 1.2' });
     s += linie(cx, cy - r - 5, cx, cy + r + 5, { c: F.hilfs, w: 0.18, dash: '5 1.2 0.8 1.2' });
   } else {
@@ -341,6 +342,13 @@ export function zeichnung(k, sprache) {
       s += `<path d="${pfad}" fill="${F.flaeche}" stroke="${F.linie}" stroke-width="0.5"/>`;
     } else {
       s += `<path d="${pfad}" fill="${F.flaeche}" stroke="${F.linie}" stroke-width="0.5"/>`;
+      /* Schweizer Kante: Umriss der Unterseite als verdeckte Kante (Rechteck = konvex,
+         Einruecken um den Ruecksprung ist exakt; Radien schrumpfen mit) */
+      if (k.kante_schweiz) {
+        const e = k.kante_schweiz.ruecksprung, cxm = B / 2, cym = H / 2;
+        const innen = pts.map((p) => ({ ...p, x: p.x + Math.sign(cxm - p.x) * e, y: p.y + Math.sign(cym - p.y) * e, r: Math.max(0, (p.r || 0) - e) }));
+        s += `<path d="${pfadSVG(verrunden(innen), S, px, py)}" fill="none" stroke="${F.linie}" stroke-width="0.3" stroke-dasharray="2 1.2"/>`;
+      }
     }
 
     // Rechteckausschnitte, die eine Kante beruehren, als echte Aussparung
@@ -626,12 +634,26 @@ export function zeichnung(k, sprache) {
   s += leg.svg;
   const ky = zy + zh - 20;
   const kb = Math.min(S(B), 34), kh = Math.max(S(k.staerke_mm), 1.6);
+  const ks = k.kante_schweiz;
+  if (ks) {
+    /* Schnitt durch die Kante im Massstab 1,25:1 — links abgebrochen, rechts die Plattenkante */
+    const m = 1.25, w = 30, tt = k.staerke_mm * m, v = ks.sichtbar * m, r = ks.ruecksprung * m, xr = lx + w;
+    s += `<path d="M ${n(lx)} ${n(ky)} H ${n(xr)} V ${n(ky + v)} L ${n(xr - r)} ${n(ky + tt)} H ${n(lx)}" fill="${F.flaeche}" stroke="${F.linie}" stroke-width="0.4"/>`;
+    s += linie(lx, ky, lx, ky + tt, { c: F.hilfs, w: 0.25, dash: '1 0.8' });
+    s += massV(ky, ky + v, xr + 4, mm(ks.sichtbar), { von: xr, size: 2.4 });
+    s += massV(ky, ky + tt, xr + 10, mm(k.staerke_mm), { von: xr, size: 2.4 });
+    s += massH(xr - r, xr, ky + tt + 3.5, mm(ks.ruecksprung), { von: ky + tt, size: 2.4 });
+    s += txt(xr - r / 2 + 2.6, ky + v + (tt - v) / 2 + 1.6, `${ks.winkel}°`, { size: 2.4, fill: F.mass });
+    s += txt(lx, ky - 2.5, t('kantenansicht'), { size: 2.8, bold: true });
+    s += txt(lx, ky + tt + 4.6, `M ${SPR === 'en' ? '1.25' : '1,25'}:1`, { size: 2.3, fill: F.grau });
+  } else {
   s += `<rect x="${n(lx)}" y="${n(ky)}" width="${n(kb)}" height="${n(kh)}" fill="${F.flaeche}" stroke="${F.linie}" stroke-width="0.4"/>`;
   const kl = umlaufendCode !== null ? umlaufendCode : kk.links, kr = umlaufendCode !== null ? umlaufendCode : kk.rechts;
   if (I.istBekantet(kl)) s += linie(lx - 0.8, ky, lx - 0.8, ky + kh, { c: F.kante, w: 1.3 });
   if (I.istBekantet(kr)) s += linie(lx + kb + 0.8, ky, lx + kb + 0.8, ky + kh, { c: F.kante, w: 1.3 });
   s += massV(ky, ky + kh, lx + kb + 8, mm(k.staerke_mm), { von: lx + kb, size: 2.7 });
   s += txt(lx, ky - 2.5, t('kantenansicht'), { size: 2.8, bold: true });
+  }
 
   /* --- Endkontrolle, nur Werkstattexemplar (Sascha 23.11.): eine zweite Person prueft
      die Platte vor dem Verpacken gegen diese Zeichnung und unterschreibt hier. */

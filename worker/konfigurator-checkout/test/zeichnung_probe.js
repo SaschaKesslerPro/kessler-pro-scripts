@@ -36,6 +36,9 @@ const faelle = {
     cuts: [{ t: 'k', cx: 100, cy: 40, len: 120, dir: 'laengs', w: 60, dp: 10, seite: 'unten', enden: 'e' },
            { t: 'p', cx: 40, cy: 30, w: 20, h: 16, r: 10, pts: [[-10, -8], [10, -8], [6, 8], [-10, 8]] },
            { t: 'r', cx: 160, cy: 5, w: 30, h: 10, r: 0 }] }, 'de', { exemplar: 'kunde' }],
+  /* 08.12.2026: Schweizer Kante 30°, umlaufend (Compact) */
+  'compact_schweiz_rect': [{ mat: 'compact', dekor: 'weiss', thick: '12', form: 'rect', L: 140, B: 70, edges: ['schweiz', 'schweiz', 'schweiz', 'schweiz'], cornerR: [30, 30, 30, 30], cuts: [] }, 'de', { exemplar: 'produktion' }],
+  'compact_schweiz_rund': [{ mat: 'compact', dekor: 'czarny', thick: '12', form: 'round', D: 90, edges: ['schweiz', 'schweiz', 'schweiz', 'schweiz'], cuts: [] }, 'pl', { exemplar: 'kunde' }],
 };
 
 for (const [name, [S0, spr, extra]] of Object.entries(faelle)) {

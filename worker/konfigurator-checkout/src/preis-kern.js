@@ -64,7 +64,7 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
     dekor:   [['abs','ABS-Kante 2 mm · R2',0,'inklusive','#1E1E1E']],
     mpx:     EDGE_MPX,
     szwal:   EDGE_MPX,
-    compact: [['roh','Geschliffen',0,'serienmäßig','#1E1E1E'],['fase','Gefast 45°',7,'+ 7 €/lfm','#8a6844'],['halbrund','Halbrund',8,'+ 8 €/lfm','#4a7a9b']]
+    compact: [['roh','Geschliffen',0,'serienmäßig','#1E1E1E'],['fase','Gefast 45°',7,'+ 7 €/lfm','#8a6844'],['halbrund','Halbrund',8,'+ 8 €/lfm','#4a7a9b'],['schweiz','Schweizer Kante',14,'+ 14 €/lfm','#6b3fa0']]
   };
 
   const EDGE_ALIAS = { mpx:{fase:'nicht'}, szwal:{fase:'nicht'} };

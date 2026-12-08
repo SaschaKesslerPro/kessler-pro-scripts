@@ -195,3 +195,4 @@ body.preview_open{overflow:hidden}#atelier.preview_expanded .work_preview{positi
   #atelier .flow_next .primary_button{flex:1 1 auto;min-width:0;font-size:12px;padding:11px 12px;white-space:normal;text-align:left;line-height:1.35;gap:8px}
   #atelier .flow_next .primary_button>svg{width:14px;min-width:14px}
 }
+.schweiz_schnitt{margin:16px 0 4px;color:var(--ink)}.schweiz_schnitt svg{display:block;max-width:100%;height:auto}

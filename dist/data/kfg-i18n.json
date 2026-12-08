@@ -1,7 +1,7 @@
 {
  "_meta": {
   "name": "Kessler PRO — Konfigurator, Sprachdatei",
-  "hinweis": "Schluessel ist der exakte deutsche Text. Der Konfigurator laedt die Datei nur bei nicht-deutschen Locales und ersetzt danach die Textknoten unter [data-kfg-root]. Polnisch bitte von Maks gegenlesen lassen — die Eintraege aus v1.16.0 (Naehtischplatte, Kantenprofile, Massband, Maschinen-Ausschnitt) sind noch ungeprueft. Neu in v1.17.0: L-Form (Lage, Schnitt, Winkel, Ecken je Ecke), Massband (Nullpunkt, Laenge), Maschinenmass, Aufschluesselung — Polnisch ebenfalls noch ungeprueft. Neu in v1.17.3: Punkt B der Schraege — Polnisch ungeprueft. Neu in v1.17.9: Maß-Sperre, Datenausfall-Hinweis, 3D/Skizze-Meldungen — Polnisch ungeprueft. v1.18.0: PL-Aufschläge in zł, mobile Preiszeile — Polnisch ungeprueft. v1.18.2: Schräge B→A mit Winkel bei B, A–C gerade — Polnisch ungeprueft. v1.19.0: Bauchausschnitt (A/B/C, Tiefe, zwei Winkel, mittig) — Polnisch ungeprueft. v1.20.0: Bauchausschnitt als Welle (Kosinusmulde) — Polnisch ungeprueft.",
+  "hinweis": "Schluessel ist der exakte deutsche Text. Der Konfigurator laedt die Datei nur bei nicht-deutschen Locales und ersetzt danach die Textknoten unter [data-kfg-root]. Polnisch bitte von Maks gegenlesen lassen — die Eintraege aus v1.16.0 (Naehtischplatte, Kantenprofile, Massband, Maschinen-Ausschnitt) sind noch ungeprueft. Neu in v1.17.0: L-Form (Lage, Schnitt, Winkel, Ecken je Ecke), Massband (Nullpunkt, Laenge), Maschinenmass, Aufschluesselung — Polnisch ebenfalls noch ungeprueft. Neu in v1.17.3: Punkt B der Schraege — Polnisch ungeprueft. Neu in v1.17.9: Maß-Sperre, Datenausfall-Hinweis, 3D/Skizze-Meldungen — Polnisch ungeprueft. v1.18.0: PL-Aufschläge in zł, mobile Preiszeile — Polnisch ungeprueft. v1.18.2: Schräge B→A mit Winkel bei B, A–C gerade — Polnisch ungeprueft. v1.19.0: Bauchausschnitt (A/B/C, Tiefe, zwei Winkel, mittig) — Polnisch ungeprueft. v1.20.0: Bauchausschnitt als Welle (Kosinusmulde) — Polnisch ungeprueft. v1.25.0: Schweizer Kante (Compact) — Polnisch ungeprueft.",
   "sprachen": [
    "pl",
    "en"
@@ -542,7 +542,12 @@
   "Ab Lager · 5 bis 7 Werktage": "Z magazynu · 5 do 7 dni roboczych",
   "Lieferung 5 bis 7 Werktage nach Freigabe": "Dostawa 5 do 7 dni roboczych po zatwierdzeniu",
   "Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet. Ab 150 cm kommt sie per Spedition, die Lieferung dauert 5 bis 7 Werktage.": "Ta wersja jest u nas artykułem magazynowym. Trafia do koszyka sklepu bez produkcji na wymiar; wysyłka jest naliczana przy kasie. Od 150 cm wysyłamy ją spedycją, dostawa trwa 5 do 7 dni roboczych.",
-  "Ab 150 cm liefern wir per Spedition: 5 bis 7 Werktage nach Freigabe.": "Od 150 cm dostarczamy spedycją: 5 do 7 dni roboczych po zatwierdzeniu."
+  "Ab 150 cm liefern wir per Spedition: 5 bis 7 Werktage nach Freigabe.": "Od 150 cm dostarczamy spedycją: 5 do 7 dni roboczych po zatwierdzeniu.",
+  "Schweizer Kante": "Krawędź szwajcarska",
+  "Schweizer Kante gibt es nur umlaufend — Kanten zurückgesetzt": "Krawędź szwajcarska jest dostępna tylko dookoła — krawędzie zresetowane",
+  "Schweizer Kante gibt es nur bei Rechteck und Rund": "Krawędź szwajcarska jest dostępna tylko dla prostokąta i koła",
+  "Kanal endet an der Schweizer Kante — wir prüfen die Ausführung vor der Fertigung": "Kanał kończy się na krawędzi szwajcarskiej — sprawdzimy wykonanie przed produkcją",
+  "Werkstattfoto von unten: Schweizer Kante an einer weißen Compact-Platte. Die Schräge zeigt den schwarzen Kern.": "Zdjęcie z warsztatu od spodu: krawędź szwajcarska na białej płycie kompaktowej. Skos odsłania czarny rdzeń."
  },
  "en": {
   "Ab Lager": "From stock",
@@ -1079,7 +1084,12 @@
   "Ab 150 cm liefern wir per Spedition: 5 bis 7 Werktage nach Freigabe.": "From 150 cm we deliver by freight carrier: 5 to 7 working days after approval.",
   "Nach Österreich ab 120 cm nur per Spedition: 250 € Versand.": "To Austria, plates from 120 cm ship by freight only: €250 shipping.",
   "Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet. Nach Österreich ab 120 cm nur per Spedition: 250 € Versand.": "This version is a stock item. It goes into the shop basket without custom production; shipping is calculated at checkout. To Austria, plates from 120 cm ship by freight only: €250 shipping.",
-  "Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet. Ab 150 cm kommt sie per Spedition, die Lieferung dauert 5 bis 7 Werktage. Nach Österreich ab 120 cm nur per Spedition: 250 € Versand.": "This version is a stock item. It goes into the shop basket without custom production; shipping is calculated at checkout. From 150 cm it ships by freight carrier; delivery takes 5 to 7 working days. To Austria, plates from 120 cm ship by freight only: €250 shipping."
+  "Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet. Ab 150 cm kommt sie per Spedition, die Lieferung dauert 5 bis 7 Werktage. Nach Österreich ab 120 cm nur per Spedition: 250 € Versand.": "This version is a stock item. It goes into the shop basket without custom production; shipping is calculated at checkout. From 150 cm it ships by freight carrier; delivery takes 5 to 7 working days. To Austria, plates from 120 cm ship by freight only: €250 shipping.",
+  "Schweizer Kante": "Swiss edge",
+  "Schweizer Kante gibt es nur umlaufend — Kanten zurückgesetzt": "The Swiss edge is only available all round — edges reset",
+  "Schweizer Kante gibt es nur bei Rechteck und Rund": "The Swiss edge is only available for rectangles and rounds",
+  "Kanal endet an der Schweizer Kante — wir prüfen die Ausführung vor der Fertigung": "The channel ends at the Swiss edge — we check the execution before production",
+  "Werkstattfoto von unten: Schweizer Kante an einer weißen Compact-Platte. Die Schräge zeigt den schwarzen Kern.": "Workshop photo from below: Swiss edge on a white compact top. The bevel shows the black core."
  },
  "muster": {
   "pl": [
@@ -1466,6 +1476,22 @@
    [
     "^zzgl\\. (.+) Versand — Lagerartikel, Betrag wie im Shop$",
     "plus $1 dostawa — artykuł magazynowy, kwota jak w sklepie"
+   ],
+   [
+    "^Oben (\\d+) mm sichtbar, darunter (\\d+)° Schräge, unten (\\d+) mm zurückgesetzt\\. Das Gestell muss innerhalb der Unterseite liegen\\.$",
+    "U góry widoczne $1 mm, poniżej skos $2°, od spodu cofnięte o $3 mm. Stelaż musi mieścić się w obrysie spodu."
+   ],
+   [
+    "^Werkstattfoto von unten: Schweizer Kante an einer weißen Compact-Platte, (.+)\\. Die Schräge zeigt den schwarzen Kern\\.$",
+    "Zdjęcie z warsztatu od spodu: krawędź szwajcarska na białej płycie kompaktowej, $1. Skos odsłania czarny rdzeń."
+   ],
+   [
+    "^Unterseite: (\\d+) mm zurückgesetzt \\(Schweizer Kante\\)$",
+    "Spód: cofnięty o $1 mm (krawędź szwajcarska)"
+   ],
+   [
+    "^Schweizer Kante: Oben bleiben (\\d+) mm sichtbar, darunter läuft eine (\\d+)°-Schräge zur Unterseite\\. Die Platte wirkt dadurch dünner und leichter\\. Die Unterseite ist rundum (\\d+) mm kleiner, das Gestell muss innerhalb liegen\\.$",
+    "Krawędź szwajcarska: u góry widać $1 mm, poniżej biegnie skos $2° do spodu. Blat wygląda przez to na cieńszy i lżejszy. Spód jest dookoła mniejszy o $3 mm, stelaż musi mieścić się w jego obrysie."
    ]
   ],
   "en": [
@@ -1852,6 +1878,22 @@
    [
     "^zzgl\\. (.+) Versand — Lagerartikel, Betrag wie im Shop$",
     "plus $1 shipping — stock item, same amount as in the shop"
+   ],
+   [
+    "^Oben (\\d+) mm sichtbar, darunter (\\d+)° Schräge, unten (\\d+) mm zurückgesetzt\\. Das Gestell muss innerhalb der Unterseite liegen\\.$",
+    "$1 mm visible at the top, a $2° bevel below, set back $3 mm underneath. The frame must sit within the underside."
+   ],
+   [
+    "^Werkstattfoto von unten: Schweizer Kante an einer weißen Compact-Platte, (.+)\\. Die Schräge zeigt den schwarzen Kern\\.$",
+    "Workshop photo from below: Swiss edge on a white compact top, $1. The bevel shows the black core."
+   ],
+   [
+    "^Unterseite: (\\d+) mm zurückgesetzt \\(Schweizer Kante\\)$",
+    "Underside: set back $1 mm (Swiss edge)"
+   ],
+   [
+    "^Schweizer Kante: Oben bleiben (\\d+) mm sichtbar, darunter läuft eine (\\d+)°-Schräge zur Unterseite\\. Die Platte wirkt dadurch dünner und leichter\\. Die Unterseite ist rundum (\\d+) mm kleiner, das Gestell muss innerhalb liegen\\.$",
+    "Swiss edge: $1 mm stays visible at the top, below it a $2° bevel runs to the underside. This makes the top look thinner and lighter. The underside is $3 mm smaller all round, so the frame must sit inside it."
    ]
   ]
  }

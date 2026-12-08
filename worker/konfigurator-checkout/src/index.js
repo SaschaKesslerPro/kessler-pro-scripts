@@ -84,7 +84,7 @@ import { fristText, sendeMail } from './mail.js';
 const REPO = 'SaschaKesslerPro/kessler-pro-scripts';
 const MATERIAL = { dekor:'Möbelplatte', mpx:'Multiplex Birke', compact:'Compact / HPL', szwal:'Nähtischplatte' };
 const ABS_NAME = { weiss:'Weiß', popiel:'Asche Grau', dunkelgrau:'Dunkelgrau', schwarz:'Schwarz', gruen:'Grün', rot:'Rot', gelb:'Gelb', blau:'Blau' };
-const KANTE_NAME = { abs:'ABS-Kante 2 mm', nicht:'nicht gefräst', f45:'gefräst 45°', halbrund:'halbrund', roh:'geschliffen', fase:'gefast 45°' };
+const KANTE_NAME = { abs:'ABS-Kante 2 mm', nicht:'nicht gefräst', f45:'gefräst 45°', halbrund:'halbrund', roh:'geschliffen', fase:'gefast 45°', schweiz:'Schweizer Kante 30°' };
 const LF_POS = { hr:'hinten rechts', hl:'hinten links', vr:'vorne rechts', vl:'vorne links' };
 /* Rohdichte fuer das Versandgewicht, kg je m2 und mm Staerke */
 const DICHTE = { dekor:0.00070, mpx:0.00068, compact:0.00140, szwal:0.00072 };
@@ -352,8 +352,11 @@ function pruefeKonfig(S){
   S.extras = Object.assign({bohr:false,custom:false,lack:false}, S.extras||{});
   S.extras.bohr=!!S.extras.bohr; S.extras.lack=!!S.extras.lack;
   if(S.extras.custom) throw fehler('Eigene Skizze geht nur als Anfrage', 400);
-  const EDGE_OK = ['abs','nicht','f45','fase','halbrund','roh','rund'];
+  const EDGE_OK = ['abs','nicht','f45','fase','halbrund','roh','rund','schweiz'];
   if(!Array.isArray(S.edges)||S.edges.length!==4||!S.edges.every(e=>EDGE_OK.includes(e))) S.edges=['abs','abs','abs','abs'];
+  /* Schweizer Kante: nur Compact, nur umlaufend, nur Rechteck und Rund (wie normEdges im Kern) */
+  if(S.edges.includes('schweiz') && !(S.mat==='compact' && (S.form==='rect'||S.form==='round') && S.edges.every(e=>e==='schweiz')))
+    throw fehler('Schweizer Kante nur umlaufend bei Compact-Rechteck oder -Rund', 400);
   const rad = (a,n) => Array.isArray(a)&&a.length===n ? a.map(v=>{ const x=Math.round(+v||0); return isFinite(x)&&x>=0&&x<=300 ? x : 0; }) : new Array(n).fill(0);
   S.cornerR = rad(S.cornerR,4); S.lfR = rad(S.lfR,5);
   S.edgeR = [3,6,9].includes(+S.edgeR) ? +S.edgeR : 3;

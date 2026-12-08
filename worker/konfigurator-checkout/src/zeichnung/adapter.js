@@ -82,8 +82,19 @@ export function konfigZuZeichnung(S, meta = {}) {
   const hw = (de, pl, en) => { k.hinweise.de.push(de); k.hinweise.pl.push(pl); k.hinweise.en.push(en); };
 
   // Kanten: A=hinten, B=rechts, C=vorne, D=links; Rund und L-Form tragen eine Kante umlaufend
-  if (S.form === 'rect') k.kante = { hinten: S.edges[0], rechts: S.edges[1], vorne: S.edges[2], links: S.edges[3] };
+  /* Schweizer Kante gibt es nur umlaufend (Kern: normEdges) — auch beim Rechteck so ausweisen */
+  const schweiz = S.edges.every((e) => e === 'schweiz');
+  if (S.form === 'rect' && !schweiz) k.kante = { hinten: S.edges[0], rechts: S.edges[1], vorne: S.edges[2], links: S.edges[3] };
   else k.kante = { umlaufend: S.edges[0] };
+  if (schweiz) {
+    /* Oben 4 mm senkrecht, darunter 30° Schraege zur Unterseite (Sascha 08.12.2026) */
+    const sichtbar = 4, winkel = 30, t = +S.thick || 12;
+    const ruecksprung = Math.round((t - sichtbar) / Math.tan(winkel * Math.PI / 180));
+    k.kante_schweiz = { sichtbar, winkel, ruecksprung };
+    hw(`Schweizer Kante umlaufend: oben ${sichtbar} mm senkrecht, darunter ${winkel}° Fase zur Unterseite, Rücksprung ${ruecksprung} mm. Unterseite gestrichelt.`,
+       `Krawędź szwajcarska dookoła: u góry ${sichtbar} mm pionowo, poniżej faza ${winkel}° do spodu, cofnięcie ${ruecksprung} mm. Spód linią przerywaną.`,
+       `Swiss edge all round: ${sichtbar} mm vertical at the top, ${winkel}° chamfer to the underside below, set back ${ruecksprung} mm. Underside dashed.`);
+  }
   if (S.edges.includes('abs')) k.kante_abs_farbe = S.absColor || 'dekor';
   k.kante_lackiert = !!S.extras.lack && S.edges.some((e) => e !== 'abs');
 

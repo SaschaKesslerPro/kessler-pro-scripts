@@ -171,6 +171,7 @@ export const KANTE = {
   fase:     { de: 'gefast 45°',     pl: 'fazowana 45°',      en: 'chamfered 45°' },
   halbrund: { de: 'halbrund',       pl: 'półokrągła',        en: 'half round' },
   roh:      { de: 'geschliffen',    pl: 'szlifowana',        en: 'sanded' },
+  schweiz:  { de: 'Schweizer Kante 30°', pl: 'krawędź szwajcarska 30°', en: 'Swiss edge 30°' },
 };
 
 export const ABS_FARBE = {

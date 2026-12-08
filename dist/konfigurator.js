@@ -19,7 +19,7 @@
   if (window.__KFG_LOADED) return;                      /* Idempotenz-Guard (Bootstrap-Quirk) */
   window.__KFG_LOADED = true;
 
-  var VERSION = '1.24.0';
+  var VERSION = '1.25.0';
   /* Basis-URL aus dem eigenen <script src> ableiten — so zeigen Daten und Bilder
      IMMER auf denselben Commit wie das Script (vorher liefen sie auseinander). */
   /* Auf den Commit gezogen, der am 10.09.2026 live lief — dort liegen Preiskurven,
@@ -231,7 +231,7 @@ function texVorladen(){
     ensureTex(k, function(){ setTimeout(next, 250); });
   })();
 }
-const KANTE = Object.fromEntries(["szwal_21", "schwarz_18", "schwarz_28", "schwarz_40", "szary_18", "kaszmir_18", "kaszmir_28", "kaszmir_36", "sosna-bielona_18", "sosna-bielona_28", "sosna-bielona_36", "ahorn_18", "ahorn_28", "ahorn_36", "buk_18", "buk_20", "buk_28", "buk_40", "sonoma-eiche_18", "sonoma-eiche_28", "sonoma-eiche_36", "eiche-artison_18", "eiche-artison_28", "eiche-artison_36", "weiss_36", "hikora_18", "hikora_36", "mpx_21", "mpx_40", "compact_12", "compact_weiss", "compact_szary", "compact_marmor-weiss", "compact_marmor-schwarz", "compact_czarny", "alaska-weiss_36", "eiche-kamienny_18", "eiche-kamienny_36", "szary_28"].map(k=>[k,ASSET+'kante/'+k+'.webp']));
+const KANTE = Object.fromEntries(["compact_schweiz", "szwal_21", "schwarz_18", "schwarz_28", "schwarz_40", "szary_18", "kaszmir_18", "kaszmir_28", "kaszmir_36", "sosna-bielona_18", "sosna-bielona_28", "sosna-bielona_36", "ahorn_18", "ahorn_28", "ahorn_36", "buk_18", "buk_20", "buk_28", "buk_40", "sonoma-eiche_18", "sonoma-eiche_28", "sonoma-eiche_36", "eiche-artison_18", "eiche-artison_28", "eiche-artison_36", "weiss_36", "hikora_18", "hikora_36", "mpx_21", "mpx_40", "compact_12", "compact_weiss", "compact_szary", "compact_marmor-weiss", "compact_marmor-schwarz", "compact_czarny", "alaska-weiss_36", "eiche-kamienny_18", "eiche-kamienny_36", "szary_28"].map(k=>[k,ASSET+'kante/'+k+'.webp']));
 
 /* ═══════ Preisbasis (Preiswerk 29.08.2026, eingebaut 02.09.2026) ═══════
    Bis v1.16.2 galt ein flacher zl/m2-Satz je Material und Staerke (RATE) —
@@ -423,13 +423,41 @@ const EDGEPROFILES = {
   dekor:   [['abs','ABS-Kante 2 mm · R2',0,'inklusive','#1E1E1E']],
   mpx:     EDGE_MPX,
   szwal:   EDGE_MPX,
-  compact: [['roh','Geschliffen',0,'serienmäßig','#1E1E1E'],['fase','Gefast 45°',7,'+ 7 €/lfm','#8a6844'],['halbrund','Halbrund',8,'+ 8 €/lfm','#4a7a9b']]
+  compact: [['roh','Geschliffen',0,'serienmäßig','#1E1E1E'],['fase','Gefast 45°',7,'+ 7 €/lfm','#8a6844'],['halbrund','Halbrund',8,'+ 8 €/lfm','#4a7a9b'],['schweiz','Schweizer Kante',14,'+ 14 €/lfm','#6b3fa0']]
 };
+/* Schweizer Kante (Compact, Sascha 08.12.2026): oben 4 mm senkrecht, darunter 30° Schraege
+   zur Unterseite, Ruecksprung (12 - 4) / tan 30° = 13,9 ~ 14 mm. Nur umlaufend und nur bei
+   Rechteck und Rund — an Innenecken (L-Form, Bauch) laeuft die Fase nicht sauber aus. */
+const SCHWEIZ = { sichtbar:4, winkel:30, formen:['rect','round'] };
+function schweizRuecksprung(){ const t=+S.thick||12; return Math.round((t-SCHWEIZ.sichtbar)/Math.tan(SCHWEIZ.winkel*Math.PI/180)); }
+function schweizAn(){ return S.mat==='compact' && S.edges[0]==='schweiz'; }
+function schweizText(){ return `Schweizer Kante: Oben bleiben ${SCHWEIZ.sichtbar} mm sichtbar, darunter läuft eine ${SCHWEIZ.winkel}°-Schräge zur Unterseite. Die Platte wirkt dadurch dünner und leichter. Die Unterseite ist rundum ${schweizRuecksprung()} mm kleiner, das Gestell muss innerhalb liegen.`; }
+/* Bemasster Querschnitt fuer die Detailkarte (Massstab 1 mm = 6 px) */
+function schweizSchnittSvg(){
+  const t=+S.thick||12, v=SCHWEIZ.sichtbar, r=schweizRuecksprung(), k=6, X=150, Y=8, H=t*k;
+  return `<svg viewBox="0 0 230 ${H+34}" width="230" height="${H+34}" role="img" aria-label="Querschnitt Schweizer Kante">
+    <path d="M10 ${Y} H${X} V${Y+v*k} L${X-r*k} ${Y+H} H10 Z" fill="#1E1E1E"/>
+    <path d="M10 ${Y} H${X}" stroke="#d9d6cf" stroke-width="3"/>
+    <g stroke="#888" stroke-width="1" fill="none"><path d="M${X+10} ${Y} V${Y+v*k} M${X+6} ${Y} H${X+14} M${X+6} ${Y+v*k} H${X+14}"/><path d="M${X-r*k} ${Y+H+10} H${X} M${X-r*k} ${Y+H+6} V${Y+H+14} M${X} ${Y+H+6} V${Y+H+14}"/></g>
+    <text x="${X+18}" y="${Y+v*k/2+4}" font-size="11" fill="currentColor">${v} mm</text>
+    <text x="${X-r*k/2}" y="${Y+H+26}" font-size="11" text-anchor="middle" fill="currentColor">${r} mm · ${SCHWEIZ.winkel}°</text>
+  </svg>`;
+}
+/* Mini-Querschnitt am Kanten-Chip (Compact) */
+const EDGE_ICON = { roh:'M0 2H24V12H0Z', fase:'M0 2H21L24 5V9L21 12H0Z', halbrund:'M0 2H19A5 5 0 0 1 19 12H0Z', schweiz:'M0 2H24V5.3L12.4 12H0Z' };
+function edgeIcon(id){
+  if(S.mat!=='compact' || !EDGE_ICON[id]) return '';
+  return `<svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="${EDGE_ICON[id]}" fill="currentColor" opacity=".85"/></svg>`;
+}
+function edgeProfiles(){ const l=EDGEPROFILES[S.mat]; return SCHWEIZ.formen.indexOf(S.form)>=0 ? l : l.filter(p=>p[0]!=='schweiz'); }
 /* Alt-Links: 'fase' hiess auf Multiplex die serienmaessige Kante. */
 const EDGE_ALIAS = { mpx:{fase:'nicht'}, szwal:{fase:'nicht'} };
 function normEdges(){
   const ids=EDGEPROFILES[S.mat].map(p=>p[0]), al=EDGE_ALIAS[S.mat]||{};
   S.edges=S.edges.map(e=>{ e=hasOwn(al,e)?al[e]:e; return ids.indexOf(e)>=0?e:ids[0]; });
+  /* Schweizer Kante nur umlaufend und nur bei Rechteck/Rund */
+  if(S.edges.indexOf('schweiz')>=0 && (SCHWEIZ.formen.indexOf(S.form)<0 || !S.edges.every(e=>e==='schweiz')))
+    S.edges=S.edges.map(e=>e==='schweiz'?ids[0]:e);
 }
 /* Massband nur auf Naehtischplatten (Senior 30.07.) */
 const MASSBAND = [['none','Kein Maßband','',0],
@@ -818,6 +846,8 @@ const ABS_LIMITED = ['gruen','rot','gelb','blau'];          /* nur 18 + 25 mm */
    Der Hinweis unter dem Bild sagt das explizit. Multiplex/Compact: Foto passt zur Stärke. */
 const REF_MM = 28;                       /* Archiv-Ordner der 25-mm-Platte */
 function edgePhoto(){
+  /* Schweizer Kante: Werkstattfoto (weisse Compact, 12 mm, Sascha 08.12.2026) */
+  if(S.mat==='compact' && schweizAn()) return {src:KANTE['compact_schweiz'], ref:false, schweiz:true};
   if(S.mat==='compact') return {src:KANTE['compact_'+S.dekor]||KANTE['compact_12'], ref:false};
   if(S.mat!=='dekor') return {src:KANTE[S.mat+'_'+S.thick]||KANTE['mpx_40'], ref:false};
   /* Regelfall: die 28-mm-Archivaufnahme zeigt die 25-mm-Platte (Sascha 26.07.). */
@@ -1111,6 +1141,7 @@ function drawStage(){
     inner+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#00000018"/>`;
     inner+=`<circle class="kfg_edge" data-i="0" cx="${cx}" cy="${cy}" r="${r}" fill="none"
       stroke="${edgeCol(S.edges[0])}" stroke-width="5"><title>Kante: ${edgeLabel(S.edges[0])}</title></circle>`;
+    if(schweizAn()) inner+=`<circle cx="${cx}" cy="${cy}" r="${Math.max(0,r-schweizRuecksprung()/10*sc)}" fill="none" stroke="#1E1E1E" stroke-width="1.2" stroke-dasharray="5 4" opacity=".7"><title>Unterseite: ${schweizRuecksprung()} mm zurückgesetzt (Schweizer Kante)</title></circle>`;
     inner+=dimH(cx-r,cx+r,cy+r+30,'Ø '+S.D+' cm');
   } else if(S.form==='lform'){
     const lg=lfPts();
@@ -1233,6 +1264,11 @@ function drawStage(){
       inner+=`<path class="kfg_edge" data-i="${i}" d="${dd}" fill="none"
         stroke="${edgeCol(S.edges[i])}" stroke-width="5" stroke-linecap="butt"><title>Kante ${'ABCD'[i]}: ${edgeLabel(S.edges[i])}</title></path>`;
     });
+    /* Schweizer Kante: Umriss der Unterseite gestrichelt (Ruecksprung 14 mm) */
+    if(schweizAn()){
+      const ins=schweizRuecksprung()/10*sc;
+      inner+=`<path d="${roundPath(x+ins,y+ins,pw-2*ins,ph-2*ins,R4.map(v=>Math.max(0,v-ins)))}" fill="none" stroke="#1E1E1E" stroke-width="1.2" stroke-dasharray="5 4" opacity=".7"><title>Unterseite: ${schweizRuecksprung()} mm zurückgesetzt (Schweizer Kante)</title></path>`;
+    }
     inner+=dimH(x,x+pw,y+ph+30,d.w+' cm')+dimV(x+pw+30,y,y+ph,d.h+' cm');
     if(cornerCount()>0) inner+=`<text class="dim-text" x="${x+8}" y="${y-10}">Ecken: ${cornerLabel()}</text>`;
     /* Ecken direkt anklickbar — analog zu den Kanten */
@@ -1474,10 +1510,16 @@ function dimV(x,y1,y2,t){const a=dimAb();return `<line class="dim-line" x1="${x}
 
 function cycleEdge(i){
   if(S.draw)return;
-  const order=EDGEPROFILES[S.mat].map(p=>p[0]);
-  const cur=S.form==='round'?S.edges[0]:S.edges[i];
+  const rund=S.form==='round';
+  /* Einzelne Kanten: ohne Schweizer Kante (gibt es nur umlaufend) */
+  const order=edgeProfiles().map(p=>p[0]).filter(id=>rund||id!=='schweiz');
+  const cur=rund?S.edges[0]:S.edges[i];
+  if(!rund && cur==='schweiz'){
+    S.edges=[order[0],order[0],order[0],order[0]]; buildEdgeExtras(); syncEdgeChips();
+    toast('Schweizer Kante gibt es nur umlaufend — Kanten zurückgesetzt'); render(); return;
+  }
   const next=order[(order.indexOf(cur)+1)%order.length];
-  if(S.form==='round') S.edges=[next,next,next,next]; else S.edges[i]=next;
+  if(rund) S.edges=[next,next,next,next]; else S.edges[i]=next;
   syncEdgeChips();
   toast('Kante '+(S.form==='round'?'':('ABCD'[i]+' '))+'→ '+edgeLabel(next));
   render();
@@ -1487,6 +1529,9 @@ function syncEdgeChips(){
   document.querySelectorAll('#edgeChips .kfg_chip').forEach(c=>{
     const an=uniq.length===1&&c.dataset.edge===uniq[0]; c.classList.toggle('is-active',an); c.setAttribute('aria-pressed',an?'true':'false'); });
   $('edgeRadiusBlock').style.display=(S.edges.includes('rund')||S.edges.includes('halbrund'))?'block':'none';
+  /* Schweizer Kante: Erklaerung statt Einzelkanten-Tipp (geht nur umlaufend) */
+  const sn=$('schweizNote'); if(sn){ sn.style.display=schweizAn()?'block':'none'; if(schweizAn()) sn.textContent=schweizText(); }
+  const tip=$('edgeTip'); if(tip) tip.style.display=EDGEPROFILES[S.mat].length>1&&!schweizAn()?'flex':'none';
 }
 
 /* ═══════ Detailansicht (Kanten-Foto) ═══════ */
@@ -1504,7 +1549,8 @@ function drawDetail(){
     <span>${m.name}${S.mat==='mpx'&&S.mpxSurface==='hpl'?' + HPL':''} · ${c.thickName}</span>
     <span>Kante: ${uniq.join(' · ')}${absTxt}</span>
     ${cornerSichtbar()?`<span>Ecken: ${cornerLabel()}</span>`:''}
-    <em>${ph.ref?(ph.mm===25||!ph.mm?`Abbildung zeigt die Kante in 25 mm, unabhängig von der gewählten Stärke. Gefertigt wird in ${c.thickName}.`:`Abbildung zeigt eine ${ph.mm}-mm-Aufnahme dieses Dekors. Für dieses Dekor liegt noch keine 25-mm-Kantenaufnahme vor. Gefertigt wird in ${c.thickName}.`)
+    ${ph.schweiz?`<span class="kfg_schweiz-schnitt">${schweizSchnittSvg()}</span><span>Oben ${SCHWEIZ.sichtbar} mm sichtbar, darunter ${SCHWEIZ.winkel}° Schräge, unten ${schweizRuecksprung()} mm zurückgesetzt. Das Gestell muss innerhalb der Unterseite liegen.</span>`:''}
+    <em>${ph.schweiz?`Werkstattfoto von unten: Schweizer Kante an einer weißen Compact-Platte, ${c.thickName}. Die Schräge zeigt den schwarzen Kern.`:ph.ref?(ph.mm===25||!ph.mm?`Abbildung zeigt die Kante in 25 mm, unabhängig von der gewählten Stärke. Gefertigt wird in ${c.thickName}.`:`Abbildung zeigt eine ${ph.mm}-mm-Aufnahme dieses Dekors. Für dieses Dekor liegt noch keine 25-mm-Kantenaufnahme vor. Gefertigt wird in ${c.thickName}.`)
       :`Kantenfoto ${c.thickName}, Originalaufnahme aus der Fertigung.`}</em>`;
 }
 
@@ -1811,13 +1857,31 @@ function draw3D(){
     if(three.kanal){three.scene.remove(three.kanal);entsorge3D(three.kanal);three.kanal=null;}
     if(three.band){three.scene.remove(three.band);entsorge3D(three.band);three.band=null;}
     const depth=(+S.thick)/100;
-    const geo=new THREE.ExtrudeGeometry(plateShape(),{depth,bevelEnabled:false,curveSegments:48});
+    /* Schweizer Kante: oben nur 4 mm senkrecht, darunter laeuft die Schraege zurueck */
+    const sw=schweizAn(), tTop=sw?SCHWEIZ.sichtbar/100:depth, tSch=depth-tTop;
+    const geo=new THREE.ExtrudeGeometry(plateShape(),{depth:tTop,bevelEnabled:false,curveSegments:48});
+    if(sw) geo.translate(0,0,tSch);
     /* UV-Fix: Deckflächen sauber [0..1] gemappt, Proportionen über max(B,T) — kein Kacheln, kein Zerren */
-    { const d2=dims(), M=Math.max(d2.w,d2.h)/10;
-      const pos=geo.attributes.position, uv=geo.attributes.uv;
+    const uvFix=g=>{ const d2=dims(), M=Math.max(d2.w,d2.h)/10;
+      const pos=g.attributes.position, uv=g.attributes.uv;
       for(let i=0;i<uv.count;i++) uv.setXY(i, pos.getX(i)/M+0.5, pos.getY(i)/M+0.5);
-      uv.needsUpdate=true; }
+      uv.needsUpdate=true; };
+    uvFix(geo);
     geo.rotateX(-Math.PI/2); geo.translate(0,depth,0);
+    /* Unterteil: Fase mit einem Segment = gerade Schraege. Die obere Fase der
+       Extrusion wird in die Deckplatte gelegt und ist damit unsichtbar. */
+    let geoSch=null;
+    if(sw && tSch>0){
+      const rs=schweizRuecksprung()/100;
+      geoSch=new THREE.ExtrudeGeometry(plateShape(),{depth:0.0001,bevelEnabled:true,bevelSegments:1,
+        bevelThickness:tSch,bevelSize:rs,bevelOffset:-rs,curveSegments:48});
+      geoSch.translate(0,0,tSch);
+      const ps=geoSch.attributes.position;
+      for(let i=0;i<ps.count;i++) if(ps.getZ(i)>tSch+0.0002) ps.setZ(i,tSch+tTop/2);
+      ps.needsUpdate=true; geoSch.computeVertexNormals();
+      uvFix(geoSch);
+      geoSch.rotateX(-Math.PI/2); geoSch.translate(0,depth,0);
+    }
     const key=texKey();
     let topMat;
     if(isLack()) topMat=new THREE.MeshStandardMaterial({color:0xdcd9d2,roughness:.5});
@@ -1837,6 +1901,7 @@ function draw3D(){
       sideMat=new THREE.MeshStandardMaterial({color:new THREE.Color(col),roughness:.55});
     }
     three.mesh=new THREE.Mesh(geo,[topMat,sideMat]);
+    if(geoSch) three.mesh.add(new THREE.Mesh(geoSch,[topMat,sideMat]));
     three.scene.add(three.mesh);
     three.kanal=kanal3D(depth);
     if(three.kanal) three.scene.add(three.kanal);
@@ -1943,13 +2008,13 @@ function buildAbs(){
 }
 function buildEdges(){
   normEdges();
-  $('edgeChips').innerHTML=EDGEPROFILES[S.mat].map(p=>
-    `<button class="kfg_chip${S.edges.every(e=>e===p[0])?' is-active':''}" aria-pressed="${S.edges.every(e=>e===p[0])}" data-edge="${p[0]}">${p[1]} <small>${edgeNote(p)}</small></button>`).join('');
+  $('edgeChips').innerHTML=edgeProfiles().map(p=>
+    `<button class="kfg_chip${S.edges.every(e=>e===p[0])?' is-active':''}" aria-pressed="${S.edges.every(e=>e===p[0])}" data-edge="${p[0]}">${edgeIcon(p[0])}${p[1]} <small>${edgeNote(p)}</small></button>`).join('');
   $('edgeChips').querySelectorAll('.kfg_chip').forEach(b=>b.addEventListener('click',()=>{
     const p=b.dataset.edge; S.edges=[p,p,p,p]; buildEdgeExtras(); syncEdgeChips(); render();
   }));
   $('mpxNote').style.display=(S.mat==='mpx'||S.mat==='szwal')?'block':'none';
-  const tip=$('edgeTip'); if(tip) tip.style.display=EDGEPROFILES[S.mat].length>1?'flex':'none';
+  if(!$('schweizNote')){ const n=document.createElement('div'); n.className='kfg_mpx-note'; n.id='schweizNote'; n.style.display='none'; $('mpxNote').after(n); }
   buildEdgeExtras();
   syncEdgeChips();
 }
@@ -2949,7 +3014,9 @@ function setForm(f){
   if(formKonsistent()) toast('Ausschnitte entfernt — bei runden Platten nicht möglich');
   syncFormUI();
   buildCorner();          /* Chips + Radiusfelder an die neue Form anpassen */
-  syncEdgeChips();
+  const vorher=S.edges[0];
+  buildEdges();           /* Schweizer Kante gibt es nur bei Rechteck und Rund */
+  if(vorher==='schweiz' && S.edges[0]!=='schweiz') toast('Schweizer Kante gibt es nur bei Rechteck und Rund');
 }
 /* Rund und L-Form tragen EIN Kantenprofil umlaufend (calc rechnet nur edges[0]) — gemischte
    Kanten aus dem Rechteck blieben vorher stehen und standen so in den Bestelldaten; Rund
@@ -3310,6 +3377,7 @@ function cutWarn(c){
   if(c.t==='k'){
     if(c.dp>maxTiefe()) return 'Tiefer als ' + maxTiefe() + ' mm ist bei ' + S.thick + ' mm Platte nicht möglich';
     if(c.w>200) return 'Breiter als 200 mm bitte anfragen';
+    if(schweizAn()) return 'Kanal endet an der Schweizer Kante — wir prüfen die Ausführung vor der Fertigung';
     return '';
   }
   if(c.t==='p') return '';

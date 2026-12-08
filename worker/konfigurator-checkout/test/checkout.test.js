@@ -166,6 +166,27 @@ for(const [name, konfig] of [['Compact 250x60', { ...L, mat:'compact', thick:'12
 try{ await checkout({ kanal:'eur', konfig:{ ...L, mat:'compact', thick:'12', dekor:'weiss', edges:['roh','roh','roh','roh'], L:250, B:60 } }, env, null); check('checkout Compact 250 abgelehnt', false); }
 catch(e){ check('checkout: Compact 250x60 → 400', e.status===400, e.message); }
 
+/* ⑧c5 Schweizer Kante (Sascha 08.12.2026): Compact, 14 €/lfm, nur umlaufend bei Rechteck und Rund */
+{
+  const CP = { ...L, mat:'compact', thick:'12', dekor:'weiss', form:'rect', L:123, B:61, cuts:[] };
+  const ohne = await warenkorb({ kanal:'eur', konfig:{ ...CP, edges:['roh','roh','roh','roh'] } }, env, null);
+  const mit  = await warenkorb({ kanal:'eur', konfig:{ ...CP, edges:['schweiz','schweiz','schweiz','schweiz'] } }, env, null);
+  const soll = Math.round(14 * 2 * (1.23 + 0.61) * 100) / 100;      /* 51,52 € fuer 3,68 lfm */
+  check('Schweizer Kante Rechteck: + 14 €/lfm umlaufend', Math.abs((mit.preis - ohne.preis) - soll) < 0.6, { ohne:ohne.preis, mit:mit.preis, soll });
+  check('Schweizer Kante: Bezeichnung in den Eigenschaften', mit.attribute.some(a=>/Schweizer Kante 30°/.test(a.value)), mit.attribute.map(a=>a.value));
+  const rd0 = await warenkorb({ kanal:'eur', konfig:{ ...CP, form:'round', D:100, edges:['roh','roh','roh','roh'] } }, env, null);
+  const rd  = await warenkorb({ kanal:'eur', konfig:{ ...CP, form:'round', D:100, edges:['schweiz','schweiz','schweiz','schweiz'] } }, env, null);
+  check('Schweizer Kante Rund Ø100: + 14 €/lfm × Umfang', Math.abs((rd.preis - rd0.preis) - 14 * Math.PI) < 0.6, { ohne:rd0.preis, mit:rd.preis });
+  for(const [name, konfig] of [
+    ['gemischt', { ...CP, edges:['schweiz','roh','roh','roh'] }],
+    ['L-Form', { ...CP, form:'lform', edges:['schweiz','schweiz','schweiz','schweiz'] }],
+    ['Möbelplatte', { ...L, edges:['schweiz','schweiz','schweiz','schweiz'] }],
+  ]){
+    try{ await warenkorb({ kanal:'eur', konfig }, env, null); check('Schweizer Kante '+name+' abgelehnt', false); }
+    catch(e){ check('Schweizer Kante '+name+' → 400', e.status===400 && /Schweizer Kante/.test(e.message), e.message); }
+  }
+}
+
 /* ⑧d Versandprofil abgelehnt (fehlender Scope) → Variante wieder geloescht, Fehler → Browser faellt auf Sofortkauf/Draft zurueck */
 profilAblehnen = true; aufrufe = [];
 try{ await warenkorb({ kanal:'eur', konfig:S }, env, null); check('Profil abgelehnt → Fehler', false); }
