@@ -269,7 +269,9 @@ def main():
                 "PL": {"product-price": raw_pln,       "schema-preis": schema(p), "preis-pln": raw_pln, VK_FIELD: vk_id},
             }
         for loc in ("DE", "PL", "EN"):
-            have = cur[loc].get(iid) or {}
+            if iid not in cur[loc]:
+                continue  # in dieser Locale nicht live (Entwurf o. ae.): PATCH .../live gaebe 409/404
+            have = cur[loc][iid]
             if any((have.get(k) or "") != v for k, v in want[loc].items()):
                 plan[loc].append((iid, want[loc]))
     print("Versandklassen: %s" % ", ".join("%s %d" % kv for kv in sorted(zaehler.items())))
