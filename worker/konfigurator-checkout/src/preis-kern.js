@@ -131,6 +131,17 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
 
   function auf90(v){ return Math.ceil(v - 0.90 - 1e-9) + 0.90; }
 
+  const RUND_AUFPREIS = [[120, 79.99], [100, 49.99], [0, 39.99]];
+
+  const RUND_AUFPREIS_PLN = { 79.99: 339.90, 49.99: 212.90, 39.99: 169.90 };
+
+  function rundAufpreis(D){
+    if(S.form!=='round') return 0;
+    const d=+(D===undefined?S.D:D)||0;
+    const eur=(RUND_AUFPREIS.find(([ab])=>d>=ab)||RUND_AUFPREIS[RUND_AUFPREIS.length-1])[1];
+    return kanal()==='pln' ? RUND_AUFPREIS_PLN[eur] : eur;
+  }
+
   function kurvenDekor(){ return S.mat==='mpx' ? 'sperrholz-natur' : S.dekor; }
 
   function kurvenSchluessel(){
@@ -195,6 +206,8 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
     if(S.mat==='szwal' || (S.mat==='mpx'&&S.mpxSurface==='hpl')){
       const z=HPL_ZUSCHLAG[kanal()]; p=auf90(p + A*((S.dekor==='hikora')?z.hikora:z.std));
     }
+    /* Rund-Aufpreis vor dem Deckel: der Deckel (Lagerpreis) enthaelt ihn ebenfalls. */
+    if(S.form==='round') p=Math.round((p + rundAufpreis())*100)/100;
     const cap=deckel(); if(cap!=null && p>cap) p=cap;
     return p;
   }

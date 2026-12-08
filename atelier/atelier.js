@@ -9,7 +9,7 @@ const moneyDe=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}
 const money=n=>(api&&api.money?api.money(n):moneyDe(n));
 /* {betrag,text,frei,art} — der Kern kennt das Shopify-Profil des Lagerartikels und die
    Staffel fuer Massplatten (ab 150 cm 49,99). Nicht mehr "Lager = kostenfrei" raten. */
-const versand=()=>(api&&api.shipping?api.shipping():{betrag:19.99,text:'19,99 \u20ac',frei:false,art:'mass'});
+const versand=()=>(api&&api.shipping?api.shipping():{betrag:29.99,text:'29,99 \u20ac',frei:false,art:'mass'});
 const number=n=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:1}).format(n);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg=(content,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${content}</svg>`;

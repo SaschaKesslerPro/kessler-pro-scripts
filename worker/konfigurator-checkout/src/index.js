@@ -92,13 +92,14 @@ const DICHTE = { dekor:0.00070, mpx:0.00068, compact:0.00140, szwal:0.00072 };
    verspricht es der Konfigurator), darueber die Sperrgut-Staffel aus dem Shopify-
    Profil "Dostawa (przesylka niestandardowa)" nach berechnetem Gewicht.
    Ueberschreibbar per Umgebungsvariable VERSAND (gleiche Struktur als JSON). */
-/* Versand fuer Massanfertigungen: Pauschale (Sascha 03.09.: 19,99 EUR). Lagerartikel
-   laufen nicht hier, sondern als Cart-Permalink mit Shopifys eigenen Versandregeln.
-   PLN-Betrag vorlaeufig (≈ 19,99 EUR), von Sascha zu bestaetigen. Ueberschreibbar
-   per Variable VERSAND, z. B. {"pauschal":{"eur":19.99,"pln":84.90}}. Der Konfigurator
+/* Versand fuer Massanfertigungen: Pauschale wie im Shopify-Profil "Massanfertigung
+   (pauschal)" — seit 08.10.2026 29,99 EUR / 124,90 zl (bis 18.11. stand hier noch
+   19,99 / 84,90; Sascha 18.11.: Shopify gilt). Lagerartikel laufen nicht hier,
+   sondern als Cart-Permalink mit Shopifys eigenen Versandregeln. Ueberschreibbar
+   per Variable VERSAND, z. B. {"pauschal":{"eur":29.99,"pln":124.90}}. Der Konfigurator
    zeigt denselben Betrag (VERSAND_MASS) unter dem Preis. */
 const VERSAND_STANDARD = {
-  pauschal: { eur: 19.99, pln: 84.90 },
+  pauschal: { eur: 29.99, pln: 124.90 },
   titel: { eur: 'Versand Maßanfertigung (pauschal)', pln: 'Dostawa produktu na wymiar (ryczałt)' },
   /* Ab 150 cm laengster Seite (Sascha 24.09.): eine 200er Platte hat im Versand knapp
      100 EUR gekostet. Gleicher Betrag wie im Shopify-Profil "Massanfertigung gross". */

@@ -533,7 +533,9 @@
   "inkl. MwSt., zzgl. 12,90 € Versand": "z VAT, plus 12,90 € wysyłki",
   "inkl. MwSt., zzgl. 24,90 € Versand": "z VAT, plus 24,90 € wysyłki",
   "inkl. MwSt., zzgl. 59,90 € Versand": "z VAT, plus 59,90 € wysyłki",
-  "inkl. MwSt., zzgl. 19,90 € Versand": "z VAT, plus 19,90 € wysyłki"
+  "inkl. MwSt., zzgl. 19,90 € Versand": "z VAT, plus 19,90 € wysyłki",
+  "Lagergröße versandkostenfrei · nach Maß 29,99 €": "Rozmiar magazynowy bez kosztów dostawy · na wymiar 124,90 zł",
+  "inkl. MwSt., zzgl. 29,99 € Versand": "z VAT, plus 124,90 zł wysyłki"
  },
  "en": {
   "Ab Lager": "From stock",
@@ -1058,7 +1060,9 @@
   "inkl. MwSt., zzgl. 12,90 € Versand": "incl. VAT, plus €12.90 shipping",
   "inkl. MwSt., zzgl. 24,90 € Versand": "incl. VAT, plus €24.90 shipping",
   "inkl. MwSt., zzgl. 59,90 € Versand": "incl. VAT, plus €59.90 shipping",
-  "inkl. MwSt., zzgl. 19,90 € Versand": "incl. VAT, plus €19.90 shipping"
+  "inkl. MwSt., zzgl. 19,90 € Versand": "incl. VAT, plus €19.90 shipping",
+  "Lagergröße versandkostenfrei · nach Maß 29,99 €": "Stock size ships free · made to measure €29.99",
+  "inkl. MwSt., zzgl. 29,99 € Versand": "incl. VAT, plus €29.99 shipping"
  },
  "muster": {
   "pl": [

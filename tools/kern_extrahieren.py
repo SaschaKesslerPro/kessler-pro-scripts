@@ -23,7 +23,7 @@ NAMEN = [
   'DEKOR_STUFE_ERSATZ','STAERKE_FAKTOR','HPL_ZUSCHLAG','CORNER_NAMES','LF_POS','MASCHINE_MASSE',
   'BS_DEF_W','BS_MIN_C','BS_REST','BS_CORNER_NAMES','BS_MIN_O','BS_KURVE',
   # Preis-Kern
-  'hasOwn','kanal','PLN_KURS','zl','auf90','kurvenDekor','kurvenSchluessel','kurvenFlaeche','aufDerKurve','deckel','kurvenPreis',
+  'hasOwn','kanal','PLN_KURS','zl','auf90','RUND_AUFPREIS','RUND_AUFPREIS_PLN','rundAufpreis','kurvenDekor','kurvenSchluessel','kurvenFlaeche','aufDerKurve','deckel','kurvenPreis',
   'hitPreis','fm1','shopKey','shopHit','freierAusschnitt','radienpreis',
   'rules','baseEdge','profileOf','lackAn','isLack','edgeLfm',
   'dims','areaM2','perimM','dekorList','ensureDekor','calc','isStandard','needsOffer',

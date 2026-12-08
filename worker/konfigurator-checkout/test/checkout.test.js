@@ -63,7 +63,7 @@ catch(e){ check('Manipulierter Preis abgelehnt (409)', e.status===409, e.message
 const L = { ...S, form:'rect', L:120, B:60, lf:{L:180,B:120,aw:90,ah:60,pos:null,schnitt:'gerade'} };
 r = await checkout({ kanal:'pln', sprache:'pl', preis:313.9, konfig:L }, env, null);
 check('Lager PL 313,90 zl', r.preis===313.9 && r.waehrung==='PLN' && letzterAufruf.variables.input.lineItems[0].originalUnitPriceWithCurrency.currencyCode==='PLN' && letzterAufruf.variables.input.lineItems[0].originalUnitPriceWithCurrency.amount==='313.90', r);
-check('PL: Versand pauschal 84,90 zl', letzterAufruf.variables.input.shippingLine.price==='84.90' && /ryczałt/.test(letzterAufruf.variables.input.shippingLine.title), letzterAufruf.variables.input.shippingLine);
+check('PL: Versand pauschal 124,90 zl', letzterAufruf.variables.input.shippingLine.price==='124.90' && /ryczałt/.test(letzterAufruf.variables.input.shippingLine.title), letzterAufruf.variables.input.shippingLine);
 check('Token nur einmal geholt (Cache)', tokenAufrufe===1, tokenAufrufe);
 check('Lager-SKU als Attribut', letzterAufruf.variables.input.lineItems[0].customAttributes.some(a=>a.key==='_kfg_lager_sku' && a.value==='5907255093892'));
 
@@ -78,7 +78,7 @@ check('Naehtisch: Maschine, Massband, Ecken, Bearbeitung', attr.some(a=>a.key===
 
 /* ④b kleine Platte 100x50: Versand frei */
 r = await checkout({ kanal:'eur', konfig:{ ...S, form:'rect', L:100, B:50 } }, env, null);
-check('100x50 nach Mass: ebenfalls pauschal 19,99', letzterAufruf.variables.input.shippingLine.price==='19.99', letzterAufruf.variables.input.shippingLine);
+check('100x50 nach Mass: ebenfalls pauschal 29,99', letzterAufruf.variables.input.shippingLine.price==='29.99', letzterAufruf.variables.input.shippingLine);
 
 /* ⑤ Eigene Skizze → Anfrage */
 try{ await checkout({ kanal:'eur', konfig:{ ...S, extras:{bohr:false,custom:true,lack:false} } }, env, null); check('Skizze abgelehnt', false); }
@@ -176,6 +176,25 @@ profilAblehnen = false;
 aufrufe = [];
 try{ await warenkorb({ kanal:'eur', preis:99.9, konfig:S }, env, null); check('Warenkorb: manipulierter Preis abgelehnt', false); }
 catch(e){ check('Warenkorb: manipulierter Preis abgelehnt (409), keine Variante', e.status===409 && !aufrufe.some(a=>/productVariantsBulkCreate/.test(a.query)), e.message); }
+
+/* ⑧e Rund-Aufpreis (Sascha 08.12.2026): Sondermass rund = Kurve + Aufpreis
+   (unter Ø100 39,99 · Ø100-119 49,99 · ab Ø120 79,99 EUR; zl 169,90 / 212,90 / 339,90) */
+{
+  const R = (D, extra={}) => ({ ...S, form:'round', D, ...extra });
+  for(const [name, kanal, konfig, soll] of [
+    ['Buche 25 rund Ø 70 = 107,90 + 39,99', 'eur', R(70), 147.89],
+    ['Buche 25 rund Ø 110 = 154,90 + 49,99', 'eur', R(110), 204.89],
+    ['Buche 25 rund Ø 150 = 220,90 + 79,99', 'eur', R(150), 300.89],
+    ['Buche 25 rund Ø 70 PLN = 158,90 + 169,90', 'pln', R(70), 328.8],
+    ['Schwarz 18 rund Ø 60 = 25,90 + 39,99', 'eur', R(60, { thick:'18', dekor:'schwarz' }), 65.89],
+  ]){
+    try{ const x = await checkout({ kanal, sprache: kanal==='pln'?'pl':'de', preis:soll, konfig }, env, null);
+      check('Rund-Aufpreis: '+name, x.preis===soll, x); }
+    catch(e){ check('Rund-Aufpreis: '+name, false, e.message); }
+  }
+  try{ await checkout({ kanal:'eur', preis:107.9, konfig:R(70) }, env, null); check('Rund-Aufpreis: alter Preis Ø 70 (107,90) abgelehnt', false); }
+  catch(e){ check('Rund-Aufpreis: alter Preis Ø 70 (107,90) abgelehnt (409)', e.status===409, e.message); }
+}
 
 /* ⑧f Vorrat (08.09.): vorgewaermte Reserve wird umgeschrieben statt frisch angelegt; Vorrat wird im Hintergrund aufgefuellt */
 reserven = ['gid://shopify/ProductVariant/5001', 'gid://shopify/ProductVariant/5002']; aufrufe = []; storefront = [];
@@ -288,7 +307,7 @@ warenkorbLeerBis = 0;
   check('ERP: Rueckfall-Position traegt sku NM-MP-BUK-25 und _kfg_sku', li && li.sku==='NM-MP-BUK-25' && li.customAttributes.some(a=>a.key==='_kfg_sku' && a.value==='NM-MP-BUK-25'), li && { sku: li.sku });
 }
 
-/* ⑬ Versandstaffel (Sascha 24.09.): unter 150 cm 19,99 / 84,90, ab 150 cm laengster
+/* ⑬ Versandstaffel (Sascha 24.09., Betraege seit 18.11.): unter 150 cm 29,99 / 124,90, ab 150 cm laengster
    Seite 49,99 / 199,90 — Rechteck, L-Form, Bauch und rund gleich behandelt. */
 {
   const klein = Object.assign({}, S, { form:'rect', L:120, B:60 }), breit = Object.assign({}, S, { form:'rect', L:100, B:150 }), rund = Object.assign({}, S, { form:'round', D:150 });
@@ -298,7 +317,7 @@ warenkorbLeerBis = 0;
   aufrufe = [];
   await checkout({ kanal:'eur', konfig:klein }, env, null);
   const dk = aufrufe.find(a=>/draftOrderCreate/.test(a.query));
-  check('Versand: Draft Order 120x60 → 19,99 pauschal', dk && dk.variables.input.shippingLine.price==='19.99' && /pauschal/.test(dk.variables.input.shippingLine.title) && !/150/.test(dk.variables.input.shippingLine.title), dk && dk.variables.input.shippingLine);
+  check('Versand: Draft Order 120x60 → 29,99 pauschal', dk && dk.variables.input.shippingLine.price==='29.99' && /pauschal/.test(dk.variables.input.shippingLine.title) && !/150/.test(dk.variables.input.shippingLine.title), dk && dk.variables.input.shippingLine);
   aufrufe = [];
   await checkout({ kanal:'pln', sprache:'pl', konfig:breit }, env, null);
   const db = aufrufe.find(a=>/draftOrderCreate/.test(a.query));
@@ -310,7 +329,7 @@ warenkorbLeerBis = 0;
   aufrufe = [];
   await checkout({ kanal:'eur', konfig:Object.assign({}, S, { form:'rect', L:149, B:80 }) }, env, null);
   const d149 = aufrufe.find(a=>/draftOrderCreate/.test(a.query));
-  check('Versand: 149x80 knapp darunter → 19,99', d149 && d149.variables.input.shippingLine.price==='19.99', d149 && d149.variables.input.shippingLine);
+  check('Versand: 149x80 knapp darunter → 29,99', d149 && d149.variables.input.shippingLine.price==='29.99', d149 && d149.variables.input.shippingLine);
 }
 
 console.log(`${ok} gruen, ${bad.length} rot`); bad.forEach(b=>console.log('  ✗', b));
