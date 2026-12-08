@@ -19,13 +19,13 @@
   if (window.__KFG_LOADED) return;                      /* Idempotenz-Guard (Bootstrap-Quirk) */
   window.__KFG_LOADED = true;
 
-  var VERSION = '1.22.0';
+  var VERSION = '1.23.0';
   /* Basis-URL aus dem eigenen <script src> ableiten — so zeigen Daten und Bilder
      IMMER auf denselben Commit wie das Script (vorher liefen sie auseinander). */
   /* Auf den Commit gezogen, der am 10.09.2026 live lief — dort liegen Preiskurven,
    Sprachdatei und Bilder, die es unter dem alten Commit noch nicht gab. Greift,
    wenn das Skript NICHT ueber jsDelivr geladen wird (z. B. als Webflow-Asset). */
-var FALLBACK_BASE = 'https://cdn.jsdelivr.net/gh/SaschaKesslerPro/kessler-pro-scripts@93dfa9c';
+var FALLBACK_BASE = 'https://cdn.jsdelivr.net/gh/SaschaKesslerPro/kessler-pro-scripts@c7e9c98';
   var BASE = (function(){
     try{
       var me = document.currentScript && document.currentScript.src;
@@ -956,6 +956,9 @@ function versandInfo(){
     const hit=shopHit(), v=hit&&hit[4];
     if(!v||v.p==='frei') return {betrag:0, text:fmt(0), frei:true, art:'frei'};
     if(v.p==='rund') return {betrag:VERSAND_RUND[k], text:fmt(VERSAND_RUND[k]), frei:false, art:'rund'};
+    /* Lagerplatten ab 150 cm (heute nur Ø 160) stehen seit 08.12.2026 im Profil
+       "ab 150 cm" (Spedition, 49,99 EUR / 199,90 zl) wie die grossen Massplatten. */
+    if(v.p==='gross'){ const t=VERSAND_GROSS[k]; return {betrag:versandBetrag(t), text:t, frei:false, art:'gross'}; }
     if(v.p==='sperrgut'){ const st=VERSAND_SPERRGUT[k], kg=+v.kg||0; const b=(st.find(x=>kg<=x[0])||st[st.length-1])[1]; return {betrag:b, text:fmt(b), frei:false, art:'sperrgut'}; }
   }
   const gross=laengsteSeite()>=VERSAND_GROSS_AB_CM, t=gross?VERSAND_GROSS[k]:VERSAND_MASS[k];
@@ -1089,9 +1092,15 @@ function isStandard(){
    Sofortpreis nach Formel, der Kabelkanal seit v1.8.0 und die lackierte Kante
    seit v1.16.1. Ins Angebot geht nur noch die eigene Skizze. */
 function needsOffer(){ return S.extras.custom || calc().quelle==='offen'; }
+/* Lieferzeiten (Sascha 08.12.2026): unter 150 cm DHL, 3 bis 5 Werktage. Ab 150 cm
+   laengster Seite Speditionsversand, 5 bis 7 Werktage — Lagerplatte ab Bestellung,
+   Massanfertigung ab Freigabe der Zeichnung. */
+const LIEFER_WT = { dhl:[3,5], spedition:[5,7] };
+function istSpedition(){ return laengsteSeite()>=VERSAND_GROSS_AB_CM; }
+function lieferSpanne(){ return LIEFER_WT[istSpedition()?'spedition':'dhl']; }
 function delivDate(){
-  const d=new Date(); let n=0;
-  while(n<4){ d.setDate(d.getDate()+1); if(d.getDay()!==0&&d.getDay()!==6)n++; }
+  const d=new Date(); let n=0, bis=lieferSpanne()[1];
+  while(n<bis){ d.setDate(d.getDate()+1); if(d.getDay()!==0&&d.getDay()!==6)n++; }
   return d.toLocaleDateString(KFG_LANG==='pl'?'pl-PL':KFG_LANG==='en'?'en-GB':'de-DE',{day:'numeric',month:'long'});
 }
 
@@ -2466,7 +2475,8 @@ function renderAtelierCore(){
   /* Seit v1.7.0 haben auch freie Ausschnitte, Ausklinkungen und Konturen einen
      festen Preis nach Formel — nur eigene Skizze, Kabelkanal und Lack sind noch
      Angebotssache. Das Etikett sagt das jetzt auch. */
-  $('badgeText').textContent=std?'Ab Lager · lieferbar in 3 bis 5 Tagen'
+  const spd=istSpedition(), [wtVon,wtBis]=lieferSpanne();
+  $('badgeText').textContent=std?`Ab Lager · lieferbar in ${wtVon} bis ${wtBis} Werktagen`
     :(offer?'Individuelle Fertigung · Angebot in 24 h':'CNC-Fertigung · Preis steht fest');
   const keineDaten=ohneDaten();
   const pv=keineDaten?'—':(offer?fmt(c.total)+' +':fmt(c.total));
@@ -2476,7 +2486,8 @@ function renderAtelierCore(){
   if(keineDaten) $('badgeText').textContent='Preise gerade nicht verfügbar';
   const zahlbar=!std && kannBezahlen();
   const vs=versandInfo();
-  if(std){$('delivDate').textContent='Versand bis '+delivDate();$('delivSub').textContent=vs.frei?'DHL, ab Lager':`Ab Lager · zzgl. ${vs.text} Versand`;$('delivBar').textContent='Versand bis '+delivDate();}
+  if(std){$('delivDate').textContent='Lieferung bis '+delivDate();$('delivSub').textContent=vs.frei?'DHL, ab Lager':spd?`Speditionsversand · zzgl. ${vs.text} Versand`:`Ab Lager · zzgl. ${vs.text} Versand`;$('delivBar').textContent='Lieferung bis '+delivDate();}
+  else if(zahlbar&&spd){$('delivDate').textContent=`Lieferung ${wtVon} bis ${wtBis} Werktage nach Freigabe`;$('delivSub').textContent=`Speditionsversand ${vs.text} pauschal`;$('delivBar').textContent=`Lieferung ${wtVon} bis ${wtBis} Werktage nach Freigabe`;}
   else if(zahlbar){$('delivDate').textContent='Fertigung nach Maß';$('delivSub').textContent=`Versand ${vs.text} pauschal`;$('delivBar').textContent='Nach Maß gefertigt';}
   else {$('delivDate').textContent='Angebot in 24 h';$('delivSub').textContent='Versandkosten im Angebot';$('delivBar').textContent='Fertigung · Angebot in 24 h';}
   { const vl=$('vatLine'); if(vl) vl.textContent=vs.frei?'inkl. MwSt., kostenloser Versand':`inkl. MwSt., zzgl. ${vs.text} Versand`; }
@@ -2491,7 +2502,7 @@ function renderAtelierCore(){
      kein Preis im Bild, die Preiskarte sitzt am Ende des Panels (Review 08.09., C1) */
   { const pm=$('priceMini'), dm=$('delivMini'), cm=$('ctaMini');
     if(pm) pm.textContent=pv;
-    if(dm) dm.textContent=keineDaten?'Preis folgt':std?(vs.frei?'Ab Lager · 3 bis 5 Tage':`Ab Lager · zzgl. ${vs.text} Versand`):zahlbar?`Nach Maß · zzgl. ${vs.text} Versand`:'Angebot in 24 h';
+    if(dm) dm.textContent=keineDaten?'Preis folgt':std?(vs.frei?`Ab Lager · ${wtVon} bis ${wtBis} Werktage`:`Ab Lager · zzgl. ${vs.text} Versand`):zahlbar?`Nach Maß · zzgl. ${vs.text} Versand`:'Angebot in 24 h';
     if(cm) cm.classList.toggle('is-sonder',!kaufbar); }
   const sur=S.mat==='mpx'?{natur:' · natur',hpl:' + HPL'}[S.mpxSurface]:'';
   const hit=shopHit();
@@ -4508,10 +4519,12 @@ function renderReview(){
      neben der Summe in der Kaufleiste (Sascha, 11.09.). Jetzt steht hier der Preis
      der Platte, der Versand als Hinweis darunter. */
   const vsd=versand();
-  const versandHinweis=vsd.frei?'Versand kostenfrei':s.standard?'zzgl. '+vsd.text+' Versand — Lagerartikel, Betrag wie im Shop':'zzgl. '+vsd.text+' Versand — einmalig je Bestellung, unabhängig von der Stückzahl';
+  /* Ab 150 cm: Speditionsversand, 5 bis 7 Werktage (Sascha 08.12.2026) */
+  const spd=vsd.art==='gross';
+  const versandHinweis=vsd.frei?'Versand kostenfrei':s.standard?(spd?'zzgl. '+vsd.text+' Speditionsversand — Lieferung in 5 bis 7 Werktagen':'zzgl. '+vsd.text+' Versand — Lagerartikel, Betrag wie im Shop'):(spd?'zzgl. '+vsd.text+' Speditionsversand — Lieferung 5 bis 7 Werktage nach Freigabe':'zzgl. '+vsd.text+' Versand — einmalig je Bestellung, unabhängig von der Stückzahl');
   $('reviewContent').innerHTML=`<div class="review_rows">${rows.map(([label,value,index])=>`<div><span>${esc(label)}</span><strong>${esc(value)}</strong><button type="button" data-edit-step="${index}" aria-label="Ändern \u00b7 ${esc(label)}">Ändern</button></div>`).join('')}</div><details class="review_costs" open><summary>Dein Preis im Detail</summary>${costs.map(([n,v])=>`<div><span>${n}</span><b>${s.offer?'Auf Anfrage':money(v)}</b></div>`).join('')}<div class="review_total"><span>Deine Platte inkl. MwSt.</span><strong>${!s.valid||errors.length?'Bitte Konfiguration prüfen':s.offer?'Angebot erforderlich':money(p.total)}</strong></div></details><p class="review_shipping">${versandHinweis}</p>${errors.length?'<p class="error_note">Bitte korrigiere die Bearbeitungen im vorherigen Schritt.</p>':''}<div class="review_cta" id="reviewCta"><button type="button" class="primary_button" id="reviewAdd"></button></div>`;
   beobachteCta();
-  $('orderProcess').innerHTML=s.standard?(vsd.frei?'<h3>Deine Platte ab Lager</h3><p>Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops, der Versand ist kostenfrei.</p>':'<h3>Deine Platte ab Lager</h3><p>Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet.</p>'):'<h3>Direkt bestellen und bezahlen</h3><p>Deine Platte sammelt sich zuerst bei deinen Platten. Dort stellst du die Stückzahl ein.</p><ol class="order_steps"><li>Du legst alle Platten in den Warenkorb des Shops und bezahlst.</li><li>Wir schicken dir die technische Zeichnung deiner Platte per E-Mail.</li><li>Du prüfst die Maße und bestätigst sie über den Link. Ohne Rückmeldung gilt die Zeichnung nach 72 Stunden als freigegeben — dann fertigen wir.</li></ol>';
+  $('orderProcess').innerHTML=s.standard?(vsd.frei?'<h3>Deine Platte ab Lager</h3><p>Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops, der Versand ist kostenfrei.</p>':'<h3>Deine Platte ab Lager</h3><p>Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet.'+(spd?' Ab 150 cm kommt sie per Spedition, die Lieferung dauert 5 bis 7 Werktage.':'')+'</p>'):'<h3>Direkt bestellen und bezahlen</h3><p>Deine Platte sammelt sich zuerst bei deinen Platten. Dort stellst du die Stückzahl ein.</p><ol class="order_steps"><li>Du legst alle Platten in den Warenkorb des Shops und bezahlst.</li><li>Wir schicken dir die technische Zeichnung deiner Platte per E-Mail.</li><li>Du prüfst die Maße und bestätigst sie über den Link. Ohne Rückmeldung gilt die Zeichnung nach 72 Stunden als freigegeben — dann fertigen wir.</li>'+(spd?'<li>Ab 150 cm liefern wir per Spedition: 5 bis 7 Werktage nach Freigabe.</li>':'')+'</ol>';
   if(s.offer){api.syncLink();$('orderProcess').innerHTML=api.inquiry
     ?'<h3>Deine individuelle Anfrage</h3><p>Für ein eigenes Bohrbild rechnen wir von Hand. Wir bereiten eine E-Mail mit deiner Konfiguration vor — beschreibe darin, was du brauchst, und hänge deine Skizze an.</p>'
     :'<h3>Deine individuelle Anfrage</h3><p>Öffne diese Auswahl im Live-Konfigurator, um ein Angebot anzufragen.</p><a class="secondary_button" target="_blank" rel="noopener" href="https://www.kessler-pro.com/tischplatte-nach-mass'+esc(location.hash)+'">Auswahl im Live-Konfigurator öffnen</a>';}
