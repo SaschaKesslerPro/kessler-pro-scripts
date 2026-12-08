@@ -23,7 +23,17 @@ WICHTIG — was hier NICHT mehr passiert:
 Artikel ohne Shopify-Treffer (Slug == Shopify-Handle) werden uebersprungen;
 deren product-price bleibt CMS-verwaltet.
 
-ENV: WEBFLOW_TOKEN (Pflicht), SHOPIFY_STOREFRONT_TOKEN (optional, Default unten).
+Seit 08.12.2026 zusaetzlich: Referenzfeld "versandklasse" (Collection
+Versandklassen) aus dem Shopify-Versandprofil des Produkts:
+    Profil mit DE-Rate "Spedition"      -> spedition                 (5 bis 7 Werktage)
+    Profil mit AT-Rate "... Spedition"  -> dhl-oesterreich-spedition (3 bis 5, Hinweis AT 250 EUR)
+    sonst                                -> dhl                       (3 bis 5 Werktage)
+Faellt die Admin-API aus (Token fehlt, Scope fehlt), entscheidet die laengste
+Seite aus dem CMS (breite/tiefe/durchmesser-cm): ab 150 spedition, ab 120
+dhl-oesterreich-spedition. Gleiche Grenzen wie die Shopify-Profile.
+
+ENV: WEBFLOW_TOKEN (Pflicht), SHOPIFY_STOREFRONT_TOKEN (optional, Default unten),
+     SHOPIFY_TOKEN (optional, Admin-API fuer die Versandklasse).
 Nur stdlib. Aufruf: python3 sync_prices.py [--dry-run]
 """
 import os, sys, json, time, urllib.request, urllib.error
@@ -48,6 +58,13 @@ SF_TOKEN = os.environ.get("SHOPIFY_STOREFRONT_TOKEN", "412ec64ed0b4546aa69f2ed2e
 EURO = "\u20ac"
 ZLOTY = "z\u0142"
 FIELDS = ("product-price", "schema-preis", "preis-pln")
+VK_FIELD = "versandklasse"
+VK_ITEMS = {"dhl": "6b17df3a9826c1d5adb52ac0",
+            "dhl-oesterreich-spedition": "6b17df3a9826c1d5adb52ac4",
+            "spedition": "6b17df3a9826c1d5adb52ac8"}
+VK_RANG = {"dhl": 0, "dhl-oesterreich-spedition": 1, "spedition": 2}
+ADMIN_TOKEN = os.environ.get("SHOPIFY_TOKEN", "").strip()
+ADMIN_VERSION = "2024-10"
 
 
 # ---------------------------------------------------------------- Webflow ---
@@ -81,7 +98,10 @@ def fetch_staged_primary():
             slug = it["fieldData"].get("slug")
             if not slug or slug in SKIP_SLUGS:
                 continue
-            out[it["id"]] = slug
+            fd = it["fieldData"]
+            masse = [fd.get(k) for k in ("breite", "tiefe", "durchmesser-cm")]
+            laenge = max([float(x) for x in masse if isinstance(x, (int, float))] or [0])
+            out[it["id"]] = (slug, laenge)
         off += 100
         if off >= d["pagination"]["total"]:
             break
@@ -98,7 +118,7 @@ def fetch_live(loc):
             raise RuntimeError("Webflow GET (live) fehlgeschlagen: %s" % err)
         for it in d["items"]:
             fd = it["fieldData"]
-            out[it["id"]] = {k: fd.get(k) for k in FIELDS}
+            out[it["id"]] = {k: fd.get(k) for k in FIELDS + (VK_FIELD,)}
         off += 100
         if off >= d["pagination"]["total"]:
             break
@@ -143,6 +163,66 @@ def shopify_prices(country):
     return out
 
 
+# ------------------------------------------------------ Versandklasse ------
+def admin(q, v=None):
+    body = json.dumps({"query": q, "variables": v or {}}).encode()
+    for t in range(6):
+        r = urllib.request.Request(
+            "https://%s/admin/api/%s/graphql.json" % (SHOP, ADMIN_VERSION), data=body,
+            headers={"X-Shopify-Access-Token": ADMIN_TOKEN, "Content-Type": "application/json"})
+        try:
+            d = json.load(urllib.request.urlopen(r, timeout=60))
+        except (urllib.error.HTTPError, urllib.error.URLError) as e:
+            if getattr(e, "code", 0) in (401, 403):
+                raise RuntimeError("Admin-API verweigert (%s)" % e.code)
+            time.sleep(2 * (t + 1)); continue
+        if d.get("errors"):
+            raise RuntimeError("Admin-API: %s" % str(d["errors"])[:200])
+        return d["data"]
+    raise RuntimeError("Admin-API nicht erreichbar")
+
+
+def shopify_versandklassen():
+    """handle -> Versandklasse aus dem Shopify-Versandprofil. Wirft bei Fehlern."""
+    if not ADMIN_TOKEN:
+        raise RuntimeError("SHOPIFY_TOKEN fehlt")
+    prof = {}
+    d = admin("{ deliveryProfiles(first: 50) { nodes { id profileLocationGroups {"
+              " locationGroupZones(first: 20) { nodes { zone { countries { code { countryCode } } }"
+              " methodDefinitions(first: 30) { nodes { name description } } } } } } } }")
+    for p in d["deliveryProfiles"]["nodes"]:
+        spd = at = False
+        for g in p["profileLocationGroups"]:
+            for z in g["locationGroupZones"]["nodes"]:
+                laender = {c["code"]["countryCode"] for c in z["zone"]["countries"]}
+                for m in z["methodDefinitions"]["nodes"]:
+                    txt = "%s %s" % (m.get("name") or "", m.get("description") or "")
+                    if "DE" in laender and "Spedition" in txt:
+                        spd = True
+                    if laender == {"AT"} and "Spedition" in (m.get("name") or ""):
+                        at = True
+        prof[p["id"]] = "spedition" if spd else ("dhl-oesterreich-spedition" if at else "dhl")
+    out = {}; cur = None
+    while True:
+        d = admin("query($a:String){ productVariants(first: 250, after: $a) {"
+                  " pageInfo { hasNextPage endCursor }"
+                  " nodes { product { handle } deliveryProfile { id } } } }", {"a": cur})
+        c = d["productVariants"]
+        for n in c["nodes"]:
+            k = prof.get((n.get("deliveryProfile") or {}).get("id"), "dhl")
+            h = n["product"]["handle"]
+            if VK_RANG[k] >= VK_RANG.get(out.get(h, "dhl"), 0):
+                out[h] = k
+        if not c["pageInfo"]["hasNextPage"]:
+            break
+        cur = c["pageInfo"]["endCursor"]
+    return out
+
+
+def klasse_aus_massen(laenge):
+    return "spedition" if laenge >= 150 else ("dhl-oesterreich-spedition" if laenge >= 120 else "dhl")
+
+
 # ------------------------------------------------------------ Formatierung ---
 def fmt(v, cur):
     s = "{:.2f}".format(v).replace(".", ",")
@@ -159,25 +239,40 @@ def main():
     pln = shopify_prices("PL")
     print("Shopify: %d Handles mit EUR, %d mit PLN" % (len(eur), len(pln)))
 
+    try:
+        vk = shopify_versandklassen()
+        vk_quelle = "Shopify-Versandprofil"
+    except Exception as ex:  # Admin-API nicht verfuegbar: Masse aus dem CMS
+        vk = {}
+        vk_quelle = "Masse aus dem CMS (Admin-API: %s)" % ex
+    print("Versandklasse aus: %s" % vk_quelle)
+
     items = fetch_staged_primary()
     cur = {n: fetch_live(l) for n, l in LOC.items()}
 
     plan = {"DE": [], "PL": [], "EN": []}
     skipped = []
-    for iid, slug in items.items():
+    zaehler = {}
+    for iid, (slug, laenge) in items.items():
+        klasse = vk.get(slug) or klasse_aus_massen(laenge)
+        zaehler[klasse] = zaehler.get(klasse, 0) + 1
+        vk_id = VK_ITEMS[klasse]
         e, p = eur.get(slug), pln.get(slug)
         if e is None or p is None:
-            skipped.append(slug); continue
-        raw_pln = fmt(p, "PLN")
-        want = {
-            "DE": {"product-price": fmt(e, "EUR"), "schema-preis": schema(e), "preis-pln": raw_pln},
-            "EN": {"product-price": fmt(e, "EUR"), "schema-preis": schema(e), "preis-pln": raw_pln},
-            "PL": {"product-price": raw_pln,       "schema-preis": schema(p), "preis-pln": raw_pln},
-        }
+            skipped.append(slug)
+            want = {loc: {VK_FIELD: vk_id} for loc in ("DE", "PL", "EN")}
+        else:
+            raw_pln = fmt(p, "PLN")
+            want = {
+                "DE": {"product-price": fmt(e, "EUR"), "schema-preis": schema(e), "preis-pln": raw_pln, VK_FIELD: vk_id},
+                "EN": {"product-price": fmt(e, "EUR"), "schema-preis": schema(e), "preis-pln": raw_pln, VK_FIELD: vk_id},
+                "PL": {"product-price": raw_pln,       "schema-preis": schema(p), "preis-pln": raw_pln, VK_FIELD: vk_id},
+            }
         for loc in ("DE", "PL", "EN"):
             have = cur[loc].get(iid) or {}
-            if any((have.get(k) or "") != want[loc][k] for k in FIELDS):
+            if any((have.get(k) or "") != v for k, v in want[loc].items()):
                 plan[loc].append((iid, want[loc]))
+    print("Versandklassen: %s" % ", ".join("%s %d" % kv for kv in sorted(zaehler.items())))
 
     total = sum(len(v) for v in plan.values())
     print("Webflow-Items: %d | mit Shopify-Treffer: %d | uebersprungen: %d"

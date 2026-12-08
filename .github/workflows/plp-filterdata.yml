@@ -34,6 +34,7 @@ jobs:
       - name: Shopify-Preise ins Webflow-CMS spiegeln
         env:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+          SHOPIFY_TOKEN: ${{ secrets.SHOPIFY_TOKEN }}
         run: python tools/sync_prices.py
 
       - name: Generate Merchant-Center-Feeds
