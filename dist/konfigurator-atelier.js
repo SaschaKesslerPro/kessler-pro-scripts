@@ -19,13 +19,13 @@
   if (window.__KFG_LOADED) return;                      /* Idempotenz-Guard (Bootstrap-Quirk) */
   window.__KFG_LOADED = true;
 
-  var VERSION = '1.23.0';
+  var VERSION = '1.24.0';
   /* Basis-URL aus dem eigenen <script src> ableiten — so zeigen Daten und Bilder
      IMMER auf denselben Commit wie das Script (vorher liefen sie auseinander). */
   /* Auf den Commit gezogen, der am 10.09.2026 live lief — dort liegen Preiskurven,
    Sprachdatei und Bilder, die es unter dem alten Commit noch nicht gab. Greift,
    wenn das Skript NICHT ueber jsDelivr geladen wird (z. B. als Webflow-Asset). */
-var FALLBACK_BASE = 'https://cdn.jsdelivr.net/gh/SaschaKesslerPro/kessler-pro-scripts@c7e9c98';
+var FALLBACK_BASE = 'https://cdn.jsdelivr.net/gh/SaschaKesslerPro/kessler-pro-scripts@d3f6845';
   var BASE = (function(){
     try{
       var me = document.currentScript && document.currentScript.src;
@@ -950,7 +950,11 @@ const VERSAND_SPERRGUT={eur:[[14,6.90],[28,12.90],[42,24.90],[Infinity,59.90]], 
 function laengsteSeite(){ const d=dims(); return Math.max(+d.w||0,+d.h||0); }
 function versandBetrag(txt){ return +String(txt).replace(/[^\d,]/g,'').replace(',','.'); }
 /* {betrag, text, frei, art:'frei'|'sperrgut'|'rund'|'mass'|'gross'} fuer die aktuelle Konfiguration */
-function versandInfo(){
+/* Oesterreich ab 120 cm laengster Seite nur per Spedition: 250 EUR (Shopify-Profile seit 08.12.2026).
+   Der Konfigurator kennt das Lieferland nicht (EUR = DE und AT), deshalb nur als Hinweis. */
+const VERSAND_AT_SPEDITION={ab:120, text:'250 €'};
+function versandInfo(){ const v=versandInfoBasis(); v.at=kanal()==='eur' && laengsteSeite()>=VERSAND_AT_SPEDITION.ab; return v; }
+function versandInfoBasis(){
   const k=kanal();
   if(isStandard()){
     const hit=shopHit(), v=hit&&hit[4];
@@ -4522,9 +4526,11 @@ function renderReview(){
   /* Ab 150 cm: Speditionsversand, 5 bis 7 Werktage (Sascha 08.12.2026) */
   const spd=vsd.art==='gross';
   const versandHinweis=vsd.frei?'Versand kostenfrei':s.standard?(spd?'zzgl. '+vsd.text+' Speditionsversand — Lieferung in 5 bis 7 Werktagen':'zzgl. '+vsd.text+' Versand — Lagerartikel, Betrag wie im Shop'):(spd?'zzgl. '+vsd.text+' Speditionsversand — Lieferung 5 bis 7 Werktage nach Freigabe':'zzgl. '+vsd.text+' Versand — einmalig je Bestellung, unabhängig von der Stückzahl');
-  $('reviewContent').innerHTML=`<div class="review_rows">${rows.map(([label,value,index])=>`<div><span>${esc(label)}</span><strong>${esc(value)}</strong><button type="button" data-edit-step="${index}" aria-label="Ändern \u00b7 ${esc(label)}">Ändern</button></div>`).join('')}</div><details class="review_costs" open><summary>Dein Preis im Detail</summary>${costs.map(([n,v])=>`<div><span>${n}</span><b>${s.offer?'Auf Anfrage':money(v)}</b></div>`).join('')}<div class="review_total"><span>Deine Platte inkl. MwSt.</span><strong>${!s.valid||errors.length?'Bitte Konfiguration prüfen':s.offer?'Angebot erforderlich':money(p.total)}</strong></div></details><p class="review_shipping">${versandHinweis}</p>${errors.length?'<p class="error_note">Bitte korrigiere die Bearbeitungen im vorherigen Schritt.</p>':''}<div class="review_cta" id="reviewCta"><button type="button" class="primary_button" id="reviewAdd"></button></div>`;
+  /* Oesterreich ab 120 cm: 250 EUR Spedition (Sascha 08.12.2026) */
+  const atHinweis=vsd.at?' Nach Österreich ab 120 cm nur per Spedition: 250 € Versand.':'';
+  $('reviewContent').innerHTML=`<div class="review_rows">${rows.map(([label,value,index])=>`<div><span>${esc(label)}</span><strong>${esc(value)}</strong><button type="button" data-edit-step="${index}" aria-label="Ändern \u00b7 ${esc(label)}">Ändern</button></div>`).join('')}</div><details class="review_costs" open><summary>Dein Preis im Detail</summary>${costs.map(([n,v])=>`<div><span>${n}</span><b>${s.offer?'Auf Anfrage':money(v)}</b></div>`).join('')}<div class="review_total"><span>Deine Platte inkl. MwSt.</span><strong>${!s.valid||errors.length?'Bitte Konfiguration prüfen':s.offer?'Angebot erforderlich':money(p.total)}</strong></div></details><p class="review_shipping">${versandHinweis}${atHinweis?'<br>'+atHinweis.trim():''}</p>${errors.length?'<p class="error_note">Bitte korrigiere die Bearbeitungen im vorherigen Schritt.</p>':''}<div class="review_cta" id="reviewCta"><button type="button" class="primary_button" id="reviewAdd"></button></div>`;
   beobachteCta();
-  $('orderProcess').innerHTML=s.standard?(vsd.frei?'<h3>Deine Platte ab Lager</h3><p>Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops, der Versand ist kostenfrei.</p>':'<h3>Deine Platte ab Lager</h3><p>Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet.'+(spd?' Ab 150 cm kommt sie per Spedition, die Lieferung dauert 5 bis 7 Werktage.':'')+'</p>'):'<h3>Direkt bestellen und bezahlen</h3><p>Deine Platte sammelt sich zuerst bei deinen Platten. Dort stellst du die Stückzahl ein.</p><ol class="order_steps"><li>Du legst alle Platten in den Warenkorb des Shops und bezahlst.</li><li>Wir schicken dir die technische Zeichnung deiner Platte per E-Mail.</li><li>Du prüfst die Maße und bestätigst sie über den Link. Ohne Rückmeldung gilt die Zeichnung nach 72 Stunden als freigegeben — dann fertigen wir.</li>'+(spd?'<li>Ab 150 cm liefern wir per Spedition: 5 bis 7 Werktage nach Freigabe.</li>':'')+'</ol>';
+  $('orderProcess').innerHTML=s.standard?(vsd.frei?'<h3>Deine Platte ab Lager</h3><p>Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops, der Versand ist kostenfrei.</p>':'<h3>Deine Platte ab Lager</h3><p>Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet.'+(spd?' Ab 150 cm kommt sie per Spedition, die Lieferung dauert 5 bis 7 Werktage.':'')+atHinweis+'</p>'):'<h3>Direkt bestellen und bezahlen</h3><p>Deine Platte sammelt sich zuerst bei deinen Platten. Dort stellst du die Stückzahl ein.</p><ol class="order_steps"><li>Du legst alle Platten in den Warenkorb des Shops und bezahlst.</li><li>Wir schicken dir die technische Zeichnung deiner Platte per E-Mail.</li><li>Du prüfst die Maße und bestätigst sie über den Link. Ohne Rückmeldung gilt die Zeichnung nach 72 Stunden als freigegeben — dann fertigen wir.</li>'+(spd?'<li>Ab 150 cm liefern wir per Spedition: 5 bis 7 Werktage nach Freigabe.</li>':'')+(atHinweis?'<li>'+atHinweis.trim()+'</li>':'')+'</ol>';
   if(s.offer){api.syncLink();$('orderProcess').innerHTML=api.inquiry
     ?'<h3>Deine individuelle Anfrage</h3><p>Für ein eigenes Bohrbild rechnen wir von Hand. Wir bereiten eine E-Mail mit deiner Konfiguration vor — beschreibe darin, was du brauchst, und hänge deine Skizze an.</p>'
     :'<h3>Deine individuelle Anfrage</h3><p>Öffne diese Auswahl im Live-Konfigurator, um ein Angebot anzufragen.</p><a class="secondary_button" target="_blank" rel="noopener" href="https://www.kessler-pro.com/tischplatte-nach-mass'+esc(location.hash)+'">Auswahl im Live-Konfigurator öffnen</a>';}
