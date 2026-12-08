@@ -19,7 +19,7 @@
   if (window.__KFG_LOADED) return;                      /* Idempotenz-Guard (Bootstrap-Quirk) */
   window.__KFG_LOADED = true;
 
-  var VERSION = '1.22.0';
+  var VERSION = '1.23.0';
   /* Basis-URL aus dem eigenen <script src> ableiten — so zeigen Daten und Bilder
      IMMER auf denselben Commit wie das Script (vorher liefen sie auseinander). */
   /* Auf den Commit gezogen, der am 10.09.2026 live lief — dort liegen Preiskurven,
@@ -934,6 +934,9 @@ function versandInfo(){
     const hit=shopHit(), v=hit&&hit[4];
     if(!v||v.p==='frei') return {betrag:0, text:fmt(0), frei:true, art:'frei'};
     if(v.p==='rund') return {betrag:VERSAND_RUND[k], text:fmt(VERSAND_RUND[k]), frei:false, art:'rund'};
+    /* Lagerplatten ab 150 cm (heute nur Ø 160) stehen seit 08.12.2026 im Profil
+       "ab 150 cm" (Spedition, 49,99 EUR / 199,90 zl) wie die grossen Massplatten. */
+    if(v.p==='gross'){ const t=VERSAND_GROSS[k]; return {betrag:versandBetrag(t), text:t, frei:false, art:'gross'}; }
     if(v.p==='sperrgut'){ const st=VERSAND_SPERRGUT[k], kg=+v.kg||0; const b=(st.find(x=>kg<=x[0])||st[st.length-1])[1]; return {betrag:b, text:fmt(b), frei:false, art:'sperrgut'}; }
   }
   const gross=laengsteSeite()>=VERSAND_GROSS_AB_CM, t=gross?VERSAND_GROSS[k]:VERSAND_MASS[k];
@@ -1066,9 +1069,15 @@ function isStandard(){
    Sofortpreis nach Formel, der Kabelkanal seit v1.8.0 und die lackierte Kante
    seit v1.16.1. Ins Angebot geht nur noch die eigene Skizze. */
 function needsOffer(){ return S.extras.custom || calc().quelle==='offen'; }
+/* Lieferzeiten (Sascha 08.12.2026): unter 150 cm DHL, 3 bis 5 Werktage. Ab 150 cm
+   laengster Seite Speditionsversand, 5 bis 7 Werktage — Lagerplatte ab Bestellung,
+   Massanfertigung ab Freigabe der Zeichnung. */
+const LIEFER_WT = { dhl:[3,5], spedition:[5,7] };
+function istSpedition(){ return laengsteSeite()>=VERSAND_GROSS_AB_CM; }
+function lieferSpanne(){ return LIEFER_WT[istSpedition()?'spedition':'dhl']; }
 function delivDate(){
-  const d=new Date(); let n=0;
-  while(n<4){ d.setDate(d.getDate()+1); if(d.getDay()!==0&&d.getDay()!==6)n++; }
+  const d=new Date(); let n=0, bis=lieferSpanne()[1];
+  while(n<bis){ d.setDate(d.getDate()+1); if(d.getDay()!==0&&d.getDay()!==6)n++; }
   return d.toLocaleDateString(KFG_LANG==='pl'?'pl-PL':KFG_LANG==='en'?'en-GB':'de-DE',{day:'numeric',month:'long'});
 }
 
@@ -2390,7 +2399,8 @@ function render(){
   /* Seit v1.7.0 haben auch freie Ausschnitte, Ausklinkungen und Konturen einen
      festen Preis nach Formel — nur eigene Skizze, Kabelkanal und Lack sind noch
      Angebotssache. Das Etikett sagt das jetzt auch. */
-  $('badgeText').textContent=std?'Ab Lager · lieferbar in 3 bis 5 Tagen'
+  const spd=istSpedition(), [wtVon,wtBis]=lieferSpanne();
+  $('badgeText').textContent=std?`Ab Lager · lieferbar in ${wtVon} bis ${wtBis} Werktagen`
     :(offer?'Individuelle Fertigung · Angebot in 24 h':'CNC-Fertigung · Preis steht fest');
   const keineDaten=ohneDaten();
   const pv=keineDaten?'—':(offer?fmt(c.total)+' +':fmt(c.total));
@@ -2400,7 +2410,8 @@ function render(){
   if(keineDaten) $('badgeText').textContent='Preise gerade nicht verfügbar';
   const zahlbar=!std && kannBezahlen();
   const vs=versandInfo();
-  if(std){$('delivDate').textContent='Versand bis '+delivDate();$('delivSub').textContent=vs.frei?'DHL, ab Lager':`Ab Lager · zzgl. ${vs.text} Versand`;$('delivBar').textContent='Versand bis '+delivDate();}
+  if(std){$('delivDate').textContent='Lieferung bis '+delivDate();$('delivSub').textContent=vs.frei?'DHL, ab Lager':spd?`Speditionsversand · zzgl. ${vs.text} Versand`:`Ab Lager · zzgl. ${vs.text} Versand`;$('delivBar').textContent='Lieferung bis '+delivDate();}
+  else if(zahlbar&&spd){$('delivDate').textContent=`Lieferung ${wtVon} bis ${wtBis} Werktage nach Freigabe`;$('delivSub').textContent=`Speditionsversand ${vs.text} pauschal`;$('delivBar').textContent=`Lieferung ${wtVon} bis ${wtBis} Werktage nach Freigabe`;}
   else if(zahlbar){$('delivDate').textContent='Fertigung nach Maß';$('delivSub').textContent=`Versand ${vs.text} pauschal`;$('delivBar').textContent='Nach Maß gefertigt';}
   else {$('delivDate').textContent='Angebot in 24 h';$('delivSub').textContent='Versandkosten im Angebot';$('delivBar').textContent='Fertigung · Angebot in 24 h';}
   { const vl=$('vatLine'); if(vl) vl.textContent=vs.frei?'inkl. MwSt., kostenloser Versand':`inkl. MwSt., zzgl. ${vs.text} Versand`; }
@@ -2415,7 +2426,7 @@ function render(){
      kein Preis im Bild, die Preiskarte sitzt am Ende des Panels (Review 08.09., C1) */
   { const pm=$('priceMini'), dm=$('delivMini'), cm=$('ctaMini');
     if(pm) pm.textContent=pv;
-    if(dm) dm.textContent=keineDaten?'Preis folgt':std?(vs.frei?'Ab Lager · 3 bis 5 Tage':`Ab Lager · zzgl. ${vs.text} Versand`):zahlbar?`Nach Maß · zzgl. ${vs.text} Versand`:'Angebot in 24 h';
+    if(dm) dm.textContent=keineDaten?'Preis folgt':std?(vs.frei?`Ab Lager · ${wtVon} bis ${wtBis} Werktage`:`Ab Lager · zzgl. ${vs.text} Versand`):zahlbar?`Nach Maß · zzgl. ${vs.text} Versand`:'Angebot in 24 h';
     if(cm) cm.classList.toggle('is-sonder',!kaufbar); }
   const sur=S.mat==='mpx'?{natur:' · natur',hpl:' + HPL'}[S.mpxSurface]:'';
   const hit=shopHit();

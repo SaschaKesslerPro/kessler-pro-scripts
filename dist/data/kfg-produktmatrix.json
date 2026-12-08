@@ -8,7 +8,7 @@
   "doppelte_ean": [
    "5908453742155 = 5908453742209 (Moebelplatte rund D100 Grau 25 mm) — seit 08.12.2026 zeigt die Matrix auf die aktive 5908453742155, die -2209 ist archiviert"
   ],
-  "versand": "je Lagerartikel: p = Shopify-Versandprofil (frei | sperrgut nach Gewicht | rund), kg = Gewicht laut Shopify. Stand 24.09.2026, tools/versand-shopify.json",
+  "versand": "je Lagerartikel: p = Shopify-Versandprofil (frei | sperrgut nach Gewicht | rund), kg = Gewicht laut Shopify. Stand 24.09.2026, tools/versand-shopify.json · Seit 08.12.2026: p = 'gross' fuer Lagerplatten ab 150 cm (Ø 160) im Profil 'ab 150 cm' (Spedition, 49,99 EUR / 199,90 zl).",
   "rund_aufpreis": "Seit 08.12.2026 enthalten eur/pln runder Lagerplatten den Rund-Aufpreis (unter Ø100: 39,99 EUR / 169,90 zl · Ø100-119: 49,99 / 212,90 · ab Ø120: 79,99 / 339,90), wie in Shopify. kfg-preiskurven.json bleibt OHNE Aufpreis; der Kern addiert ihn auf Sondermasse (rundAufpreis)."
  },
  "produkte": {
@@ -5195,7 +5195,7 @@
    "handle": "tischplatte-rund-160-cm-ahorn-25-mm",
    "title": "Tischplatte rund | Ø 160 cm | Ahorn | 25 mm",
    "versand": {
-    "p": "rund",
+    "p": "gross",
     "kg": 36
    }
   },
@@ -5214,7 +5214,7 @@
    "handle": "tischplatte-rund-160-cm-buche-25-mm",
    "title": "Tischplatte rund | Ø 160 cm | Buche | 25 mm",
    "versand": {
-    "p": "rund",
+    "p": "gross",
     "kg": 36
    }
   },
@@ -5233,7 +5233,7 @@
    "handle": "tischplatte-rund-160-cm-eiche-hickory-25-mm",
    "title": "Tischplatte rund | Ø 160 cm | Eiche Hickory | 25 mm",
    "versand": {
-    "p": "rund",
+    "p": "gross",
     "kg": 36
    }
   },
@@ -5252,7 +5252,7 @@
    "handle": "tischplatte-rund-160-cm-eiche-sonoma-25-mm",
    "title": "Tischplatte rund | Ø 160 cm | Eiche Sonoma | 25 mm",
    "versand": {
-    "p": "rund",
+    "p": "gross",
     "kg": 36
    }
   },
@@ -5271,7 +5271,7 @@
    "handle": "tischplatte-rund-160-cm-grau-25-mm",
    "title": "Tischplatte rund | Ø 160 cm | Grau | 25 mm",
    "versand": {
-    "p": "rund",
+    "p": "gross",
     "kg": 36
    }
   },
@@ -5290,7 +5290,7 @@
    "handle": "tischplatte-rund-160-cm-kiefer-gebleicht-25-mm",
    "title": "Tischplatte rund | Ø 160 cm | Kiefer Weiß | 25 mm",
    "versand": {
-    "p": "rund",
+    "p": "gross",
     "kg": 36
    }
   },
@@ -5309,7 +5309,7 @@
    "handle": "tischplatte-rund-160-cm-schwarz-25-mm",
    "title": "Tischplatte rund | Ø 160 cm | Schwarz | 25 mm",
    "versand": {
-    "p": "rund",
+    "p": "gross",
     "kg": 36
    }
   },

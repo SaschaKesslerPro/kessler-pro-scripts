@@ -535,7 +535,14 @@
   "inkl. MwSt., zzgl. 59,90 € Versand": "z VAT, plus 59,90 € wysyłki",
   "inkl. MwSt., zzgl. 19,90 € Versand": "z VAT, plus 19,90 € wysyłki",
   "Lagergröße versandkostenfrei · nach Maß 29,99 €": "Rozmiar magazynowy bez kosztów dostawy · na wymiar 124,90 zł",
-  "inkl. MwSt., zzgl. 29,99 € Versand": "z VAT, plus 124,90 zł wysyłki"
+  "inkl. MwSt., zzgl. 29,99 € Versand": "z VAT, plus 124,90 zł wysyłki",
+  "Ab Lager · lieferbar in 3 bis 5 Werktagen": "Z magazynu · dostawa w 3 do 5 dni roboczych",
+  "Ab Lager · lieferbar in 5 bis 7 Werktagen": "Z magazynu · dostawa w 5 do 7 dni roboczych",
+  "Ab Lager · 3 bis 5 Werktage": "Z magazynu · 3 do 5 dni roboczych",
+  "Ab Lager · 5 bis 7 Werktage": "Z magazynu · 5 do 7 dni roboczych",
+  "Lieferung 5 bis 7 Werktage nach Freigabe": "Dostawa 5 do 7 dni roboczych po zatwierdzeniu",
+  "Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet. Ab 150 cm kommt sie per Spedition, die Lieferung dauert 5 bis 7 Werktage.": "Ta wersja jest u nas artykułem magazynowym. Trafia do koszyka sklepu bez produkcji na wymiar; wysyłka jest naliczana przy kasie. Od 150 cm wysyłamy ją spedycją, dostawa trwa 5 do 7 dni roboczych.",
+  "Ab 150 cm liefern wir per Spedition: 5 bis 7 Werktage nach Freigabe.": "Od 150 cm dostarczamy spedycją: 5 do 7 dni roboczych po zatwierdzeniu."
  },
  "en": {
   "Ab Lager": "From stock",
@@ -1062,10 +1069,37 @@
   "inkl. MwSt., zzgl. 59,90 € Versand": "incl. VAT, plus €59.90 shipping",
   "inkl. MwSt., zzgl. 19,90 € Versand": "incl. VAT, plus €19.90 shipping",
   "Lagergröße versandkostenfrei · nach Maß 29,99 €": "Stock size ships free · made to measure €29.99",
-  "inkl. MwSt., zzgl. 29,99 € Versand": "incl. VAT, plus €29.99 shipping"
+  "inkl. MwSt., zzgl. 29,99 € Versand": "incl. VAT, plus €29.99 shipping",
+  "Ab Lager · lieferbar in 3 bis 5 Werktagen": "In stock · delivered in 3 to 5 working days",
+  "Ab Lager · lieferbar in 5 bis 7 Werktagen": "In stock · delivered in 5 to 7 working days",
+  "Ab Lager · 3 bis 5 Werktage": "From stock · 3 to 5 working days",
+  "Ab Lager · 5 bis 7 Werktage": "From stock · 5 to 7 working days",
+  "Lieferung 5 bis 7 Werktage nach Freigabe": "Delivery 5 to 7 working days after approval",
+  "Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet. Ab 150 cm kommt sie per Spedition, die Lieferung dauert 5 bis 7 Werktage.": "This version is a stock item. It goes into the shop basket without custom production; shipping is calculated at checkout. From 150 cm it ships by freight carrier; delivery takes 5 to 7 working days.",
+  "Ab 150 cm liefern wir per Spedition: 5 bis 7 Werktage nach Freigabe.": "From 150 cm we deliver by freight carrier: 5 to 7 working days after approval."
  },
  "muster": {
   "pl": [
+   [
+    "^zzgl\\. (.+) Speditionsversand — Lieferung 5 bis 7 Werktage nach Freigabe$",
+    "plus $1 wysyłka spedycją — dostawa 5 do 7 dni roboczych po zatwierdzeniu"
+   ],
+   [
+    "^zzgl\\. (.+) Speditionsversand — Lieferung in 5 bis 7 Werktagen$",
+    "plus $1 wysyłka spedycją — dostawa w 5 do 7 dni roboczych"
+   ],
+   [
+    "^Speditionsversand (.+) pauschal$",
+    "Wysyłka spedycją $1 ryczałt"
+   ],
+   [
+    "^Speditionsversand · zzgl\\. (.+) Versand$",
+    "Wysyłka spedycją · plus $1 dostawa"
+   ],
+   [
+    "^Lieferung bis (.+)$",
+    "Dostawa do $1"
+   ],
    [
     "^Maschine (.+)$",
     "Maszyna $1"
@@ -1432,6 +1466,26 @@
    ]
   ],
   "en": [
+   [
+    "^zzgl\\. (.+) Speditionsversand — Lieferung 5 bis 7 Werktage nach Freigabe$",
+    "plus $1 freight delivery — delivery 5 to 7 working days after approval"
+   ],
+   [
+    "^zzgl\\. (.+) Speditionsversand — Lieferung in 5 bis 7 Werktagen$",
+    "plus $1 freight delivery — delivered in 5 to 7 working days"
+   ],
+   [
+    "^Speditionsversand (.+) pauschal$",
+    "Freight delivery $1 flat rate"
+   ],
+   [
+    "^Speditionsversand · zzgl\\. (.+) Versand$",
+    "Freight delivery · plus $1 shipping"
+   ],
+   [
+    "^Lieferung bis (.+)$",
+    "Delivery by $1"
+   ],
    [
     "^Maschine (.+)$",
     "Machine $1"

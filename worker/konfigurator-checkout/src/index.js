@@ -696,7 +696,9 @@ function attributeFuer(S, K, c, body, waehrung){
       lage += ` · Abstände links ${f(ab.l)} · rechts ${f(ab.r)} · hinten ${f(ab.t)} · vorn ${f(ab.b)} cm`; }
     add(`Bearbeitung ${i+1}`, `${K.cutTypName(cut)} ${K.cutMass(cut)} · ${lage}`);
   });
-  if(body && body.__env && body.__env.LIEFERZEIT) add('Lieferzeit', body.__env.LIEFERZEIT);
+  /* Ab 150 cm laengster Seite: Spedition, 5 bis 7 Werktage nach Freigabe (Sascha 08.12.2026) */
+  if(istGross(S, K, body && body.__env)) add('Lieferzeit', 'Speditionsversand · Lieferung 5 bis 7 Werktage nach Freigabe der Zeichnung');
+  else if(body && body.__env && body.__env.LIEFERZEIT) add('Lieferzeit', body.__env.LIEFERZEIT);
   /* Sichtbar fuer den Kunden (Bestellbestaetigung, Bestellstatus): der Zeichnungs-
      und Freigabeschritt, den die Pipeline nach der Zahlung anstoesst. */
   const spr = body && ['de','pl','en'].includes(body.sprache) ? body.sprache : 'de';
