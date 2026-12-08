@@ -330,6 +330,20 @@ warenkorbLeerBis = 0;
   await checkout({ kanal:'eur', konfig:Object.assign({}, S, { form:'rect', L:149, B:80 }) }, env, null);
   const d149 = aufrufe.find(a=>/draftOrderCreate/.test(a.query));
   check('Versand: 149x80 knapp darunter → 29,99', d149 && d149.variables.input.shippingLine.price==='29.99', d149 && d149.variables.input.shippingLine);
+  /* 08.12.2026: 120 bis 149 cm ins Profil mit Oesterreich-Spedition (250 EUR) */
+  const MITTEL = 'gid://shopify/DeliveryProfile/138513482074';
+  for(const [name, k, soll] of [
+    ['rect 130x80', { form:'rect', L:130, B:80 }, MITTEL],
+    ['rect 120x75 (genau 120, kein Lagerformat)', { form:'rect', L:120, B:75 }, MITTEL],
+    ['rect 119x80', { form:'rect', L:119, B:80 }, null],
+    ['rect 160x80', { form:'rect', L:160, B:80 }, 'gid://shopify/DeliveryProfile/138357965146'],
+  ]){
+    reserven = []; aufrufe = []; storefront = [];
+    const r = await warenkorb({ kanal:'eur', konfig:Object.assign({}, S, k) }, env, null);
+    const zu = aufrufe.filter(a=>/deliveryProfileUpdate/.test(a.query) && a.variables.p.variantsToAssociate.includes(r.variantId)).map(a=>a.variables.id);
+    const ok_ = soll ? (zu.length===1 && zu[0]===soll) : !zu.includes(MITTEL) && !zu.includes('gid://shopify/DeliveryProfile/138357965146');
+    check(`Versandprofil ${name} → ${soll ? soll.split('/').pop() : 'pauschal'}`, ok_, zu);
+  }
 }
 
 console.log(`${ok} gruen, ${bad.length} rot`); bad.forEach(b=>console.log('  ✗', b));

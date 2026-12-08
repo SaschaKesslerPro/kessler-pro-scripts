@@ -114,6 +114,8 @@ export function istGross(S, K, env){
   if(env && env.VERSAND){ try{ const o = JSON.parse(env.VERSAND); if(o.grossAbCm) ab = +o.grossAbCm; }catch(e){} }
   return laengsteSeite(S, K) >= ab;
 }
+/** Ab 120 cm laengster Seite: nach Oesterreich nur per Spedition (250 EUR im Shopify-Profil). */
+export function istMittel(S, K){ return laengsteSeite(S, K) >= ((VARIANTEN._meta || {}).versand_mittel_ab_cm || 120); }
 function versandZeile(S, K, gewichtKg, kanal, env){
   let V = VERSAND_STANDARD;
   if(env && env.VERSAND){ try{ const o = JSON.parse(env.VERSAND); V = Object.assign({}, VERSAND_STANDARD, { pauschal: Object.assign({}, VERSAND_STANDARD.pauschal, o.pauschal||{}), titel: Object.assign({}, VERSAND_STANDARD.titel, o.titel||{}), gross: Object.assign({}, VERSAND_STANDARD.gross, o.gross||{}), grossTitel: Object.assign({}, VERSAND_STANDARD.grossTitel, o.grossTitel||{}) }); }catch(e){} }
@@ -543,8 +545,12 @@ export async function warenkorb(body, env, ctx){
        Reserven haben das Profil schon seit dem Anlegen. */
     /* Ab 150 cm laengster Seite ins Profil "Massanfertigung gross" (49,99) — auch eine
        Reserve, die noch im Pauschal-Profil steckt; Shopify haengt die Variante um. */
+    /* 120 bis 149 cm ins Profil "Massanfertigung 120 bis 149 cm": DE/PL wie pauschal,
+       Oesterreich 250 EUR Spedition (seit 08.12.2026). */
     const gross = istGross(S, K, env) && meta.versandprofil_gross;
+    const mittel = !gross && istMittel(S, K) && meta.versandprofil_mittel;
     if(gross) await SH.versandprofilZuordnen(env, meta.versandprofil_gross, [variante.id]);
+    else if(mittel) await SH.versandprofilZuordnen(env, meta.versandprofil_mittel, [variante.id]);
     else if(!ausVorrat) await SH.versandprofilZuordnen(env, meta.versandprofil, [variante.id]);
     /* Probe (und beim Sofortkauf gleich der echte Warenkorb): erst zurueckmelden, wenn das
        Warenkorb-Backend die Variante mit Menge 1 annimmt — sonst legt Shopyflow sie im Browser mit Menge 0 ab */

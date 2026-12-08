@@ -248,8 +248,10 @@ def item_xml(f, loc, cur, prefix, price_field):
     name_for_ship = (f.get('name') or '')
     import re as _re
     _rd = _re.search(r'\u00d8\s*(\d+(?:[.,]\d+)?)', name_for_ship)
+    _lang = 0
     if _rd:
-        _sperr = float(_rd.group(1).replace(',', '.')) >= 120
+        _lang = float(_rd.group(1).replace(',', '.'))
+        _sperr = _lang >= 120
     else:
         _dims = _re.findall(r'(\d+(?:[.,]\d+)?)\s*(?=\s*[x\u00d7]|\s*cm)', name_for_ship)
         _vals = sorted((float(d.replace(',', '.')) for d in _dims), reverse=True)
@@ -262,8 +264,13 @@ def item_xml(f, loc, cur, prefix, price_field):
         _w = 0
     if cur == 'EUR':
         _p = '0.00' if not _sperr else ('16.90' if _w <= 14 else '34.90' if _w <= 28 else '53.90' if _w <= 42 else '139.90')
-        for _c in ('DE', 'AT'):
-            lines.append('    <g:shipping><g:country>%s</g:country><g:price>%s EUR</g:price></g:shipping>' % (_c, _p))
+        # Seit 08.12.2026: nach Oesterreich ab 120 cm laengster Seite nur per Spedition,
+        # 250 EUR (Shopify-Profile "... (AT Spedition)"). In AT keine Shopping-Anzeigen dafuer.
+        _at_spedition = _lang >= 120
+        lines.append('    <g:shipping><g:country>DE</g:country><g:price>%s EUR</g:price></g:shipping>' % _p)
+        lines.append('    <g:shipping><g:country>AT</g:country><g:price>%s EUR</g:price></g:shipping>' % ('250.00' if _at_spedition else _p))
+        if _at_spedition:
+            lines.append('    <g:shopping_ads_excluded_country>AT</g:shopping_ads_excluded_country>')
     else:
         _p = '0.00' if not _sperr else ('72.50' if _w <= 14 else '149.00' if _w <= 28 else '229.00' if _w <= 42 else '600.00')
         lines.append('    <g:shipping><g:country>PL</g:country><g:price>%s PLN</g:price></g:shipping>' % _p)

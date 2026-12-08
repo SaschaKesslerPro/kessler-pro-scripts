@@ -19,7 +19,7 @@
   if (window.__KFG_LOADED) return;                      /* Idempotenz-Guard (Bootstrap-Quirk) */
   window.__KFG_LOADED = true;
 
-  var VERSION = '1.23.0';
+  var VERSION = '1.24.0';
   /* Basis-URL aus dem eigenen <script src> ableiten — so zeigen Daten und Bilder
      IMMER auf denselben Commit wie das Script (vorher liefen sie auseinander). */
   /* Auf den Commit gezogen, der am 10.09.2026 live lief — dort liegen Preiskurven,
@@ -928,7 +928,11 @@ const VERSAND_SPERRGUT={eur:[[14,6.90],[28,12.90],[42,24.90],[Infinity,59.90]], 
 function laengsteSeite(){ const d=dims(); return Math.max(+d.w||0,+d.h||0); }
 function versandBetrag(txt){ return +String(txt).replace(/[^\d,]/g,'').replace(',','.'); }
 /* {betrag, text, frei, art:'frei'|'sperrgut'|'rund'|'mass'|'gross'} fuer die aktuelle Konfiguration */
-function versandInfo(){
+/* Oesterreich ab 120 cm laengster Seite nur per Spedition: 250 EUR (Shopify-Profile seit 08.12.2026).
+   Der Konfigurator kennt das Lieferland nicht (EUR = DE und AT), deshalb nur als Hinweis. */
+const VERSAND_AT_SPEDITION={ab:120, text:'250 €'};
+function versandInfo(){ const v=versandInfoBasis(); v.at=kanal()==='eur' && laengsteSeite()>=VERSAND_AT_SPEDITION.ab; return v; }
+function versandInfoBasis(){
   const k=kanal();
   if(isStandard()){
     const hit=shopHit(), v=hit&&hit[4];
