@@ -85,6 +85,8 @@ export function konfigZuZeichnung(S, meta = {}) {
   if (S.mat === 'mpx' && S.mpxSurface === 'hpl' && S.hplBeide) {
     k.hplBeide = true;
     hw('HPL-Laminat beidseitig: Ober- und Unterseite im selben Dekor', 'Laminat HPL dwustronnie: góra i spód w tym samym dekorze', 'HPL laminate on both sides: top and underside in the same decor');
+    /* Dieser Hinweis entscheidet ueber die Fertigung: in der Zeichnung rot und als erste Zeile */
+    k.wichtig = { de: [k.hinweise.de[k.hinweise.de.length - 1]], pl: [k.hinweise.pl[k.hinweise.pl.length - 1]], en: [k.hinweise.en[k.hinweise.en.length - 1]] };
   }
 
   // Kanten: A=hinten, B=rechts, C=vorne, D=links; Rund und L-Form tragen eine Kante umlaufend

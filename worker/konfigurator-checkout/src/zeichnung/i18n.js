@@ -48,6 +48,7 @@ export const T = {
     kontrolle_titel: 'ENDKONTROLLE', kontrolle_wer: 'Prüft eine zweite Person',
     kontrolle_punkte: ['Dekor und Stärke', 'Maße', 'Ecken und Radien', 'Bohrungen, Ausschnitte', 'Kante', 'Stückzahl, Zubehör'],
     kontrolle_datum: 'Datum', kontrolle_unterschrift: 'Unterschrift', kontrolle_fuss: 'Ohne Unterschrift nicht verpacken.',
+    hpl_oben: 'HPL-Laminat: nur Oberseite', hpl_beide: 'HPL-Laminat: Ober- und Unterseite', kontrolle_hpl2: 'Laminat oben und unten',
   },
   pl: {
     untertitel: 'Rysunek techniczny — zwolnienie do produkcji',
@@ -89,6 +90,7 @@ export const T = {
     kontrolle_titel: 'KONTROLA KOŃCOWA', kontrolle_wer: 'Sprawdza druga osoba',
     kontrolle_punkte: ['dekor i grubość', 'wymiary', 'narożniki i promienie', 'otwory i wycięcia', 'obrzeże', 'ilość i akcesoria'],
     kontrolle_datum: 'Data', kontrolle_unterschrift: 'Podpis', kontrolle_fuss: 'Bez podpisu nie pakować.',
+    hpl_oben: 'Laminat HPL: tylko góra', hpl_beide: 'Laminat HPL: góra i spód', kontrolle_hpl2: 'laminat: góra i spód',
   },
   en: {
     untertitel: 'Technical drawing for production release',
@@ -130,6 +132,7 @@ export const T = {
     kontrolle_titel: 'FINAL CHECK', kontrolle_wer: 'Checked by a second person',
     kontrolle_punkte: ['decor and thickness', 'dimensions', 'corners and radii', 'holes and cut-outs', 'edge', 'quantity, accessories'],
     kontrolle_datum: 'Date', kontrolle_unterschrift: 'Signature', kontrolle_fuss: 'Do not pack without signature.',
+    hpl_oben: 'HPL laminate: top side only', hpl_beide: 'HPL laminate: top and underside', kontrolle_hpl2: 'laminate top and underside',
   },
 };
 

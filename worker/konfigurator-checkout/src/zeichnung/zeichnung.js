@@ -657,11 +657,21 @@ export function zeichnung(k, sprache) {
   if (I.istBekantet(kr)) s += linie(lx + kb + 0.8, ky, lx + kb + 0.8, ky + kh, { c: F.kante, w: 1.3 });
   s += massV(ky, ky + kh, lx + kb + 8, mm(k.staerke_mm), { von: lx + kb, size: 2.7 });
   s += txt(lx, ky - 2.5, t('kantenansicht'), { size: 2.8, bold: true });
+  /* HPL auf Multiplex (09.12.2026): Laminat als blaue Linie auf der Platte — oben, bei
+     beidseitigem Laminat auch unten — und darunter in Worten. Die Werkstatt soll die
+     zweite Seite sehen, nicht nur lesen. */
+  if (k.material === 'mpx_hpl' || k.material === 'mpx_hpl2') {
+    const beide = k.material === 'mpx_hpl2';
+    s += linie(lx, ky - 0.55, lx + kb, ky - 0.55, { c: F.mass, w: 1.0 });
+    if (beide) s += linie(lx, ky + kh + 0.55, lx + kb, ky + kh + 0.55, { c: F.mass, w: 1.0 });
+    s += linie(lx, ky + kh + 4.4, lx + 5, ky + kh + 4.4, { c: F.mass, w: 1.0 });
+    s += txt(lx + 6.5, ky + kh + 5.3, t(beide ? 'hpl_beide' : 'hpl_oben'), { size: 2.4, bold: beide, fill: F.mass });
+  }
   }
 
   /* --- Endkontrolle, nur Werkstattexemplar (Sascha 23.11.): eine zweite Person prueft
      die Platte vor dem Verpacken gegen diese Zeichnung und unterschreibt hier. */
-  if (k.exemplar === 'produktion') s += kontrollfeld(lx, ky - 7, SPALTE - 4);
+  if (k.exemplar === 'produktion') s += kontrollfeld(lx, ky - 7, SPALTE - 4, k.material === 'mpx_hpl2' ? [t('kontrolle_hpl2')] : []);
 
   // --- Tabelle der Bearbeitungen + Hinweise: unten links neben dem Schriftfeld
   const tx0 = BLATT.rand + 2, ty0 = BLATT.h - BLATT.rand - SCHRIFTFELD.h + 2.5;
@@ -673,16 +683,18 @@ export function zeichnung(k, sprache) {
     const mb = k.massband;
     zeilenTxt.push(['', t('massband')(Math.round(mb.len / 10), mb.rechts ? t('rechts') : t('links')) + ` · ${mb.typ === 'laser' ? t('massband_laser') : t('massband_sticker')} · ${t('vorne')}`]);
   }
-  for (const h of hw) zeilenTxt.push(['', String(h)]);
+  /* wichtige Hinweise (k.wichtig) zuerst und rot — sie entscheiden ueber die Fertigung */
+  const wichtig = new Set(k.wichtig ? (Array.isArray(k.wichtig) ? k.wichtig : (k.wichtig[SPR] || k.wichtig.de || [])) : []);
+  for (const h of hw) { if (wichtig.has(String(h))) zeilenTxt.unshift(['', String(h), true]); else zeilenTxt.push(['', String(h)]); }
   if (zeilenTxt.length) {
     s += linie(tx0, ty0, tx0 + tb0, ty0, { w: 0.3 });
     let yy = ty0 + 4.2;
     const maxY = BLATT.h - BLATT.rand - 1.5;
-    for (const [nn, text] of zeilenTxt) {
+    for (const [nn, text, rot] of zeilenTxt) {
       if (yy > maxY) break;
       const zeilen = umbrechen(text, tb0 - 8, 2.5, 2);
       if (nn) s += marke(tx0 + 2.6, yy - 0.9, nn);
-      zeilen.forEach((z, j) => { if (yy + j * 3.1 <= maxY) s += txt(tx0 + 6.5, yy + j * 3.1, z, { size: 2.5, fill: nn ? F.linie : F.grau }); });
+      zeilen.forEach((z, j) => { if (yy + j * 3.1 <= maxY) s += txt(tx0 + 6.5, yy + j * 3.1, z, { size: 2.5, bold: !!rot, fill: rot ? F.kante : nn ? F.linie : F.grau }); });
       yy += 3.1 * zeilen.length + 0.9;
     }
   }
@@ -708,8 +720,8 @@ export function zeichnung(k, sprache) {
 
 /** Feld "Endkontrolle" in der Randspalte: Liste zum Abhaken, Datum, Unterschrift.
     Unten buendig an yUnten, damit es nie in die Kantenansicht laeuft. */
-function kontrollfeld(x, yUnten, b) {
-  const punkte = t('kontrolle_punkte');
+function kontrollfeld(x, yUnten, b, extra = []) {
+  const punkte = [...t('kontrolle_punkte'), ...extra];
   const zh = 4.0, h = 9.5 + punkte.length * zh + 13 + 5;
   const y = yUnten - h;
   let s = `<rect x="${n(x)}" y="${n(y)}" width="${n(b)}" height="${n(h)}" fill="#ffffff" stroke="${F.linie}" stroke-width="0.35"/>`;
