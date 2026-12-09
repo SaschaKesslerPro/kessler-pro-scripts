@@ -16,6 +16,7 @@ globalThis.fetch = async (u, opt) => {
   if(u.endsWith('/admin/oauth/access_token')){ tokenAufrufe++; return new Response(JSON.stringify({ access_token:'shpca_test', scope:'write_draft_orders,read_products', expires_in:86399 }), { status:200 }); }
   if(u.includes('/api/2024-10/graphql.json') && !u.includes('/admin/')){ const b = JSON.parse(opt.body);
     storefront.push({ b, headers: opt.headers });
+    if(opt.headers['Shopify-Storefront-Private-Token'] === 'falsch') return new Response('{"errors":"Unauthorized"}', { status:401 });
     if(storefront.length <= drosselBis) return new Response(JSON.stringify({ errors:[{ message:'Throttled', extensions:{ code:'THROTTLED' } }] }), { status:200 });
     const leer = storefront.length <= warenkorbLeerBis;   /* die ersten n Proben: "ausverkauft" wie bei einer frischen Variante */
     return new Response(JSON.stringify({ data:{ cartCreate:{ cart:{ id:'gid://shopify/Cart/abc', checkoutUrl:'https://checkout.kessler-pro.com/cn/abc', lines:{ nodes:[{ quantity: leer ? 0 : 1 }] } }, warnings: leer ? [{ code:'MERCHANDISE_OUT_OF_STOCK' }] : [], userErrors:[] } } }), { status:200 }); }
@@ -394,18 +395,21 @@ warenkorbLeerBis = 0;
   reserven = ['gid://shopify/ProductVariant/6001']; aufrufe = []; storefront = []; drosselBis = 99;
   let r3 = await warenkorb({ kanal:'eur', konfig:R }, env, null, '203.0.113.7');
   check('Drosselung + Reserve: Warenkorb kommt trotzdem, probe:false, nichts geloescht', r3.variantId==='gid://shopify/ProductVariant/6001' && r3.probe===false && !aufrufe.some(a=>/productVariantsBulkDelete/.test(a.query)), { r:r3.variantId, probe:r3.probe });
-  check('Drosselung: hoechstens drei Proben (eine plus zweimal nachfassen)', storefront.length===3, storefront.length);
+  check('Drosselung + Reserve: eine Probe, kein Nachfassen', storefront.length===1, storefront.length);
   reserven = ['gid://shopify/ProductVariant/6002']; aufrufe = []; storefront = []; drosselBis = 99;
   try{ await warenkorb({ kanal:'eur', sofort:true, konfig:R }, env, null, ''); check('Drosselung + Sofortkauf abgelehnt', false); }
-  catch(e){ check('Drosselung + Sofortkauf → 502 mit Grund, Variante geloescht', e.status===502 && /Throttled/.test(e.message) && aufrufe.some(a=>/productVariantsBulkDelete/.test(a.query)), e.message); }
+  catch(e){ check('Drosselung + Sofortkauf → 502 mit Grund, Variante geloescht, drei Proben', e.status===502 && /Throttled/.test(e.message) && aufrufe.some(a=>/productVariantsBulkDelete/.test(a.query)) && storefront.length===3, e.message+' '+storefront.length); }
   reserven = ['gid://shopify/ProductVariant/6003']; aufrufe = []; storefront = []; drosselBis = 1;
-  r3 = await warenkorb({ kanal:'eur', konfig:R }, env, null, '');
-  check('Drosselung einmal, dann frei: Probe laeuft durch', r3.probe===undefined && storefront.length===2, { probe:r3.probe, n:storefront.length });
+  r3 = await warenkorb({ kanal:'eur', sofort:true, konfig:R }, env, null, '');
+  check('Sofortkauf, Drosselung einmal, dann frei: Probe laeuft durch, checkoutUrl da', r3.probe===undefined && !!r3.checkoutUrl && storefront.length===2, { probe:r3.probe, n:storefront.length });
   check('Oeffentlicher Token ohne Secret', storefront[0].headers['X-Shopify-Storefront-Access-Token']==='sf_test' && !storefront[0].headers['Shopify-Storefront-Private-Token']);
   reserven = ['gid://shopify/ProductVariant/6004']; aufrufe = []; storefront = []; drosselBis = 0;
   await warenkorb({ kanal:'eur', konfig:R }, { ...env, STOREFRONT_PRIVATE_TOKEN:'shpat_privat' }, null, '203.0.113.7');
   const h = storefront[0].headers;
   check('Privater Token + Kunden-IP, kein oeffentlicher Kopf', h['Shopify-Storefront-Private-Token']==='shpat_privat' && h['Shopify-Storefront-Buyer-IP']==='203.0.113.7' && !h['X-Shopify-Storefront-Access-Token'], h);
+  reserven = ['gid://shopify/ProductVariant/6005']; aufrufe = []; storefront = [];
+  r3 = await warenkorb({ kanal:'eur', konfig:R }, { ...env, STOREFRONT_PRIVATE_TOKEN:'falsch' }, null, '203.0.113.7');
+  check('Privater Token abgelehnt (401): weiter mit dem oeffentlichen, Warenkorb kommt', r3.variantId==='gid://shopify/ProductVariant/6005' && r3.probe===undefined && storefront.length===2 && storefront[1].headers['X-Shopify-Storefront-Access-Token']==='sf_test', { n:storefront.length, probe:r3.probe });
   drosselBis = 0;
 }
 

@@ -278,9 +278,14 @@ async function storefront(env, query, variables, sprache, ip){
   const kopf = { 'Content-Type':'application/json', 'Accept-Language': sprache || 'de' };
   if(privat){ kopf['Shopify-Storefront-Private-Token'] = privat; if(ip) kopf['Shopify-Storefront-Buyer-IP'] = ip; }
   else kopf['X-Shopify-Storefront-Access-Token'] = token;
-  const r = await fetch(`https://${env.SHOPIFY_SHOP}/api/${API_VERSION}/graphql.json`, {
-    method:'POST', headers: kopf,
-    body: JSON.stringify({ query, variables }) });
+  const url = `https://${env.SHOPIFY_SHOP}/api/${API_VERSION}/graphql.json`, body = JSON.stringify({ query, variables });
+  let r = await fetch(url, { method:'POST', headers: kopf, body });
+  /* Privater Token abgelehnt (falsch kopiert, widerrufen): nicht den ganzen Warenkorb kippen,
+     sondern mit dem oeffentlichen weitermachen — dann gilt wieder die Drosselung je Worker-IP. */
+  if(privat && token && (r.status === 401 || r.status === 403)){
+    console.warn('storefront: privater Token abgelehnt, HTTP', r.status, '— weiter mit dem oeffentlichen');
+    r = await fetch(url, { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept-Language': sprache || 'de', 'X-Shopify-Storefront-Access-Token': token }, body });
+  }
   const d = await r.json().catch(()=>null);
   if(!r.ok || !d || d.errors){
     /* Grund knapp in die Meldung: ohne ihn war am 09.12.2026 nicht zu sehen, warum jeder Warenkorb scheiterte */
@@ -297,7 +302,7 @@ const pause = (ms) => new Promise(f => setTimeout(f, ms));
     Zeile mit Menge 1 zurueckkommt, fuehrt das Warenkorb-Backend die Variante als kaufbar
     (frisch angelegte Varianten sind dort 8–14 s lang "ausverkauft"; s. Vorrat oben).
     Wiederholt cartCreate bis maxMs, dann Fehler 502. */
-export async function storefrontWarenkorb(env, { variantId, attribute, land, sprache, maxMs = 6000, ip }){
+export async function storefrontWarenkorb(env, { variantId, attribute, land, sprache, maxMs = 6000, ip, nachfassen = 2 }){
   const q = `mutation kfgCart($in:CartInput!){ cartCreate(input:$in){ cart{ id checkoutUrl lines(first:1){ nodes{ quantity } } } warnings{ code } userErrors{ field message code } } }`;
   const eingabe = { lines: [{ merchandiseId: variantId, quantity: 1, attributes: attribute || [] }], buyerIdentity: { countryCode: land } };
   const bis = Date.now() + maxMs;
@@ -307,7 +312,7 @@ export async function storefrontWarenkorb(env, { variantId, attribute, land, spr
     try{ d = await storefront(env, q, { in: eingabe }, sprache, ip); }
     catch(e){
       /* gedrosselt: hoechstens zweimal nachfassen — jeder weitere Aufruf verlaengert die Drosselung */
-      if(e.gedrosselt && ++gedrosselt <= 2 && Date.now() + 1300 < bis){ await pause(1300); continue; }
+      if(e.gedrosselt && ++gedrosselt <= nachfassen && Date.now() + 1300 < bis){ await pause(1300); continue; }
       throw e;
     }
     const res = d && d.cartCreate;

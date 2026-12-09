@@ -558,14 +558,16 @@ export async function warenkorb(body, env, ctx, ip){
     else if(!ausVorrat) await SH.versandprofilZuordnen(env, meta.versandprofil, [variante.id]);
     /* Probe (und beim Sofortkauf gleich der echte Warenkorb): erst zurueckmelden, wenn das
        Warenkorb-Backend die Variante mit Menge 1 annimmt — sonst legt Shopyflow sie im Browser mit Menge 0 ab */
-    try{ cart = await SH.storefrontWarenkorb(env, { variantId: variante.id, attribute, land, sprache, maxMs: ausVorrat ? 6000 : 15000, ip }); }
+    try{ cart = await SH.storefrontWarenkorb(env, { variantId: variante.id, attribute, land, sprache, maxMs: ausVorrat ? 6000 : 15000, ip,
+      /* Reserve ohne Sofortkauf: bei Drosselung nicht warten — der Klick dauerte sonst 8 s (Sascha 09.12.) */
+      nachfassen: ausVorrat && !body.sofort ? 0 : 2 }); }
     catch(e){
       /* Storefront drosselt den Worker (09.12.2026, "Throttled"): die Probe faellt aus, die Variante
          selbst ist in Ordnung. Eine umgeschriebene Reserve ist nach ~1 s kaufbar, und den echten
          Warenkorb legt der Browser des Kunden an (Shopyflow, eigene IP). Darum hier weiter statt
          Abbruch. Nicht beim Sofortkauf (der braucht die checkoutUrl aus genau diesem Warenkorb)
          und nicht bei einer frisch angelegten Variante (8–14 s nicht kaufbar). */
-      if(e.gedrosselt && ausVorrat && !body.sofort){ cart = null; probeOhne = true; console.warn('probe uebersprungen', e.message); await new Promise(f => setTimeout(f, 800)); }
+      if(e.gedrosselt && ausVorrat && !body.sofort){ cart = null; probeOhne = true; console.warn('probe uebersprungen', e.message); await new Promise(f => setTimeout(f, 300)); }
       else throw e;
     }
     /* Nachkontrolle: hat ein gleichzeitiger Klick dieselbe Reserve erwischt, traegt sie jetzt eine andere SKU */
