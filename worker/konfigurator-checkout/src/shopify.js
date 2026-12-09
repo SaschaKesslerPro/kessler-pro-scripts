@@ -297,6 +297,19 @@ async function storefront(env, query, variables, sprache, ip){
   }
   return d.data;
 }
+/** Fuer /health?storefront=1: welcher Token ist im Einsatz, und nimmt Shopify ihn an?
+    Liest nur den Shopnamen. Gibt keinen Token-Inhalt zurueck. */
+export async function storefrontStatus(env){
+  const url = `https://${env.SHOPIFY_SHOP}/api/${API_VERSION}/graphql.json`, body = JSON.stringify({ query: '{ shop { name } }' });
+  const probe = async (kopf) => { try{ const r = await fetch(url, { method:'POST', headers: Object.assign({ 'Content-Type':'application/json' }, kopf), body });
+      const d = await r.json().catch(()=>null); const e0 = d && d.errors && (Array.isArray(d.errors) ? d.errors[0] : d.errors);
+      return r.ok && d && d.data && d.data.shop ? 'ok' : (e0 ? String((e0 && e0.message) || e0).slice(0, 80) : 'HTTP ' + r.status); }catch(e){ return 'Fehler ' + e.message; } };
+  const out = {};
+  if(env.STOREFRONT_PRIVATE_TOKEN) out.privat = await probe({ 'Shopify-Storefront-Private-Token': env.STOREFRONT_PRIVATE_TOKEN });
+  else out.privat = 'nicht gesetzt';
+  if(env.STOREFRONT_TOKEN) out.oeffentlich = await probe({ 'X-Shopify-Storefront-Access-Token': env.STOREFRONT_TOKEN });
+  return out;
+}
 const pause = (ms) => new Promise(f => setTimeout(f, ms));
 /** Warenkorb mit genau dieser Variante anlegen. Dient zugleich als Probe: erst wenn die
     Zeile mit Menge 1 zurueckkommt, fuehrt das Warenkorb-Backend die Variante als kaufbar

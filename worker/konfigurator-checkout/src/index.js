@@ -136,7 +136,8 @@ export default {
       if(req.method === 'GET' && pfad === '/health'){
         let shopify = 'nicht geprueft';
         if(url.searchParams.get('shopify')==='1'){ try{ await adminToken(env); shopify = 'ok · ' + SH.tokenScope(); }catch(e){ shopify = e.message + (e.detail?': '+JSON.stringify(e.detail).slice(0,200):''); } }
-        return json({ ok:true, version: API_VERSION, shopify, kv: !!env.ZEICHNUNGEN, mail: env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS ? `smtp ${env.SMTP_HOST}` : env.RESEND_API_KEY ? 'resend' : 'keiner', publicUrl: env.PUBLIC_URL||'' }, 200, cors);
+        const storefront = url.searchParams.get('storefront')==='1' ? await SH.storefrontStatus(env) : undefined;
+        return json({ ok:true, version: API_VERSION, shopify, storefront, kv: !!env.ZEICHNUNGEN, mail: env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS ? `smtp ${env.SMTP_HOST}` : env.RESEND_API_KEY ? 'resend' : 'keiner', publicUrl: env.PUBLIC_URL||'' }, 200, cors);
       }
       if(req.method === 'POST' && pfad === '/checkout'){
         if(!cors['Access-Control-Allow-Origin']) return json({ fehler:'Origin nicht erlaubt' }, 403, cors);
