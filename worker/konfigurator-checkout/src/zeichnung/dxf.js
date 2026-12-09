@@ -41,7 +41,7 @@ function polylinie(layer, punkte, geschlossen = true) {
   for (const p of punkte) {
     s += paar(0, 'VERTEX') + paar(8, layer)
        + paar(10, f(p.x)) + paar(20, f(p.y)) + paar(30, f(0));
-    if (p.bulge) s += paar(42, f(p.bulge));
+    if (p.bulge) s += paar(42, p.bulge.toFixed(6));   /* 6 Stellen: mit 3 weicht ein R600-Viertelkreis 0,2 mm ab */
   }
   return s + paar(0, 'SEQEND') + paar(8, layer);
 }

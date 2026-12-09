@@ -41,6 +41,16 @@ function atelierNotchDimensions(x,y,sc,pw,ph,g){
   const vx=left?x0+18:x1-18;
   out+=`<path class="atelier_dimension" d="M${vx} ${y0+5}V${y1-5} M${vx-5} ${y0+5}h10 M${vx-5} ${y1-5}h10" fill="none" stroke="#565656" stroke-width="1.3" pointer-events="none"/>`;
   out+=atelierLabel(cx,cy+22,`Tiefe ${fmt(g.ah)} cm`);
+  // Wunschradius der Innenecke (Kern 1.26.0): Marke im Material, direkt am Bogen.
+  if(lfInnenEcke()){
+    const gp=lfPts(), at=gp.ord.indexOf(-1);
+    if(at>=0){
+      const e=eckRundung(gp.pts.map(([px,py])=>[x+px*sc,y+py*sc]),gp.rad.map(r=>r*sc),at,gp.frei);
+      const lx=e.mitte[0]-e.aus[0]*30, ly=e.mitte[1]-e.aus[1]*30;
+      out+=`<path class="atelier_dimension" d="M${e.mitte[0]} ${e.mitte[1]}L${lx} ${ly}" fill="none" stroke="#565656" stroke-width="1.3" pointer-events="none"/>`;
+      out+=atelierLabel(lx,ly,`R ${lfInnenR()}`);
+    }
+  }
   return out;
 }
 function atelierBauchDimensions(x,y,sc,pw,ph,g){

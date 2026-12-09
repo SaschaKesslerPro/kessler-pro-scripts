@@ -367,5 +367,23 @@ warenkorbLeerBis = 0;
   }
 }
 
+/* Innenradius der L-Form nach Kundenwunsch (Kern 1.26.0, 09.12.2026): zaehlt wie
+   eine gerundete Ecke (19,90), steht in Form & Maß und in den Rohdaten; zu gross → 400. */
+{
+  const M = { ...S, dekor:'hikora', lf:{L:120,B:170,aw:60,ah:100,pos:'vl',schnitt:'gerade',ri:600} };
+  aufrufe = [];
+  let r2 = await checkout({ kanal:'eur', konfig:{ ...M, lf:{ ...M.lf, ri:0 } } }, env, null);
+  const ohne = r2.preis;
+  r2 = await checkout({ kanal:'eur', konfig:M }, env, null);
+  const li2 = letzterAufruf.variables.input.lineItems[0];
+  check('Innenradius R600: Preis = ohne + 19,90', Math.abs(r2.preis-(ohne+19.9))<0.001, { ohne, mit:r2.preis });
+  check('Innenradius R600: steht in Form & Maß', li2.customAttributes.some(a=>a.key==='Form & Maß' && /Innenecke R600/.test(a.value)), li2.customAttributes.find(a=>a.key==='Form & Maß'));
+  check('Innenradius R600: Rohdaten tragen lf.ri', (()=>{ const t=li2.customAttributes.filter(a=>/^_kfg_konfig_\d$/.test(a.key)).sort((x,y)=>x.key.localeCompare(y.key)).map(a=>a.value).join(''); try{ return JSON.parse(t).lf.ri===600; }catch(e){ return false; } })());
+  try{ await checkout({ kanal:'eur', konfig:{ ...M, lf:{ ...M.lf, ri:900 } } }, env, null); check('Innenradius 900 abgelehnt', false); }
+  catch(e){ check('Innenradius 900 bei Ausklinkung 60 cm → 400', e.status===400 && /Innenradius/.test(e.message), e.message); }
+  r2 = await checkout({ kanal:'eur', konfig:{ ...M, lf:{ ...M.lf, schnitt:'schraeg', ri:600 } } }, env, null);
+  check('Innenradius bei Schräge ignoriert', !letzterAufruf.variables.input.lineItems[0].customAttributes.some(a=>/Innenecke R600/.test(a.value)));
+}
+
 console.log(`${ok} gruen, ${bad.length} rot`); bad.forEach(b=>console.log('  ✗', b));
 process.exit(bad.length?1:0);

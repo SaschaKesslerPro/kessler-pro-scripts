@@ -107,16 +107,20 @@ export function konfigZuZeichnung(S, meta = {}) {
     /* Fertigungsradius nach Kante (Senior 03.09.): ABS/PVC geklebt R50, sonst R10 —
        gilt an der Innenecke und bei der Schraege an A und B. */
     const innen = S.edges[0] === 'abs' ? 50 : 10;
+    /* Wunschradius der Innenecke (Kern 1.26.0): nur beim geraden Schnitt, sonst Fertigungsregel */
+    const wunsch = !g.schraeg && K.lfInnenEcke && K.lfInnenEcke() ? K.lfInnenR() : 0;
     k.lform = {
       L: cm(S.lf.L), B: cm(S.lf.B), aw: cm(S.lf.aw), ah: cm(S.lf.ah),
       pos: S.lf.pos || 'vr',   /* Vorgabe seit v1.17.2: vorne rechts (Senior 03.09.) */
       schraeg: !!g.schraeg, winkel: g.winkel,
       u: g.schraeg ? Math.round((g.u || 0) * 10) : 0,   /* Versatz von A gegenueber der Ausklinkungskante, mm (Senior 08.09.) */
-      innenradius: innen,                          /* Innenecke bzw. Mindestradius an A und B */
+      innenradius: wunsch || innen,                /* Innenecke bzw. Mindestradius an A und B */
+      innenWunsch: wunsch > 0,                     /* true = vom Kunden gewaehlt, darf ueber die halbe Kante hinaus */
       radien: (S.lfR || [0, 0, 0, 0, 0]).map((v) => +v || 0),
     };
     const kanteTxt = S.edges[0] === 'abs' ? ['ABS-Kante geklebt', 'krawędź ABS klejona', 'glued ABS edge'] : ['Kante ohne ABS', 'krawędź bez ABS', 'edge without ABS'];
-    if (!g.schraeg) hw(`Innenecke der Ausklinkung R ${innen} mm — ${kanteTxt[0]} (Fertigungsregel)`, `Narożnik wewnętrzny wycięcia R ${innen} mm — ${kanteTxt[1]} (zasada produkcji)`, `Inner corner of the notch R ${innen} mm — ${kanteTxt[2]} (production rule)`);
+    if (!g.schraeg && wunsch) hw(`Innenecke der Ausklinkung R ${wunsch} mm — Kundenwunsch (Standard R ${innen} mm)`, `Narożnik wewnętrzny wycięcia R ${wunsch} mm — życzenie klienta (standard R ${innen} mm)`, `Inner corner of the notch R ${wunsch} mm — customer request (standard R ${innen} mm)`);
+    else if (!g.schraeg) hw(`Innenecke der Ausklinkung R ${innen} mm — ${kanteTxt[0]} (Fertigungsregel)`, `Narożnik wewnętrzny wycięcia R ${innen} mm — ${kanteTxt[1]} (zasada produkcji)`, `Inner corner of the notch R ${innen} mm — ${kanteTxt[2]} (production rule)`);
     else hw(`Schräge von B (Plattenkante) nach A, Winkel bei B ${g.winkel}°; A–C gerade ${Math.round(cm(g.ac))} mm · A und B mindestens R ${innen} mm — ${kanteTxt[0]} (Fertigungsregel)`, `Skos od B (krawędź blatu) do A, kąt w B ${g.winkel}°; A–C proste ${Math.round(cm(g.ac))} mm · A i B co najmniej R ${innen} mm — ${kanteTxt[1]} (zasada produkcji)`, `Bevel from B (edge of the top) to A, angle at B ${g.winkel}°; A–C straight ${Math.round(cm(g.ac))} mm · A and B at least R ${innen} mm — ${kanteTxt[2]} (production rule)`);
   }
   /* Bauchausschnitt (v1.19.0 Trapez, v1.20.0 Welle). Die Kontur kommt fertig aus

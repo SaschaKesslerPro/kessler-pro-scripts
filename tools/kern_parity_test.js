@@ -27,6 +27,7 @@ function zufall(){
     massband:mat==='szwal'?pick(['none','laser','sticker']):'none', massbandNull:pick(['links','rechts']), machine:'', maschineMass:pick(['52x18.1','48x18.1','auto']), cuts:[]};
   if(S.mpxSurface==='hpl') S.dekor=pick(['ahorn','buk','hikora','weiss']);
   S.lf.aw=10+Math.floor(rnd()*(S.lf.L-20)); S.lf.ah=10+Math.floor(rnd()*(S.lf.B-20));
+  S.lf.ri=rnd()<0.4?pick([0,30,60,120,200,300,600,900]):0;   /* Innenradius nach Wunsch (v1.26.0); der Kern klemmt auf die Ausklinkung */
   S.lf.winkel=rnd()<0.7?91+Math.floor(rnd()*89):0;      /* Winkel bei B (08.09.), 0 = Vorgabe; der Kern klemmt auf das Maximum */
   /* Lagergroesse mit 35 % Wahrscheinlichkeit */
   if(rnd()<0.35 && (form==='rect'||form==='round')){ const keys=Object.keys(SHOP).filter(k=>k.startsWith(`${mat}|${form}|${mat==='mpx'?'sperrholz-natur':S.dekor}|${S.thick}|`));

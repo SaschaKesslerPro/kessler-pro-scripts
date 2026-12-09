@@ -705,6 +705,38 @@ const pruef=(name,ok,detail)=>{ if(ok)gruen++; else rot.push(name+(detail?' — 
   }
   console.log('⑫ HPL-Dekore geprueft');
 
+  /* ══ ⑬ Innenradius der L-Form nach Wunsch (Sascha 09.12.) ═══════════════════
+     Anfrage Mueller: Eckplatte 120 x 170, Ausklinkung 60 x 100 vorne links, R600.
+     Der Radius kommt aus dem geteilten Link, kostet wie eine gerundete Ecke,
+     klemmt auf die Ausklinkung und faellt bei R50 auf die Fertigungsregel zurueck. */
+  {
+    const hash='#m=dekor&d=hikora&f=lform&t=25&ll=120&lb=170&aw=60&ah=100&lp=vl&ls=g&lr=0-0-0-0-0&li=600&e=abs%2Cabs%2Cabs%2Cabs';
+    const ctx=await b.newContext({viewport:{width:1440,height:1000}}); const p=await ctx.newPage();
+    p.on('pageerror',e=>rot.push('JS-Fehler: '+e.message));
+    await p.goto(`${HOST}/_spiegel/atelier.html${hash}`,{waitUntil:'load'});
+    await p.waitForFunction(()=>document.querySelector('[data-kfg-root]')?.dataset.ready==='true',{timeout:40000});
+    await p.waitForTimeout(2200);
+    p.klick=async x=>{await p.evaluate(q=>document.querySelector(q).click(),x);await p.waitForTimeout(450);};
+    const lage=()=>p.evaluate(()=>{ const s=window.KFG.atelier.snapshot(), f=document.getElementById('fLI');
+      return {ri:s.config.lf.ri,total:s.price.total,ecken:s.price.ecken,feld:document.getElementById('inLI').value,sichtbar:getComputedStyle(f).display!=='none',
+        hash:location.hash,marke:[...document.querySelectorAll('.atelier_dimension text')].some(t=>t.textContent==='R 600'),pfad:window.KFG.atelier.outline()}; });
+    const setze=async v=>{ await p.evaluate(val=>{const e=document.getElementById('inLI');e.value=val;e.dispatchEvent(new Event('input',{bubbles:true}));},v); await p.waitForTimeout(1100); };
+    let l=await lage();
+    pruef('⑬ Link stellt R600 wieder her, Preis 247,70', l.ri===600&&Math.abs(l.total-247.7)<0.001&&Math.abs(l.ecken-19.9)<0.001&&l.feld==='600'&&l.sichtbar, JSON.stringify(l));
+    pruef('⑬ Kontur traegt einen Bogen mit Radius 60 cm', (()=>{ const m=l.pfad.match(/A ([\d.]+) ([\d.]+) 0 0 0 0,70/); return !!m&&Math.abs(+m[1]-60)<1e-6&&Math.abs(+m[2]-60)<1e-6; })(), l.pfad);
+    await p.klick('.step_nav [data-step="1"]');
+    l=await lage(); pruef('⑬ Masszeichnung zeigt die Marke R 600', l.marke);
+    await setze('900'); l=await lage();
+    pruef('⑬ 900 mm klemmt auf die Ausklinkung (600)', l.ri===600&&l.feld==='600', JSON.stringify(l));
+    await setze('50'); l=await lage();
+    pruef('⑬ R50 ist die Fertigungsregel: kein Aufpreis, kein li im Link', l.ri===0&&Math.abs(l.total-227.8)<0.001&&!/[#&]li=/.test(l.hash), JSON.stringify(l));
+    await setze('300'); await p.klick('#lfCutChips [data-ls="schraeg"]'); await p.waitForTimeout(400);
+    l=await lage();
+    pruef('⑬ Schraeger Schnitt blendet das Feld aus, Innenecke zaehlt nicht mehr', !l.sichtbar&&!/[#&]li=/.test(l.hash), JSON.stringify(l));
+    await ctx.close();
+  }
+  console.log('⑬ Innenradius geprueft');
+
   console.log('⑧ Vollbild und Masszahlen geprueft');
 
   await b.close();

@@ -190,6 +190,7 @@ export function bearbeitungPl(k){
   if(k.lform){
     lang.push(`Kształt L: wycięcie ${z(k.lform.aw)} × ${z(k.lform.ah)} mm${k.lform.schraeg ? ', ukośne' : ''}`);
     if((k.lform.radien || []).some(r => r > 0)){ lang.push('Promienie narożników: według rysunku'); kurz.push('PROMIENIE'); }
+    if(k.lform.innenWunsch){ lang.push(`Narożnik wewnętrzny wycięcia: R${z(k.lform.innenradius)} (życzenie klienta)`); kurz.push(`R${z(k.lform.innenradius)} WEWN.`); }
   }
   if(k.bauch){
     lang.push(`Wycięcie brzuszne (${k.bauch.welle ? 'fala' : 'trapez'})`); kurz.push('WYC. BRZUSZNE');

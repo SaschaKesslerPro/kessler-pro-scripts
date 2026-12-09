@@ -350,9 +350,23 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
     return auto ? `${eigen} + ${auto}` : eigen;
   }
 
-  function cornerAuto(){ return lfAutoEcken()+bsAutoEcken(); }
+  function cornerAuto(){ return lfAutoEcken()+bsAutoEcken()+lfInnenEcke(); }
 
-  function cornerAutoLabel(){ return cornerAuto()>0 ? `Schräge R${lfMinR()*10} (Fertigungsregel)` : ''; }
+  function cornerAutoLabel(){ const t=[];
+    if(lfAutoEcken()+bsAutoEcken()>0) t.push(`Schräge R${lfMinR()*10} (Fertigungsregel)`);
+    if(lfInnenEcke()) t.push(`Innenecke R${lfInnenR()}`);
+    return t.join(' + '); }
+  /* Wird ueberhaupt eine Rundung gezeigt? Auch die automatischen zaehlen. */
+  function cornerSichtbar(){ return cornerCount()>0 || cornerAuto()>0; }
+  function cornerLabel(){
+    const idx=cornerIdx(), on=idx.filter(i=>cornerR(i)>0), auto=cornerAutoLabel();
+    if(!on.length) return auto || 'eckig';
+    const uniq=[...new Set(on.map(cornerR))];
+    const eigen = uniq.length===1
+      ? `R${uniq[0]} · ${on.length===idx.length?(idx.length===6?'alle sechs':idx.length===5?'alle fünf':'alle vier'):on.map(cornerName).join(', ')}`
+      : on.map(i=>`${cornerName(i)} R${cornerR(i)}`).join(' · ');
+    return auto ? `${eigen} + ${auto}` : eigen;
+  }
 
   function cornerSichtbar(){ return cornerCount()>0 || cornerAuto()>0; }
 
@@ -385,6 +399,12 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
 
   function lfMinR(){ return S.edges[0]==='abs' ? 5 : 1; }
 
+  function lfInnenMax(){ const m=lfMasse(); return Math.max(lfMinR()*10, Math.floor(Math.min(m.ah*10-lfCornerR(1), m.aw*10-lfCornerR(2)))); }
+
+  function lfInnenR(){ const mn=lfMinR()*10; if(S.form!=='lform'||lfSchraeg()) return mn; const v=Math.round(+(S.lf||{}).ri||0); return v>mn ? Math.min(v, lfInnenMax()) : mn; }
+
+  function lfInnenEcke(){ return S.form==='lform' && !lfSchraeg() && lfInnenR()>lfMinR()*10 ? 1 : 0; }
+
   const LF_WINKEL = 120;   /* Vorgabe fuer den Winkel bei B, wenn "schraeg" gewaehlt wird */
 
   const LF_MIN_AC = 10;    /* cm, die von A–C mindestens gerade bleiben */
@@ -407,11 +427,15 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
        bekommt auch B mindestens den Fertigungsradius (Senior 03.09.), sonst der vom
        Kunden gewaehlte Radius der Aussenecke. */
     const rmin=lfMinR();
-    let rad=pts.map((_,i)=>ord[i]<0 ? rmin : (schr&&i===1 ? Math.max(rmin, lfCornerR(ord[i])/10) : lfCornerR(ord[i])/10));
+    const rin=schr ? rmin : lfInnenR()/10, wunsch=!schr && lfInnenEcke()===1;
+    let rad=pts.map((_,i)=>ord[i]<0 ? rin : (schr&&i===1 ? Math.max(rmin, lfCornerR(ord[i])/10) : lfCornerR(ord[i])/10));
+    /* frei = diese Ecke darf die Kante bis zum Tangentenpunkt des Nachbarn nutzen
+       (nur der Wunschradius der Innenecke) — sonst gilt die halbe Kante. */
+    let frei=pts.map((_,i)=>ord[i]<0 && wunsch);
     const mx=(pos==='hl'||pos==='vl'), my=(pos==='vr'||pos==='vl');
     pts=pts.map(([x,y])=>[mx?L-x:x, my?B-y:y]);
-    if(mx!==my){ pts.reverse(); ord.reverse(); rad.reverse(); }
-    return {pts, ord, rad, L, B, aw, ah, pos, u, winkel:lfWinkel()};
+    if(mx!==my){ pts.reverse(); ord.reverse(); rad.reverse(); frei.reverse(); }
+    return {pts, ord, rad, frei, L, B, aw, ah, pos, u, winkel:lfWinkel()};
   }
 
   function lfGeo(){
@@ -573,7 +597,7 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
     return isFinite(best)?best:(dx>0?d.w-px:dx<0?px:dy>0?d.h-py:py);
   }
 
-  function cornerSum(){ return radienpreis(cornerCount()+lfAutoEcken()+bsAutoEcken()); }
+  function cornerSum(){ return radienpreis(cornerCount()+cornerAuto()); }
 
   function lfAutoEcken(){
     if(S.form!=='lform'||!lfSchraeg()) return 0;
@@ -703,7 +727,7 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
   return { calc, isStandard, needsOffer, shopHit, hitPreis, kurvenPreis, kurvenSchluessel,
            areaM2, perimM, dims, lfGeo, lfPts, cornerCount, cornerLabel, cornerName,
            massbandStrecke, massbandName, cutPrice, cutMass, cutTypName, presetCount, cutAbstaende,
-           dekorList, ensureDekor, kanal, auf90, lfAutoEcken, lfMinR, lfWinkel, lfWinkelMax, lfU, rules,
+           dekorList, ensureDekor, kanal, auf90, lfAutoEcken, lfMinR, lfInnenMax, lfInnenR, lfInnenEcke, cornerAutoLabel, lfWinkel, lfWinkelMax, lfU, rules,
            bsGeo, bsPts, bsWelle, bsOrd, bsAutoEcken, bsSchnittCm };
 }
 export { preisKern };

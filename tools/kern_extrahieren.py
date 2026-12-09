@@ -30,7 +30,7 @@ NAMEN = [
   'cornerFormOk','cornerPerCorner','cornerR','cornerIdx','cornerCount','cornerMax','cornerName','cornerLabel',
   'cornerAuto','cornerAutoLabel','cornerSichtbar',   # 17.09.: automatische Rundung als Etikett — cornerLabel() greift darauf zu
   'clampCorner','setCorner','setAllCorners',
-  'lfPos','lfSchraeg','lfMinR','LF_WINKEL','LF_MIN_AC','lfMasse','lfWinkelMax','lfWinkel','lfU','lfPts','lfGeo','lfSchnittCm','lfCornerName','lfCornerR','lfNotchCenter','lfInNotch',
+  'lfPos','lfSchraeg','lfMinR','lfInnenMax','lfInnenR','lfInnenEcke','LF_WINKEL','LF_MIN_AC','lfMasse','lfWinkelMax','lfWinkel','lfU','lfPts','lfGeo','lfSchnittCm','lfCornerName','lfCornerR','lfNotchCenter','lfInNotch',
   'massbandEintrag','massbandPreis','massbandName','massbandStrecke',
   'cutLen','cutPrice','cutBox','cutMass','cutTypName','presetCount','kanalLfmPreis','kanalPunkte','polyAbs',
   'maschineMass','maxTiefe','cutMinEdge','cutAbstaende','konturAbstand',
@@ -81,7 +81,7 @@ fuss = '''
   return { calc, isStandard, needsOffer, shopHit, hitPreis, kurvenPreis, kurvenSchluessel,
            areaM2, perimM, dims, lfGeo, lfPts, cornerCount, cornerLabel, cornerName,
            massbandStrecke, massbandName, cutPrice, cutMass, cutTypName, presetCount, cutAbstaende,
-           dekorList, ensureDekor, kanal, auf90, lfAutoEcken, lfMinR, lfWinkel, lfWinkelMax, lfU, rules,
+           dekorList, ensureDekor, kanal, auf90, lfAutoEcken, lfMinR, lfInnenMax, lfInnenR, lfInnenEcke, cornerAutoLabel, lfWinkel, lfWinkelMax, lfU, rules,
            bsGeo, bsPts, bsWelle, bsOrd, bsAutoEcken, bsSchnittCm };
 }
 export { preisKern };

@@ -313,7 +313,7 @@ function pruefeKonfig(S){
   if(S.form==='rect'){ S.L=num(S.L,20,300); S.B=num(S.B,20,200); }
   if(S.form==='round'){ S.D=num(S.D,20,160); }
   if(S.form==='lform'){ S.lf=S.lf||{}; S.lf.L=num(S.lf.L,20,300); S.lf.B=num(S.lf.B,20,200); S.lf.aw=num(S.lf.aw,1,S.lf.L-1); S.lf.ah=num(S.lf.ah,1,S.lf.B-1); }
-  if(S.form==='lform'){ delete S.lf.sb; S.lf.winkel = S.lf.winkel == null ? 120 : num(S.lf.winkel, 91, 179); S.lf.schnitt = S.lf.schnitt==='schraeg' ? 'schraeg' : 'gerade'; if(S.lf.pos!=null && !['hr','hl','vr','vl'].includes(S.lf.pos)) S.lf.pos=null; }
+  if(S.form==='lform'){ delete S.lf.sb; S.lf.winkel = S.lf.winkel == null ? 120 : num(S.lf.winkel, 91, 179); S.lf.schnitt = S.lf.schnitt==='schraeg' ? 'schraeg' : 'gerade'; S.lf.ri = S.lf.schnitt==='schraeg' ? 0 : Math.max(0, Math.min(3000, Math.round(+S.lf.ri||0)));   /* Innenradius nach Wunsch, mm (Kern 1.26.0) */ if(S.lf.pos!=null && !['hr','hl','vr','vl'].includes(S.lf.pos)) S.lf.pos=null; }
   /* Bauchausschnitt (v1.19.0 Trapez, v1.20.0 auch als Welle): sechs Masse, zwei
      Winkel, Schnittart und die sechs Eckradien. Die Preisrechnung selbst kommt
      wortgleich aus dem Konfigurator (preis-kern.js), hier wird nur geklemmt. */
@@ -382,6 +382,7 @@ function pruefeFertigungsmasse(S, K){
   if(S.form==='lform'){
     if(!(S.lf.aw>=10 && S.lf.aw<=Math.max(10, L-10))) bad('Ausklinkung Breite');
     if(!(S.lf.ah>=10 && S.lf.ah<=Math.max(10, B-10))) bad('Ausklinkung Tiefe');
+    if(K.lfInnenMax && S.lf.ri > K.lfInnenMax()) bad(`Innenradius höchstens ${K.lfInnenMax()} mm`);
   }
   /* Bauchausschnitt: dieselben Grenzen wie validate() im Konfigurator. Gerechnet
      wird mit der abgeleiteten Geometrie, nicht mit den Rohfeldern — beim Trapez
@@ -683,7 +684,7 @@ function attributeFuer(S, K, c, body, waehrung){
   }
   else if(S.form==='lform'){
     const g = K.lfGeo();
-    add('Form & Maß', `L-Form ${S.lf.L} × ${S.lf.B} cm · Ausklinkung ${S.lf.aw} × ${S.lf.ah} cm ${LF_POS[S.lf.pos || 'vr']}${g.schraeg ? ` · schräg, Winkel bei B ${g.winkel}° · Schräge B→A, A–C gerade ${f(g.ac)} cm` : ' · gerade'}`);
+    add('Form & Maß', `L-Form ${S.lf.L} × ${S.lf.B} cm · Ausklinkung ${S.lf.aw} × ${S.lf.ah} cm ${LF_POS[S.lf.pos || 'vr']}${g.schraeg ? ` · schräg, Winkel bei B ${g.winkel}° · Schräge B→A, A–C gerade ${f(g.ac)} cm` : ' · gerade'}${K.lfInnenEcke && K.lfInnenEcke() ? ` · Innenecke R${K.lfInnenR()}` : ''}`);
   } else add('Form & Maß', `${S.mat==='szwal'?'Nähtischplatte':'Rechteck'} ${d.w} × ${d.h} cm`);
   const kanten = S.form==='round' ? [S.edges[0]] : S.edges;
   const uniq = [...new Set(kanten)];

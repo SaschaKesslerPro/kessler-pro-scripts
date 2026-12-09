@@ -41,11 +41,13 @@ export function kontur(k) {
     const radK = lf.radien || [], rmin = lf.innenradius || 0;
     const diag = lf.schraeg ? [1] : [];
     let rad = pts.map((_, i) => ord[i] < 0 ? rmin : (diag.indexOf(i) >= 0 ? Math.max(rmin, +radK[ord[i]] || 0) : (+radK[ord[i]] || 0)));
-    let auto = pts.map((_, i) => ord[i] < 0 || (diag.indexOf(i) >= 0 && (+radK[ord[i]] || 0) < rmin));   // Radius aus der Fertigungsregel
+    const wunsch = !lf.schraeg && !!lf.innenWunsch;   // Innenradius nach Kundenwunsch (Kern 1.26.0)
+    let auto = pts.map((_, i) => ord[i] < 0 ? !wunsch : (diag.indexOf(i) >= 0 && (+radK[ord[i]] || 0) < rmin));   // Radius aus der Fertigungsregel
+    let frei = pts.map((_, i) => ord[i] < 0 && wunsch);   // darf die Kante bis zum Tangentenpunkt des Nachbarn nutzen
     const mx = lf.pos === 'hl' || lf.pos === 'vl', my = lf.pos === 'vr' || lf.pos === 'vl';
     pts = pts.map(([x, y]) => [mx ? L - x : x, my ? B - y : y]);
-    if (mx !== my) { pts.reverse(); ord.reverse(); rad.reverse(); auto.reverse(); }
-    return pts.map(([x, y], i) => ({ x, y, r: rad[i], ord: ord[i], auto: auto[i] }));
+    if (mx !== my) { pts.reverse(); ord.reverse(); rad.reverse(); auto.reverse(); frei.reverse(); }
+    return pts.map(([x, y], i) => ({ x, y, r: rad[i], ord: ord[i], auto: auto[i], frei: frei[i] }));
   }
   const B = k.laenge_mm, H = k.breite_mm;
   return [
@@ -82,7 +84,10 @@ export function verrunden(pts) {
     if (r > EPS && theta > 1e-6 && Math.abs(theta - Math.PI) > 1e-6) {
       const tanHalb = Math.tan(theta / 2);
       let dist = r / tanHalb;                       // Ecke -> Tangentenpunkt
-      const maxDist = Math.min(d1, d2) / 2 - 1e-6;
+      let maxDist = Math.min(d1, d2) / 2 - 1e-6;
+      /* Wunschradius der L-Innenecke: die Kante bis zum Tangentenpunkt der Nachbarecke,
+         deren Bedarf nach der Regel 'halbe Kante' gerechnet — wie eckRundung() im Konfigurator. */
+      if (c.frei) maxDist = Math.max(maxDist, Math.min(d1 - bedarf(pts, (i + n - 1) % n), d2 - bedarf(pts, (i + 1) % n)));
       if (dist > maxDist) { dist = Math.max(0, maxDist); r = dist * tanHalb; }
       const t1 = { x: c.x + v1.x * dist, y: c.y + v1.y * dist };
       const t2 = { x: c.x + v2.x * dist, y: c.y + v2.y * dist };
@@ -90,7 +95,7 @@ export function verrunden(pts) {
       const cm = { x: c.x + bis.x * (r / Math.sin(theta / 2)), y: c.y + bis.y * (r / Math.sin(theta / 2)) };
       const dIn = { x: c.x - p.x, y: c.y - p.y }, dOut = { x: q.x - c.x, y: q.y - c.y };
       const cross = dIn.x * dOut.y - dIn.y * dOut.x;
-      out.push({ ecke: c, t1, t2, r, c: cm, cross, sweep: Math.PI - theta, ord: c.ord, auto: !!c.auto });
+      out.push({ ecke: c, t1, t2, r, c: cm, cross, sweep: Math.PI - theta, ord: c.ord, auto: !!c.auto, frei: !!c.frei });
     } else {
       out.push({ ecke: c, t1: { x: c.x, y: c.y }, t2: { x: c.x, y: c.y }, r: 0, c: null, cross: 0, sweep: 0, ord: c.ord, auto: !!c.auto });
     }
@@ -99,6 +104,17 @@ export function verrunden(pts) {
 }
 
 function norm(x, y) { const l = Math.hypot(x, y) || 1; return { x: x / l, y: y / l }; }
+
+/** Tangentenlaenge, die Ecke j nach der Regel 'halbe Kante' belegt (mm). */
+function bedarf(pts, j) {
+  const n = pts.length, p = pts[(j + n - 1) % n], c = pts[j], q = pts[(j + 1) % n];
+  const r = Math.max(0, c.r || 0); if (r <= EPS) return 0;
+  const v1 = norm(p.x - c.x, p.y - c.y), v2 = norm(q.x - c.x, q.y - c.y);
+  const d1 = Math.hypot(p.x - c.x, p.y - c.y), d2 = Math.hypot(q.x - c.x, q.y - c.y);
+  const theta = Math.acos(Math.max(-1, Math.min(1, v1.x * v2.x + v1.y * v2.y)));
+  if (!(theta > 1e-6) || Math.abs(theta - Math.PI) <= 1e-6) return 0;
+  return Math.max(0, Math.min(r / Math.tan(theta / 2), Math.min(d1, d2) / 2));
+}
 
 /** SVG-Pfad aus verrundeten Ecken; S = Massstabsfunktion, ox/oy = Blattversatz. */
 export function pfadSVG(ecken, S, ox, oy) {
@@ -121,14 +137,24 @@ export function pfadSVG(ecken, S, ox, oy) {
  */
 export function polylinieDXF(ecken, H, dx = 0, dy = 0) {
   const out = [];
+  /* Faellt ein Tangentenpunkt auf die Nachbarecke (Wunschradius ueber die ganze
+     Kante), entstuende ein doppelter Stuetzpunkt. Der zweite uebernimmt dann nur
+     seinen Bulge. */
+  const add = (pt) => {
+    const l = out[out.length - 1];
+    if (l && l.bulge === 0 && Math.abs(l.x - pt.x) < 1e-6 && Math.abs(l.y - pt.y) < 1e-6) { l.bulge = pt.bulge; return; }
+    out.push(pt);
+  };
   for (const e of ecken) {
     if (e.r > EPS) {
-      out.push({ x: e.t1.x + dx, y: H - e.t1.y + dy, bulge: (e.cross < 0 ? 1 : -1) * Math.tan(e.sweep / 4) });
-      out.push({ x: e.t2.x + dx, y: H - e.t2.y + dy, bulge: 0 });
+      add({ x: e.t1.x + dx, y: H - e.t1.y + dy, bulge: (e.cross < 0 ? 1 : -1) * Math.tan(e.sweep / 4) });
+      add({ x: e.t2.x + dx, y: H - e.t2.y + dy, bulge: 0 });
     } else {
-      out.push({ x: e.t1.x + dx, y: H - e.t1.y + dy, bulge: 0 });
+      add({ x: e.t1.x + dx, y: H - e.t1.y + dy, bulge: 0 });
     }
   }
+  if (out.length > 1) { const a = out[0], l = out[out.length - 1];
+    if (l.bulge === 0 && Math.abs(l.x - a.x) < 1e-6 && Math.abs(l.y - a.y) < 1e-6) out.pop(); }
   return out;
 }
 

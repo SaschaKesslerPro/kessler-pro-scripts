@@ -416,8 +416,12 @@ export function zeichnung(k, sprache) {
     if (e.ord < 0) { dx = notchRechts ? 1 : -1; dy = notchOben ? -1 : 1; }
     if (bauch && e.ord < 0) { dx = cx < B / 2 ? -1 : 1; dy = 1; }   /* in den Ausschnitt hinein */
     if (lfS && e.ord === 1) { dx = lfS.sx; dy = notchOben ? -1 : 1; }   // B: zur Ausklinkung hin, der Buchstabe B steht auf der anderen Seite
-    const lbl = (e.ord < 0 || e.auto) ? `R ${mm(e.r)}*` : `R ${mm(e.r)}`;   // * = Fertigungsregel
-    s += txt(X(cx) + dx * 2.4, Y(cy) + dy * 2.4 + (dy > 0 ? 2.2 : 0),
+    const lbl = e.auto ? `R ${mm(e.r)}*` : `R ${mm(e.r)}`;   // * = Fertigungsregel
+    // Wunschradius der L-Innenecke: der Bogen kann weit von der Ecke weg liegen —
+    // das Label haengt dann an der Bogenmitte, in der freien Ausklinkung.
+    let lx = cx, ly = cy;
+    if (e.frei && e.c) { const d = Math.hypot(cx - e.c.x, cy - e.c.y) || 1; lx = e.c.x + (cx - e.c.x) / d * e.r; ly = e.c.y + (cy - e.c.y) / d * e.r; }
+    s += txt(X(lx) + dx * 2.4, Y(ly) + dy * 2.4 + (dy > 0 ? 2.2 : 0),
       lbl, { size: 2.5, fill: F.mass, bold: true, anchor: dx > 0 ? 'start' : 'end' });
   }
 
