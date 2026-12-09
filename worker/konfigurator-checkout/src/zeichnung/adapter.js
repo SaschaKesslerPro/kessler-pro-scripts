@@ -42,6 +42,7 @@ export function konfigAusAttributen(attribute) {
 export function konfigAusRoh(j) {
   const S = {
     mat: j.mat, dekor: j.dekor, mpxSurface: j.mpxSurface || (j.mat === 'mpx' && j.dekor && j.dekor !== 'sperrholz-natur' ? 'hpl' : 'natur'),
+    hplBeide: j.mat === 'mpx' && !!j.hplBeide,
     absColor: j.absColor || 'dekor',
     form: j.form, L: +j.L || 120, B: +j.B || 60, D: +j.D || 80,
     lf: Object.assign({ L: 180, B: 120, aw: 90, ah: 60, pos: null, schnitt: 'gerade' }, j.lf || {}),
@@ -70,7 +71,7 @@ export function konfigZuZeichnung(S, meta = {}) {
   const cm = (v) => Math.round((+v || 0) * 10 * 10) / 10;     // cm -> mm, 0,1 mm
   const d = K.dims();
   const k = {
-    material: S.mat === 'mpx' && S.mpxSurface === 'hpl' ? 'mpx_hpl' : S.mat,
+    material: S.mat === 'mpx' && S.mpxSurface === 'hpl' ? (S.hplBeide ? 'mpx_hpl2' : 'mpx_hpl') : S.mat,
     dekor: S.mat === 'mpx' && S.mpxSurface !== 'hpl' ? 'sperrholz-natur' : S.dekor,
     staerke_mm: +S.thick,
     form: S.form === 'round' ? 'rund' : S.form === 'lform' ? 'lform' : S.form === 'bauch' ? 'bauch' : 'rechteck',
@@ -80,6 +81,11 @@ export function konfigZuZeichnung(S, meta = {}) {
     ...meta,
   };
   const hw = (de, pl, en) => { k.hinweise.de.push(de); k.hinweise.pl.push(pl); k.hinweise.en.push(en); };
+  /* HPL auf beiden Seiten (Kern 1.27.0): steht als Hinweis in der Zeichnung und in der Werkstattzeile */
+  if (S.mat === 'mpx' && S.mpxSurface === 'hpl' && S.hplBeide) {
+    k.hplBeide = true;
+    hw('HPL-Laminat beidseitig: Ober- und Unterseite im selben Dekor', 'Laminat HPL dwustronnie: góra i spód w tym samym dekorze', 'HPL laminate on both sides: top and underside in the same decor');
+  }
 
   // Kanten: A=hinten, B=rechts, C=vorne, D=links; Rund und L-Form tragen eine Kante umlaufend
   /* Schweizer Kante gibt es nur umlaufend (Kern: normEdges) — auch beim Rechteck so ausweisen */

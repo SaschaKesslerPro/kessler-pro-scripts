@@ -387,6 +387,27 @@ warenkorbLeerBis = 0;
   check('Innenradius bei Schräge ignoriert', !letzterAufruf.variables.input.lineItems[0].customAttributes.some(a=>/Innenecke R600/.test(a.value)));
 }
 
+/* HPL auf beiden Seiten (Kern 1.27.0, 09.12.2026): zweite Seite kostet denselben Zuschlag
+   je m2 noch einmal (36, Hickory 47), steht in Titel, Material-Attribut und Rohdaten;
+   ohne HPL oder bei Moebelplatte wird das Kennzeichen verworfen. */
+{
+  const M = { ...S, mat:'mpx', dekor:'buk', thick:'21', mpxSurface:'hpl', form:'rect', L:137, B:83, edges:['nicht','nicht','nicht','nicht'] };
+  reserven = []; aufrufe = []; storefront = [];
+  const eins = await checkout({ kanal:'eur', konfig:M }, env, null);
+  const beide = await checkout({ kanal:'eur', konfig:{ ...M, hplBeide:true } }, env, null);
+  const li3 = letzterAufruf.variables.input.lineItems[0];
+  const natur = await checkout({ kanal:'eur', konfig:{ ...M, mpxSurface:'natur', dekor:'sperrholz-natur', hplBeide:true } }, env, null);
+  const A = 1.37*0.83, d1 = eins.preis - natur.preis, d2 = beide.preis - eins.preis;
+  check('HPL beidseitig: zweite Seite kostet so viel wie die erste (36 €/m², auf ,90 gerundet)', Math.abs(d1 - A*36) < 1.01 && Math.abs(d2 - A*36) < 1.01 && d2 > 30, { natur:natur.preis, eins:eins.preis, beide:beide.preis });
+  check('HPL beidseitig: Titel und Material-Attribut', /Multiplex Birke \+ HPL beidseitig/.test(li3.title) && li3.customAttributes.some(a=>a.key==='Material' && /HPL-Laminat beidseitig/.test(a.value)), li3.title);
+  check('HPL beidseitig: Rohdaten tragen hplBeide', (()=>{ const t=li3.customAttributes.filter(a=>/^_kfg_konfig_\d$/.test(a.key)).sort((x,y)=>x.key.localeCompare(y.key)).map(a=>a.value).join(''); try{ return JSON.parse(t).hplBeide===true; }catch(e){ return false; } })());
+  check('Kennzeichen ohne HPL verworfen: Natur bleibt Natur', !/HPL/.test(letzterAufruf.variables.input.lineItems[0].title), letzterAufruf.variables.input.lineItems[0].title);
+  const hik1 = await checkout({ kanal:'eur', konfig:{ ...M, dekor:'hikora' } }, env, null), hik2 = await checkout({ kanal:'eur', konfig:{ ...M, dekor:'hikora', hplBeide:true } }, env, null);
+  check('HPL beidseitig Hickory: zweite Seite 47 €/m²', Math.abs((hik2.preis-hik1.preis) - A*47) < 1.01, { hik1:hik1.preis, hik2:hik2.preis });
+  const pl1 = await checkout({ kanal:'pln', konfig:M }, env, null), pl2 = await checkout({ kanal:'pln', konfig:{ ...M, hplBeide:true } }, env, null);
+  check('HPL beidseitig PLN: zweite Seite 155 zł/m²', Math.abs((pl2.preis-pl1.preis) - A*155) < 1.01, { pl1:pl1.preis, pl2:pl2.preis });
+}
+
 /* Storefront drosselt den Worker (09.12.2026): Meldung nennt den Grund, die Probe faellt bei
    einer Reserve aus statt den Warenkorb zu kippen, Sofortkauf scheitert weiter, privater Token
    samt Kunden-IP wird benutzt, sobald er da ist. */

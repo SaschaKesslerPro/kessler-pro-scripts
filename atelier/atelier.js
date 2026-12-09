@@ -333,7 +333,8 @@ function goStep(next){
 }
 function renderReview(){
   const s=snapshot,c=s.config,p=s.price;
-  const rows=[['Material & Oberfläche',`${s.material.name} · ${p.dekorName}`,0],['Plattenstärke',p.thickName,0],['Form & Maße',`${shapes[c.form][0]} · ${dimsText(s)}`,1]];
+  const hpl=c.mat==='mpx'&&c.mpxSurface==='hpl'?(c.hplBeide?' · HPL beidseitig':' · HPL-Laminat'):'';
+  const rows=[['Material & Oberfläche',`${s.material.name} · ${p.dekorName}${hpl}`,0],['Plattenstärke',p.thickName,0],['Form & Maße',`${shapes[c.form][0]} · ${dimsText(s)}`,1]];
   if(c.form==='lform')rows.push(['Ausklinkung',`${number(c.lf.aw)} × ${number(c.lf.ah)} cm, ${c.lf.pos==='vl'?'vorne links':'vorne rechts'}${c.lf.schnitt==='schraeg'?`, schräg ${c.lf.winkel}°`:''}`,1]);
   if(c.form==='bauch')rows.push(['Bauchausschnitt',`${c.bs.art==='welle'?'Geschwungen':'Trapez'} · Tiefe ${number(c.bs.t)} cm`,1]);
   rows.push(['Kante',s.edgeNames.join(', ')+(c.absColor!=='dekor'?` · ${c.absColor}`:''),2]);

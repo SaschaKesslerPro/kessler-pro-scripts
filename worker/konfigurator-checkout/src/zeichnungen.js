@@ -187,6 +187,7 @@ export function bearbeitungPl(k){
   const ecken = Object.entries(k.eckradien_mm || {}).filter(([, r]) => r > 0);
   if(ecken.length === 4 && ecken.every(([, r]) => r === ecken[0][1])){ lang.push(`Narożniki R${z(ecken[0][1])}, wszystkie 4`); kurz.push(`4× R${z(ecken[0][1])}`); }
   else if(ecken.length){ for(const [wo, r] of ecken) lang.push(`Narożnik R${z(r)}: ${ECKE_PL[wo] || wo}`); kurz.push([...new Set(ecken.map(([, r]) => `R${z(r)}`))].join('/')); }
+  if(k.hplBeide){ lang.push('Laminat HPL dwustronnie (góra i spód)'); kurz.push('HPL 2-STR.'); }
   if(k.lform){
     lang.push(`Kształt L: wycięcie ${z(k.lform.aw)} × ${z(k.lform.ah)} mm${k.lform.schraeg ? ', ukośne' : ''}`);
     if((k.lform.radien || []).some(r => r > 0)){ lang.push('Promienie narożników: według rysunku'); kurz.push('PROMIENIE'); }

@@ -44,6 +44,8 @@ const faelle = {
     cuts: [{ t: 'r', cx: 90, cy: 20, w: 26.5, h: 10, preset: 'usb' }] }, 'de', { exemplar: 'kunde' }],
   'lform_innen_R200_hr': [{ mat: 'mpx', dekor: 'sperrholz-natur', thick: '21', form: 'lform', lf: { L: 180, B: 120, aw: 90, ah: 60, pos: 'hr', schnitt: 'gerade', ri: 200 },
     edges: ['abs', 'abs', 'abs', 'abs'], lfR: [30, 100, 0, 30, 0], absColor: 'dekor', bohr: true, cuts: [] }, 'pl', { exemplar: 'produktion' }],
+  /* 09.12.2026: HPL auf beiden Seiten */
+  'mpx_hpl_beidseitig': [{ mat: 'mpx', dekor: 'hikora', mpxSurface: 'hpl', hplBeide: true, thick: '21', form: 'rect', L: 140, B: 70, edges: ['nicht', 'nicht', 'nicht', 'nicht'], cornerR: [30, 30, 30, 30], bohr: true, cuts: [] }, 'pl', { exemplar: 'produktion' }],
   'compact_schweiz_rund': [{ mat: 'compact', dekor: 'czarny', thick: '12', form: 'round', D: 90, edges: ['schweiz', 'schweiz', 'schweiz', 'schweiz'], cuts: [] }, 'pl', { exemplar: 'kunde' }],
 };
 

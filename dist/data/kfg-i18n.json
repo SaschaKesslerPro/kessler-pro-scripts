@@ -1,14 +1,14 @@
 {
  "_meta": {
   "name": "Kessler PRO — Konfigurator, Sprachdatei",
-  "hinweis": "Schluessel ist der exakte deutsche Text. Der Konfigurator laedt die Datei nur bei nicht-deutschen Locales und ersetzt danach die Textknoten unter [data-kfg-root]. Polnisch bitte von Maks gegenlesen lassen — die Eintraege aus v1.16.0 (Naehtischplatte, Kantenprofile, Massband, Maschinen-Ausschnitt) sind noch ungeprueft. Neu in v1.17.0: L-Form (Lage, Schnitt, Winkel, Ecken je Ecke), Massband (Nullpunkt, Laenge), Maschinenmass, Aufschluesselung — Polnisch ebenfalls noch ungeprueft. Neu in v1.17.3: Punkt B der Schraege — Polnisch ungeprueft. Neu in v1.17.9: Maß-Sperre, Datenausfall-Hinweis, 3D/Skizze-Meldungen — Polnisch ungeprueft. v1.18.0: PL-Aufschläge in zł, mobile Preiszeile — Polnisch ungeprueft. v1.18.2: Schräge B→A mit Winkel bei B, A–C gerade — Polnisch ungeprueft. v1.19.0: Bauchausschnitt (A/B/C, Tiefe, zwei Winkel, mittig) — Polnisch ungeprueft. v1.20.0: Bauchausschnitt als Welle (Kosinusmulde) — Polnisch ungeprueft. v1.25.0: Schweizer Kante (Compact) — Polnisch ungeprueft. v1.26.0: Innenradius der L-Form nach Wunsch — Polnisch ungeprueft.",
+  "hinweis": "Schluessel ist der exakte deutsche Text. Der Konfigurator laedt die Datei nur bei nicht-deutschen Locales und ersetzt danach die Textknoten unter [data-kfg-root]. Polnisch bitte von Maks gegenlesen lassen — die Eintraege aus v1.16.0 (Naehtischplatte, Kantenprofile, Massband, Maschinen-Ausschnitt) sind noch ungeprueft. Neu in v1.17.0: L-Form (Lage, Schnitt, Winkel, Ecken je Ecke), Massband (Nullpunkt, Laenge), Maschinenmass, Aufschluesselung — Polnisch ebenfalls noch ungeprueft. Neu in v1.17.3: Punkt B der Schraege — Polnisch ungeprueft. Neu in v1.17.9: Maß-Sperre, Datenausfall-Hinweis, 3D/Skizze-Meldungen — Polnisch ungeprueft. v1.18.0: PL-Aufschläge in zł, mobile Preiszeile — Polnisch ungeprueft. v1.18.2: Schräge B→A mit Winkel bei B, A–C gerade — Polnisch ungeprueft. v1.19.0: Bauchausschnitt (A/B/C, Tiefe, zwei Winkel, mittig) — Polnisch ungeprueft. v1.20.0: Bauchausschnitt als Welle (Kosinusmulde) — Polnisch ungeprueft. v1.25.0: Schweizer Kante (Compact) — Polnisch ungeprueft. v1.26.0: Innenradius der L-Form nach Wunsch — Polnisch ungeprueft. v1.27.0: HPL beidseitig auf Multiplex — Polnisch ungeprueft.",
   "sprachen": [
    "pl",
    "en"
   ],
-  "anzahl": 541,
+  "anzahl": 545,
   "muster": 103,
-  "stand": "2026-12-09 Innenradius L-Form"
+  "stand": "2026-12-09 HPL beidseitig"
  },
  "pl": {
   "Ab Lager": "Z magazynu",
@@ -551,7 +551,11 @@
   "Innenradius": "Promień wewnętrzny",
   "Innenecke": "Narożnik wewnętrzny",
   "Innenradius an die Ausklinkung angepasst": "Promień wewnętrzny dopasowany do wycięcia",
-  "L-Form: fünf Außenecken, jede einzeln wählbar. Den Radius der Innenecke stellst du bei den Maßen ein.": "Kształt L: pięć narożników zewnętrznych, każdy do wyboru osobno. Promień narożnika wewnętrznego ustawisz przy wymiarach."
+  "L-Form: fünf Außenecken, jede einzeln wählbar. Den Radius der Innenecke stellst du bei den Maßen ein.": "Kształt L: pięć narożników zewnętrznych, każdy do wyboru osobno. Promień narożnika wewnętrznego ustawisz przy wymiarach.",
+  "HPL beidseitig": "HPL dwustronnie",
+  "oben und unten": "góra i spód",
+  "Dasselbe Laminat kommt auf Ober- und Unterseite. Die Kante bleibt sichtbare Birkenschicht.": "Ten sam laminat trafia na górę i na spód. Krawędź pozostaje widoczną warstwą brzozy.",
+  "HPL-Laminat beidseitig": "Laminat HPL dwustronnie"
  },
  "en": {
   "Ab Lager": "From stock",
@@ -1097,7 +1101,11 @@
   "Innenradius": "Inner radius",
   "Innenecke": "Inner corner",
   "Innenradius an die Ausklinkung angepasst": "Inner radius adjusted to the notch",
-  "L-Form: fünf Außenecken, jede einzeln wählbar. Den Radius der Innenecke stellst du bei den Maßen ein.": "L-shape: five outer corners, each selectable on its own. Set the radius of the inner corner with the dimensions."
+  "L-Form: fünf Außenecken, jede einzeln wählbar. Den Radius der Innenecke stellst du bei den Maßen ein.": "L-shape: five outer corners, each selectable on its own. Set the radius of the inner corner with the dimensions.",
+  "HPL beidseitig": "HPL both sides",
+  "oben und unten": "top and underside",
+  "Dasselbe Laminat kommt auf Ober- und Unterseite. Die Kante bleibt sichtbare Birkenschicht.": "The same laminate goes on the top and the underside. The edge stays visible birch ply.",
+  "HPL-Laminat beidseitig": "HPL laminate both sides"
  },
  "muster": {
   "pl": [

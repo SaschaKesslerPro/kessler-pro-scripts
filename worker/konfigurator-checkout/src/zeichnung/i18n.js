@@ -138,6 +138,7 @@ export const MATERIAL = {
   dekor:   { de: 'Möbelplatte',      pl: 'Płyta meblowa',        en: 'Furniture board' },
   mpx:     { de: 'Multiplex Birke',  pl: 'Sklejka brzozowa',     en: 'Birch plywood' },
   mpx_hpl: { de: 'Multiplex + HPL',  pl: 'Sklejka + HPL',        en: 'Plywood + HPL' },
+  mpx_hpl2: { de: 'Multiplex + HPL beidseitig', pl: 'Sklejka + HPL 2-stronnie', en: 'Plywood + HPL both sides' },   /* Kern 1.27.0 */
   compact: { de: 'Compact / HPL',    pl: 'Płyta kompaktowa HPL', en: 'Compact HPL' },
   szwal:   { de: 'Nähtischplatte',   pl: 'Blat do maszyny',      en: 'Sewing table top' },
 };

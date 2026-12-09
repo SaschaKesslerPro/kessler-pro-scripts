@@ -25,7 +25,7 @@ function zufall(){
     edges:rnd()<0.7?[e,e,e,e]:[pick(M.edges),pick(M.edges),pick(M.edges),pick(M.edges)],
     extras:{bohr:rnd()<0.3,custom:false,lack:(mat==='mpx'||mat==='szwal')&&rnd()<0.3},
     massband:mat==='szwal'?pick(['none','laser','sticker']):'none', massbandNull:pick(['links','rechts']), machine:'', maschineMass:pick(['52x18.1','48x18.1','auto']), cuts:[]};
-  if(S.mpxSurface==='hpl') S.dekor=pick(['ahorn','buk','hikora','weiss']);
+  if(S.mpxSurface==='hpl'){ S.dekor=pick(['ahorn','buk','hikora','weiss']); S.hplBeide=rnd()<0.5; }   /* HPL beidseitig (v1.27.0) */
   S.lf.aw=10+Math.floor(rnd()*(S.lf.L-20)); S.lf.ah=10+Math.floor(rnd()*(S.lf.B-20));
   S.lf.ri=rnd()<0.4?pick([0,30,60,120,200,300,600,900]):0;   /* Innenradius nach Wunsch (v1.26.0); der Kern klemmt auf die Ausklinkung */
   S.lf.winkel=rnd()<0.7?91+Math.floor(rnd()*89):0;      /* Winkel bei B (08.09.), 0 = Vorgabe; der Kern klemmt auf das Maximum */

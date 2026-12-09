@@ -102,6 +102,10 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
 
   const HPL_ZUSCHLAG = { eur: {std:36, hikora:47}, pln: {std:155, hikora:200} };
 
+  function hplBeide(){ return S.mat==='mpx' && S.mpxSurface==='hpl' && !!S.hplBeide; }
+
+  function hplTxt(){ return S.mat==='mpx'&&S.mpxSurface==='hpl' ? (hplBeide() ? ' + HPL beidseitig' : ' + HPL') : ''; }
+
   const CORNER_NAMES = ['hinten links','hinten rechts','vorne rechts','vorne links'];
 
   const LF_POS = [['vr','vorne rechts'],['vl','vorne links'],['hr','hinten rechts'],['hl','hinten links']];
@@ -204,7 +208,7 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
     const fak=STAERKE_FAKTOR[`${S.mat}|${S.thick}`];
     if(fak && ks.indexOf(`|${S.thick}|`)<0) p=auf90(p*fak);
     if(S.mat==='szwal' || (S.mat==='mpx'&&S.mpxSurface==='hpl')){
-      const z=HPL_ZUSCHLAG[kanal()]; p=auf90(p + A*((S.dekor==='hikora')?z.hikora:z.std));
+      const z=HPL_ZUSCHLAG[kanal()]; p=auf90(p + A*((S.dekor==='hikora')?z.hikora:z.std)*(hplBeide()?2:1));
     }
     /* Rund-Aufpreis vor dem Deckel: der Deckel (Lagerpreis) enthaelt ihn ebenfalls. */
     if(S.form==='round') p=Math.round((p + rundAufpreis())*100)/100;

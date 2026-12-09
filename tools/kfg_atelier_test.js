@@ -737,6 +737,36 @@ const pruef=(name,ok,detail)=>{ if(ok)gruen++; else rot.push(name+(detail?' — 
   }
   console.log('⑬ Innenradius geprueft');
 
+  /* ══ ⑭ HPL auf beiden Seiten (Senior, 09.12.) ═══════════════════════════════
+     Dritter Chip bei Multiplex. Die zweite Seite kostet denselben Zuschlag noch
+     einmal, das Dekor bleibt beim Wechsel, der Link traegt hb=1. */
+  {
+    const {ctx,p}=await seite({width:1440,height:1000},'de');
+    await p.klick('[data-material="mpx"]'); await p.waitForTimeout(400);
+    const lage=()=>p.evaluate(()=>{ const s=window.KFG.atelier.snapshot(); window.KFG.atelier.syncLink();
+      return {sf:s.config.mpxSurface,beide:!!s.config.hplBeide,dekor:s.config.dekor,total:s.price.total,hash:location.hash,
+        aktiv:[...document.querySelectorAll('#mpxSurfaceChips .kfg_chip.is-active')].map(b=>b.dataset.sf).join(','),chips:document.querySelectorAll('#mpxSurfaceChips .kfg_chip').length}; });
+    const natur=await lage();
+    await p.klick('#mpxSurfaceChips [data-sf="hpl"]'); await p.waitForTimeout(400);
+    await p.evaluate(()=>{ const b=document.querySelector('#dekorGrid .kfg_dekor[data-d="hikora"]'); if(b) b.click(); }); await p.waitForTimeout(500);
+    const eins=await lage();
+    await p.klick('#mpxSurfaceChips [data-sf="hpl2"]'); await p.waitForTimeout(500);
+    const beide=await lage();
+    pruef('⑭ drei Chips, natur aktiv am Anfang', natur.chips===3&&natur.aktiv==='natur', JSON.stringify(natur));
+    pruef('⑭ beidseitig: Chip aktiv, Dekor bleibt Hickory, hb=1 im Link', beide.beide&&beide.aktiv==='hpl2'&&beide.dekor==='hikora'&&eins.dekor==='hikora'&&/[#&]hb=1/.test(beide.hash)&&!/[#&]hb=/.test(eins.hash), JSON.stringify(beide));
+    pruef('⑭ zweite Seite kostet so viel wie die erste', eins.total>natur.total&&Math.abs((beide.total-eins.total)-(eins.total-natur.total))<1.01, JSON.stringify([natur.total,eins.total,beide.total]));
+    await p.klick('.step_nav [data-step="3"]'); await p.waitForTimeout(600);
+    const zeile=await p.evaluate(()=>document.querySelector('#panel3').textContent);
+    pruef('⑭ Uebersicht nennt HPL beidseitig', /HPL beidseitig/.test(zeile));
+    /* geteilter Link stellt beidseitig wieder her */
+    const p2=await ctx.newPage(); await p2.goto(`${HOST}/_spiegel/atelier.html${beide.hash}`,{waitUntil:'load'});
+    await p2.waitForFunction(()=>document.querySelector('[data-kfg-root]')?.dataset.ready==='true',{timeout:40000}); await p2.waitForTimeout(2000);
+    const neu=await p2.evaluate(()=>{ const s=window.KFG.atelier.snapshot(); return {beide:!!s.config.hplBeide,total:s.price.total,aktiv:[...document.querySelectorAll('#mpxSurfaceChips .kfg_chip.is-active')].map(b=>b.dataset.sf).join(',')}; });
+    pruef('⑭ geteilter Link: beidseitig, gleicher Preis, Chip aktiv', neu.beide&&Math.abs(neu.total-beide.total)<0.001&&neu.aktiv==='hpl2', JSON.stringify(neu));
+    await ctx.close();
+  }
+  console.log('⑭ HPL beidseitig geprueft');
+
   console.log('⑧ Vollbild und Masszahlen geprueft');
 
   await b.close();

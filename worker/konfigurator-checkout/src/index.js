@@ -362,6 +362,7 @@ function pruefeKonfig(S){
   S.cornerR = rad(S.cornerR,4); S.lfR = rad(S.lfR,5);
   S.edgeR = [3,6,9].includes(+S.edgeR) ? +S.edgeR : 3;
   S.mpxSurface = S.mpxSurface==='hpl' ? 'hpl' : 'natur';
+  S.hplBeide = S.mat==='mpx' && S.mpxSurface==='hpl' && !!S.hplBeide;   /* HPL auf beiden Seiten (Kern 1.27.0) */
   S.absColor = String(S.absColor||'dekor').slice(0,20);
   S.dekor = String(S.dekor||'').slice(0,40); S.thick = String(S.thick||'').slice(0,4);
   if(!['none','laser','sticker'].includes(S.massband)) S.massband='none';
@@ -522,7 +523,7 @@ export async function warenkorb(body, env, ctx, ip){
   const d = K.dims();
   const mass = S.form==='round' ? `Ø ${S.D} cm` : S.form==='lform' ? `L-Form ${S.lf.L} × ${S.lf.B} cm`
     : S.form==='bauch' ? `Bauchausschnitt ${S.bs.L} × ${S.bs.BR} cm` : `${d.w} × ${d.h} cm`;
-  const optionWert = `${MATERIAL[S.mat]}${S.mat==='mpx'&&S.mpxSurface==='hpl'?' + HPL':''} · ${c.dekorName} · ${c.thickName} · ${mass} · #${token.replace(/[^A-Za-z0-9]/g,'').slice(0,4)}`.slice(0, 250);
+  const optionWert = `${MATERIAL[S.mat]}${S.mat==='mpx'&&S.mpxSurface==='hpl'?(S.hplBeide?' + HPL beidseitig':' + HPL'):''} · ${c.dekorName} · ${c.thickName} · ${mass} · #${token.replace(/[^A-Za-z0-9]/g,'').slice(0,4)}`.slice(0, 250);
   /* Fester ERP-Schluessel (Maks, 21.09.): Subiekt erkennt Artikel nur an EAN oder
      Symbol (max. 20 Zeichen). KFG-<token> war je Klick anders — kein Mapping, kein
      Import. Jetzt tragen alle Platten eines Materials/Dekors/einer Staerke dieselbe
@@ -659,7 +660,7 @@ function titelFuer(S, K, c){
   const mass = S.form==='round' ? `Ø ${S.D} cm` : S.form==='lform' ? `L-Form ${S.lf.L} × ${S.lf.B} cm`
     : S.form==='bauch' ? `Bauchausschnitt ${S.bs.L} × ${S.bs.BR} cm` : `${d.w} × ${d.h} cm`;
   const hit = K.shopHit();
-  return `${hit ? 'Tischplatte' : 'Tischplatte nach Maß'} · ${MATERIAL[S.mat]}${S.mat==='mpx'&&S.mpxSurface==='hpl'?' + HPL':''} · ${c.dekorName} · ${c.thickName} · ${mass}`;
+  return `${hit ? 'Tischplatte' : 'Tischplatte nach Maß'} · ${MATERIAL[S.mat]}${S.mat==='mpx'&&S.mpxSurface==='hpl'?(S.hplBeide?' + HPL beidseitig':' + HPL'):''} · ${c.dekorName} · ${c.thickName} · ${mass}`;
 }
 /* ── Notbehelf fuer Shopyflow (nachgewiesen 10.09.2026) ─────────────────────
    Der Warenkorb-Dienst edge.shopyflow.io/v8/cart antwortet mit HTTP 500 und
@@ -688,7 +689,7 @@ function attributeFuer(S, K, c, body, waehrung){
   const f = v => (''+(Math.round(v*10)/10)).replace('.',',');
   const d = K.dims(), a = [];
   const add = (k,v)=>{ if(v!==undefined && v!==null && String(v)!=='') a.push({ key:k, value:sfSicher(String(v)).slice(0,250) }); };
-  add('Material', MATERIAL[S.mat] + (S.mat==='mpx' ? (S.mpxSurface==='hpl' ? ' + HPL-Laminat' : ' · Birke natur') : ''));
+  add('Material', MATERIAL[S.mat] + (S.mat==='mpx' ? (S.mpxSurface==='hpl' ? (S.hplBeide ? ' + HPL-Laminat beidseitig' : ' + HPL-Laminat') : ' · Birke natur') : ''));
   add('Dekor', c.dekorName);
   add('Stärke', c.thickName);
   if(S.form==='round') add('Form & Maß', `Rund Ø ${S.D} cm`);
@@ -739,7 +740,7 @@ function attributeFuer(S, K, c, body, waehrung){
      baut konfigAusAttributen die Platte aus genau diesen Rohdaten wieder auf —
      ohne bs zeichnete sie fuer JEDEN Bauchausschnitt den Standard-Trapez statt
      der bestellten Mulde. Keine fehlende Zeichnung, eine falsche. */
-  const rohObj = { mat:S.mat, dekor:S.dekor, mpxSurface:S.mpxSurface, thick:S.thick, form:S.form, L:S.L, B:S.B, D:S.D, lf:S.lf, edges:S.edges, cornerR:S.cornerR, lfR:S.lfR,
+  const rohObj = { mat:S.mat, dekor:S.dekor, mpxSurface:S.mpxSurface, ...(S.hplBeide ? { hplBeide:true } : {}), thick:S.thick, form:S.form, L:S.L, B:S.B, D:S.D, lf:S.lf, edges:S.edges, cornerR:S.cornerR, lfR:S.lfR,
     absColor:S.absColor, lack:S.extras.lack, bohr:S.extras.bohr, massband:S.massband, massbandNull:S.massbandNull, maschineMass:S.maschineMass, cuts:S.cuts };
   if(S.form === 'bauch'){ rohObj.bs = S.bs; rohObj.bsR = S.bsR; }
   const roh = jsonOhneQuoteDoppelpunkt(rohObj);
