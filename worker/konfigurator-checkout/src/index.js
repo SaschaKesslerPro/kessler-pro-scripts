@@ -150,7 +150,7 @@ export default {
         if(!(await rateOk(req, env, 'checkout', 12))) return json({ fehler:'Zu viele Anfragen — bitte kurz warten' }, 429, cors);
         let body;
         try{ body = await req.json(); }catch(e){ return json({ fehler:'kein JSON' }, 400, cors); }
-        return json(await warenkorb(body, env, ctx), 200, cors);
+        return json(await warenkorb(body, env, ctx, req.headers.get('CF-Connecting-IP') || ''), 200, cors);
       }
       if(req.method === 'POST' && pfad === '/webhook/orders') return webhookOrders(req, env, ctx);
       let m;
@@ -487,7 +487,7 @@ export async function checkout(body, env, ctx){
    (beide Waehrungen), nie aus dem Browser; die Konfiguration liegt zusaetzlich im KV
    (kfg:<token>) — die Zeichnungs-Pipeline nimmt sie von dort, nicht aus den Attributen
    der Bestellposition, die der Browser theoretisch veraendern koennte. */
-export async function warenkorb(body, env, ctx){
+export async function warenkorb(body, env, ctx, ip){
   const S = pruefeKonfig(JSON.parse(JSON.stringify(body.konfig||null)));
   const kanal = body.kanal === 'pln' ? 'pln' : 'eur';
   const sprache = ['de','pl','en'].includes(body.sprache) ? body.sprache : 'de';
@@ -542,7 +542,7 @@ export async function warenkorb(body, env, ctx){
   }
   if(!variante) variante = await SH.varianteAnlegen(env, daten);
   const land = kanal==='pln' ? 'PL' : 'DE';
-  let cart;
+  let cart, probeOhne = false;
   try{
     await SH.festpreisSetzen(env, meta.preisliste_eur, variante.id, cde.total, 'EUR');
     /* Ohne das Versandprofil ginge die Massplatte versandkostenfrei raus — dann lieber kein Warenkorb (Rueckfall: Sofortkauf per Draft Order).
@@ -558,12 +558,24 @@ export async function warenkorb(body, env, ctx){
     else if(!ausVorrat) await SH.versandprofilZuordnen(env, meta.versandprofil, [variante.id]);
     /* Probe (und beim Sofortkauf gleich der echte Warenkorb): erst zurueckmelden, wenn das
        Warenkorb-Backend die Variante mit Menge 1 annimmt — sonst legt Shopyflow sie im Browser mit Menge 0 ab */
-    cart = await SH.storefrontWarenkorb(env, { variantId: variante.id, attribute, land, sprache, maxMs: ausVorrat ? 6000 : 15000 });
+    try{ cart = await SH.storefrontWarenkorb(env, { variantId: variante.id, attribute, land, sprache, maxMs: ausVorrat ? 6000 : 15000, ip }); }
+    catch(e){
+      /* Storefront drosselt den Worker (09.12.2026, "Throttled"): die Probe faellt aus, die Variante
+         selbst ist in Ordnung. Eine umgeschriebene Reserve ist nach ~1 s kaufbar, und den echten
+         Warenkorb legt der Browser des Kunden an (Shopyflow, eigene IP). Darum hier weiter statt
+         Abbruch. Nicht beim Sofortkauf (der braucht die checkoutUrl aus genau diesem Warenkorb)
+         und nicht bei einer frisch angelegten Variante (8–14 s nicht kaufbar). */
+      if(e.gedrosselt && ausVorrat && !body.sofort){ cart = null; probeOhne = true; console.warn('probe uebersprungen', e.message); await new Promise(f => setTimeout(f, 800)); }
+      else throw e;
+    }
     /* Nachkontrolle: hat ein gleichzeitiger Klick dieselbe Reserve erwischt, traegt sie jetzt eine andere SKU */
     if(ausVorrat && !(await SH.varianteNameStimmt(env, variante.id, optionWert))) throw Object.assign(fehler('Reserve gleichzeitig vergeben', 409), { fremd: true });
   }catch(e){
     /* Aufraeumen — ausser die Variante gehoert inzwischen dem anderen Klick */
     if(!e.fremd){ try{ await SH.variantenLoeschen(env, meta.produkt, [variante.id]); }catch(_){} }
+    /* Jeder Fehlschlag kostet eine Reserve — ohne Nachfuellen laeuft der Vorrat leer, und der
+       naechste Klick legt frisch an (langsam, viele Proben, noch mehr Drosselung). */
+    if(ctx && ctx.waitUntil) ctx.waitUntil(vorratAuffuellen(env).catch(()=>{}));
     throw e;
   }
   const merk = [];
@@ -579,6 +591,7 @@ export async function warenkorb(body, env, ctx){
   if(ctx && ctx.waitUntil) merk.forEach(p => ctx.waitUntil(p)); else await Promise.all(merk);
   const out = { variantId: variante.id, token, titel, preis: c.total, waehrung, attribute, freigabeUrl, vorrat: ausVorrat };
   if(body.sofort) out.checkoutUrl = cart.checkoutUrl;
+  if(probeOhne) out.probe = false;
   return out;
 }
 /* Vorrat an Reserven auffuellen (Ziel VORRAT, Standard 12): nach jedem Klick im Hintergrund,

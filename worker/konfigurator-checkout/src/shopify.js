@@ -266,14 +266,30 @@ export async function variantenLoeschen(env, produktId, variantIds){
    Nur fuer "Sofortkauf": ein frischer Warenkorb mit genau dieser Position, der
    Kunde landet direkt im Checkout. Der Shopyflow-Warenkorb des Kunden bleibt
    unberuehrt. Der Storefront-Token ist oeffentlich (steht im Seitenquelltext). */
-async function storefront(env, query, variables, sprache){
-  const token = env.STOREFRONT_TOKEN;
-  if(!token) throw fehler('Storefront-Token fehlt', 503);
+/* Drosselung (09.12.2026): Shopify drosselt die Storefront-API je IP des Aufrufers. Mit dem
+   oeffentlichen Token zaehlt die Adresse des Workers — und die teilt er sich mit allen
+   anderen Cloudflare-Workern. Shopify sieht dann alle Kunden als einen Besucher und antwortet
+   mit "Throttled". Der vorgesehene Weg fuer Server ist der private Token samt Kunden-IP
+   (Shopify-Storefront-Private-Token + Shopify-Storefront-Buyer-IP). Liegt das Secret
+   STOREFRONT_PRIVATE_TOKEN im Worker, wird es benutzt; sonst bleibt es beim oeffentlichen. */
+async function storefront(env, query, variables, sprache, ip){
+  const privat = env.STOREFRONT_PRIVATE_TOKEN, token = env.STOREFRONT_TOKEN;
+  if(!privat && !token) throw fehler('Storefront-Token fehlt', 503);
+  const kopf = { 'Content-Type':'application/json', 'Accept-Language': sprache || 'de' };
+  if(privat){ kopf['Shopify-Storefront-Private-Token'] = privat; if(ip) kopf['Shopify-Storefront-Buyer-IP'] = ip; }
+  else kopf['X-Shopify-Storefront-Access-Token'] = token;
   const r = await fetch(`https://${env.SHOPIFY_SHOP}/api/${API_VERSION}/graphql.json`, {
-    method:'POST', headers:{ 'Content-Type':'application/json', 'X-Shopify-Storefront-Access-Token': token, 'Accept-Language': sprache || 'de' },
+    method:'POST', headers: kopf,
     body: JSON.stringify({ query, variables }) });
   const d = await r.json().catch(()=>null);
-  if(!r.ok || !d || d.errors) throw fehler('Storefront antwortet nicht', 502, (d && d.errors) || r.status);
+  if(!r.ok || !d || d.errors){
+    /* Grund knapp in die Meldung: ohne ihn war am 09.12.2026 nicht zu sehen, warum jeder Warenkorb scheiterte */
+    const e0 = d && d.errors && (Array.isArray(d.errors) ? d.errors[0] : d.errors);
+    const grund = e0 ? String((e0 && e0.message) || e0).slice(0, 140) : 'HTTP ' + r.status;
+    const err = fehler(`Storefront antwortet nicht (${grund})`, 502, (d && d.errors) || r.status);
+    err.gedrosselt = r.status === 429 || r.status === 430 || /throttl/i.test(grund) || !!(e0 && e0.extensions && /THROTTL/i.test(String(e0.extensions.code || '')));
+    throw err;
+  }
   return d.data;
 }
 const pause = (ms) => new Promise(f => setTimeout(f, ms));
@@ -281,13 +297,19 @@ const pause = (ms) => new Promise(f => setTimeout(f, ms));
     Zeile mit Menge 1 zurueckkommt, fuehrt das Warenkorb-Backend die Variante als kaufbar
     (frisch angelegte Varianten sind dort 8–14 s lang "ausverkauft"; s. Vorrat oben).
     Wiederholt cartCreate bis maxMs, dann Fehler 502. */
-export async function storefrontWarenkorb(env, { variantId, attribute, land, sprache, maxMs = 6000 }){
+export async function storefrontWarenkorb(env, { variantId, attribute, land, sprache, maxMs = 6000, ip }){
   const q = `mutation kfgCart($in:CartInput!){ cartCreate(input:$in){ cart{ id checkoutUrl lines(first:1){ nodes{ quantity } } } warnings{ code } userErrors{ field message code } } }`;
   const eingabe = { lines: [{ merchandiseId: variantId, quantity: 1, attributes: attribute || [] }], buyerIdentity: { countryCode: land } };
   const bis = Date.now() + maxMs;
-  let warnung = '';
+  let warnung = '', gedrosselt = 0;
   for(;;){
-    const d = await storefront(env, q, { in: eingabe }, sprache);
+    let d;
+    try{ d = await storefront(env, q, { in: eingabe }, sprache, ip); }
+    catch(e){
+      /* gedrosselt: hoechstens zweimal nachfassen — jeder weitere Aufruf verlaengert die Drosselung */
+      if(e.gedrosselt && ++gedrosselt <= 2 && Date.now() + 1300 < bis){ await pause(1300); continue; }
+      throw e;
+    }
     const res = d && d.cartCreate;
     if(!res || (res.userErrors && res.userErrors.length) || !res.cart) throw fehler('Warenkorb abgelehnt', 502, res && res.userErrors);
     const n = res.cart.lines && res.cart.lines.nodes && res.cart.lines.nodes[0] && res.cart.lines.nodes[0].quantity;
