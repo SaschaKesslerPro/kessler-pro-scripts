@@ -145,7 +145,7 @@ const pruef=(name,ok,detail)=>{ if(ok)gruen++; else rot.push(name+(detail?' — 
   }
 
   /* ③ Sprachen: Preis, Waehrung, keine deutschen Reste --------------------------- */
-  for(const [lang,waehrung,versand] of [['de','€','49,99'],['pl','zł','199,90'],['en','€','49.99']]){   /* 163 cm → ab 150 cm 49,99 (24.09.) */
+  for(const [lang,waehrung,versand] of [['de','€','49,99'],['pl','zł','149,90'],['en','€','49.99']]){   /* 163 cm → ab 150 cm 49,99 (24.09.) */
     const {ctx,p}=await seite({width:1440,height:1000},lang);
     await p.klick('[data-step="1"]'); await p.feld('#inL','163');
     await p.klick('[data-step="3"]');
@@ -676,10 +676,16 @@ const pruef=(name,ok,detail)=>{ if(ok)gruen++; else rot.push(name+(detail?' — 
     const pl=await seite({width:1440,height:1000},'pl');
     await pl.p.klick('[data-step="1"]'); await pl.p.feld('#inL','200'); await pl.p.feld('#inB','90');
     const rp=await pl.p.evaluate(()=>({steuer:document.getElementById('atelierTax').textContent.trim(), v:window.KFG.atelier.shipping()}));
-    pruef('⑪ PL 200x90: 199,90 zł', rp.v.betrag===199.9&&/199,90 zł/.test(rp.steuer)&&!/zzgl/.test(rp.steuer), JSON.stringify(rp));
+    pruef('⑪ PL 200x90: 149,90 zł (seit 11.12.2026)', rp.v.betrag===149.9&&/149,90 zł/.test(rp.steuer)&&!/zzgl/.test(rp.steuer), JSON.stringify(rp));
     await pl.p.feld('#inL','120'); await pl.p.feld('#inB','60');
     const rp2=await pl.p.evaluate(()=>({steuer:document.getElementById('atelierTax').textContent.trim(), v:window.KFG.atelier.shipping()}));
-    pruef('⑪ PL Lager 120x60 Sperrgut: 39,90 zł, uebersetzt', rp2.v.betrag===39.9&&/39,90 zł/.test(rp2.steuer)&&!/zzgl/.test(rp2.steuer), JSON.stringify(rp2));
+    /* seit 11.12.2026: Lager in Polen 9,90 zl, ab 200 zl kostenlos (120x60 25 mm = 313,90 zl) */
+    pruef('⑪ PL Lager 120x60 ab 200 zł: kostenlos, uebersetzt', rp2.v.betrag===0&&rp2.v.frei&&/bezpłatn/.test(rp2.steuer)&&!/zzgl/.test(rp2.steuer), JSON.stringify(rp2));
+    /* Multiplex 21 mm 60x60 = 135,90 zl, Profil Sperrgut → 9,90 zl (25 mm 50x50 laeuft im freien Profil) */
+    await pl.p.evaluate(()=>window.KFG.atelier.material('mpx'));
+    await pl.p.feld('#inL','60'); await pl.p.feld('#inB','60');
+    const rp3=await pl.p.evaluate(()=>({steuer:document.getElementById('atelierTax').textContent.trim(), v:window.KFG.atelier.shipping(), std:window.KFG.atelier.snapshot().standard}));
+    pruef('⑪ PL Lager Multiplex 60x60 unter 200 zł: 9,90 zł', rp3.std&&rp3.v.betrag===9.9&&/9,90 zł/.test(rp3.steuer), JSON.stringify(rp3));
     await pl.ctx.close();
   }
   console.log('⑪ Versand geprueft');
