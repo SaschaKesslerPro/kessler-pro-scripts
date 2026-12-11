@@ -19,7 +19,7 @@
   if (window.__KFG_LOADED) return;                      /* Idempotenz-Guard (Bootstrap-Quirk) */
   window.__KFG_LOADED = true;
 
-  var VERSION = '1.28.0';
+  var VERSION = '1.28.1';
   /* Basis-URL aus dem eigenen <script src> ableiten — so zeigen Daten und Bilder
      IMMER auf denselben Commit wie das Script (vorher liefen sie auseinander). */
   /* Auf den Commit gezogen, der am 10.09.2026 live lief — dort liegen Preiskurven,
@@ -354,13 +354,14 @@ function kurvenPreis(){
 }
 /* Fertigungsregeln (Senior): Radien + Maximalmaße */
 const RULES = {
-  /* Möbelplatte (Sascha 11.12.2026): eine Seite bis 270 cm, die andere dann
-     höchstens 160 cm — egal, ob als Länge oder Breite eingegeben. */
+  /* Alle Holzplatten (Sascha 11.12.2026): die längere Seite bis maxL, die kürzere
+     höchstens maxKurz — egal, ob als Länge oder Breite eingegeben.
+     Möbelplatte 270 / 160, Multiplex 238 / 120, Nähtisch 240 / 120. */
   dekor:   {maxL:270, maxB:270, maxKurz:160, maxD:160, minCorner:30, cornerNote:'Möbelplatte (ABS-Kante): Außenradien mind. R30. Kleinere Radien sind fertigungstechnisch nicht möglich.'},
   compact: {maxL:238, maxB:120, maxD:130, minCorner:0, cornerNote:''},   /* Katalog: rund bis 130 */
-  mpx:     {maxL:238, maxB:120, maxD:120, minCorner:0, cornerNote:''},
+  mpx:     {maxL:238, maxB:238, maxKurz:120, maxD:120, minCorner:0, cornerNote:''},
   /* Naehtischplatten kommen aus der 240x120-Rohplatte (Senior 30.07.). */
-  szwal:   {maxL:240, maxB:120, maxD:120, minCorner:0, cornerNote:''}
+  szwal:   {maxL:240, maxB:240, maxKurz:120, maxD:120, minCorner:0, cornerNote:''}
 };
 
 const DEKOR_MOEBEL = [

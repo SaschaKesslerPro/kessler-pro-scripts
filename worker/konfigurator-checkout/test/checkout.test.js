@@ -449,6 +449,12 @@ warenkorbLeerBis = 0;
     try{ await checkout({ kanal:'eur', konfig:{ ...R, ...k } }, env, null); check(`Maß ${name} erlaubt`, gut); }
     catch(e){ check(`Maß ${name} → 400`, !gut && e.status===400 && /Fertigungsbereich/.test(e.message), e.message); }
   }
+  /* Multiplex (Kern 1.28.1): eine Seite bis 238, die andere bis 120 cm */
+  const X = { ...R, mat:'mpx', dekor:'sperrholz-natur', thick:'21', edges:R.edges };
+  for(const [name, k, gut] of [['MPX 120 × 238 (gedreht)', {L:120,B:238}, true], ['MPX 238 × 130', {L:238,B:130}, false]]){
+    try{ await checkout({ kanal:'eur', konfig:{ ...X, ...k } }, env, null); check(`${name} erlaubt`, gut); }
+    catch(e){ check(`${name} → 400`, !gut && e.status===400 && /Fertigungsbereich/.test(e.message), e.message); }
+  }
   const M = { ...S, form:'lform', lf:{L:120,B:170,aw:60,ah:100,pos:'vl',schnitt:'gerade',ri:600} };
   try{ await checkout({ kanal:'eur', konfig:M }, env, null); check('L-Form 120 × 170 (Müller) bleibt erlaubt', true); }
   catch(e){ check('L-Form 120 × 170 (Müller) bleibt erlaubt', false, e.message); }
