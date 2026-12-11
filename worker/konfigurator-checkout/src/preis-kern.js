@@ -44,7 +44,9 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
   };
 
   const RULES = {
-    dekor:   {maxL:270, maxB:200, maxD:160, minCorner:30, cornerNote:'Möbelplatte (ABS-Kante): Außenradien mind. R30. Kleinere Radien sind fertigungstechnisch nicht möglich.'},
+    /* Möbelplatte (Sascha 11.12.2026): eine Seite bis 270 cm, die andere dann
+       höchstens 160 cm — egal, ob als Länge oder Breite eingegeben. */
+    dekor:   {maxL:270, maxB:270, maxKurz:160, maxD:160, minCorner:30, cornerNote:'Möbelplatte (ABS-Kante): Außenradien mind. R30. Kleinere Radien sind fertigungstechnisch nicht möglich.'},
     compact: {maxL:238, maxB:120, maxD:130, minCorner:0, cornerNote:''},   /* Katalog: rund bis 130 */
     mpx:     {maxL:238, maxB:120, maxD:120, minCorner:0, cornerNote:''},
     /* Naehtischplatten kommen aus der 240x120-Rohplatte (Senior 30.07.). */

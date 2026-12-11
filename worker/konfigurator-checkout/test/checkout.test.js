@@ -434,5 +434,27 @@ warenkorbLeerBis = 0;
   drosselBis = 0;
 }
 
+/* Maßgrenze Möbelplatte (Kern 1.28.0, 11.12.2026): eine Seite bis 270 cm,
+   die andere höchstens 160 cm, egal in welchem Feld. */
+{
+  const R = { ...S, form:'rect', cuts:[], presets:{} };
+  for(const [name, k, gut] of [
+    ['270 × 160', { L:270, B:160 }, true],
+    ['160 × 270 (gedreht)', { L:160, B:270 }, true],
+    ['200 × 120', { L:200, B:120 }, true],
+    ['270 × 170', { L:270, B:170 }, false],
+    ['200 × 200', { L:200, B:200 }, false],
+    ['280 × 100', { L:280, B:100 }, false],
+  ]){
+    try{ await checkout({ kanal:'eur', konfig:{ ...R, ...k } }, env, null); check(`Maß ${name} erlaubt`, gut); }
+    catch(e){ check(`Maß ${name} → 400`, !gut && e.status===400 && /Fertigungsbereich/.test(e.message), e.message); }
+  }
+  const M = { ...S, form:'lform', lf:{L:120,B:170,aw:60,ah:100,pos:'vl',schnitt:'gerade',ri:600} };
+  try{ await checkout({ kanal:'eur', konfig:M }, env, null); check('L-Form 120 × 170 (Müller) bleibt erlaubt', true); }
+  catch(e){ check('L-Form 120 × 170 (Müller) bleibt erlaubt', false, e.message); }
+  try{ await checkout({ kanal:'eur', konfig:{ ...M, lf:{ ...M.lf, L:180 } } }, env, null); check('L-Form 180 × 170 abgelehnt', false); }
+  catch(e){ check('L-Form 180 × 170 → 400', e.status===400, e.message); }
+}
+
 console.log(`${ok} gruen, ${bad.length} rot`); bad.forEach(b=>console.log('  ✗', b));
 process.exit(bad.length?1:0);

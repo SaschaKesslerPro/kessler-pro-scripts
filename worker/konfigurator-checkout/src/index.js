@@ -311,9 +311,9 @@ function pruefeKonfig(S){
   if(!MATERIAL[S.mat]) throw fehler('Material unbekannt', 400);
   if(!['rect','round','lform','bauch'].includes(S.form)) throw fehler('Form unbekannt', 400);
   const num = (v,min,max)=>{ const n=+v; if(!isFinite(n)||n<min||n>max) throw fehler('Maß außerhalb des Bereichs', 400); return n; };
-  if(S.form==='rect'){ S.L=num(S.L,20,300); S.B=num(S.B,20,200); }
+  if(S.form==='rect'){ S.L=num(S.L,20,300); S.B=num(S.B,20,300); }
   if(S.form==='round'){ S.D=num(S.D,20,160); }
-  if(S.form==='lform'){ S.lf=S.lf||{}; S.lf.L=num(S.lf.L,20,300); S.lf.B=num(S.lf.B,20,200); S.lf.aw=num(S.lf.aw,1,S.lf.L-1); S.lf.ah=num(S.lf.ah,1,S.lf.B-1); }
+  if(S.form==='lform'){ S.lf=S.lf||{}; S.lf.L=num(S.lf.L,20,300); S.lf.B=num(S.lf.B,20,300); S.lf.aw=num(S.lf.aw,1,S.lf.L-1); S.lf.ah=num(S.lf.ah,1,S.lf.B-1); }
   if(S.form==='lform'){ delete S.lf.sb; S.lf.winkel = S.lf.winkel == null ? 120 : num(S.lf.winkel, 91, 179); S.lf.schnitt = S.lf.schnitt==='schraeg' ? 'schraeg' : 'gerade'; S.lf.ri = S.lf.schnitt==='schraeg' ? 0 : Math.max(0, Math.min(3000, Math.round(+S.lf.ri||0)));   /* Innenradius nach Wunsch, mm (Kern 1.26.0) */ if(S.lf.pos!=null && !['hr','hl','vr','vl'].includes(S.lf.pos)) S.lf.pos=null; }
   /* Bauchausschnitt (v1.19.0 Trapez, v1.20.0 auch als Welle): sechs Masse, zwei
      Winkel, Schnittart und die sechs Eckradien. Die Preisrechnung selbst kommt
@@ -381,6 +381,8 @@ function pruefeFertigungsmasse(S, K){
         B = S.form==='lform' ? S.lf.B : S.form==='bauch' ? S.bs.BR : S.B;
   if(!(L>=20 && L<=r.maxL)) bad(`Länge 20–${r.maxL} cm`);
   if(!(B>=20 && B<=r.maxB)) bad(`Breite 20–${r.maxB} cm`);
+  /* Möbelplatte (11.12.2026): nur eine Seite über maxKurz, egal welche. */
+  if(r.maxKurz && Math.min(L,B)>r.maxKurz) bad(`eine Seite bis ${r.maxL} cm, die andere höchstens ${r.maxKurz} cm`);
   if(S.form==='lform'){
     if(!(S.lf.aw>=10 && S.lf.aw<=Math.max(10, L-10))) bad('Ausklinkung Breite');
     if(!(S.lf.ah>=10 && S.lf.ah<=Math.max(10, B-10))) bad('Ausklinkung Tiefe');

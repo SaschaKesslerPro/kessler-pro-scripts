@@ -47,7 +47,7 @@ const NAEHMASCHINE_MASSE = [[480,181],[520,181],[617,181]];
 
 /* Fertigungsgrenzen, aus RULES des Konfigurators */
 const GRENZEN = {
-  dekor:   { maxL:270, maxB:200, maxD:160, minRadius:30 },
+  dekor:   { maxL:270, maxB:270, maxKurz:160, maxD:160, minRadius:30 },
   compact: { maxL:238, maxB:120, maxD:120, minRadius:0 },
   mpx:     { maxL:238, maxB:120, maxD:120, minRadius:0 },
   szwal:   { maxL:240, maxB:120, maxD:120, minRadius:0 },

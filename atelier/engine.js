@@ -19,7 +19,7 @@
   if (window.__KFG_LOADED) return;                      /* Idempotenz-Guard (Bootstrap-Quirk) */
   window.__KFG_LOADED = true;
 
-  var VERSION = '1.27.0';
+  var VERSION = '1.28.0';
   /* Basis-URL aus dem eigenen <script src> ableiten — so zeigen Daten und Bilder
      IMMER auf denselben Commit wie das Script (vorher liefen sie auseinander). */
   /* Auf den Commit gezogen, der am 10.09.2026 live lief — dort liegen Preiskurven,
@@ -377,7 +377,9 @@ function kurvenPreis(){
 }
 /* Fertigungsregeln (Senior): Radien + Maximalmaße */
 const RULES = {
-  dekor:   {maxL:270, maxB:200, maxD:160, minCorner:30, cornerNote:'Möbelplatte (ABS-Kante): Außenradien mind. R30. Kleinere Radien sind fertigungstechnisch nicht möglich.'},
+  /* Möbelplatte (Sascha 11.12.2026): eine Seite bis 270 cm, die andere dann
+     höchstens 160 cm — egal, ob als Länge oder Breite eingegeben. */
+  dekor:   {maxL:270, maxB:270, maxKurz:160, maxD:160, minCorner:30, cornerNote:'Möbelplatte (ABS-Kante): Außenradien mind. R30. Kleinere Radien sind fertigungstechnisch nicht möglich.'},
   compact: {maxL:238, maxB:120, maxD:130, minCorner:0, cornerNote:''},   /* Katalog: rund bis 130 */
   mpx:     {maxL:238, maxB:120, maxD:120, minCorner:0, cornerNote:''},
   /* Naehtischplatten kommen aus der 240x120-Rohplatte (Senior 30.07.). */
@@ -1059,6 +1061,15 @@ const fmt=v=>kanal()==='pln'
   : v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 function toast_roh(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
 function rules(){ return RULES[S.mat]; }
+/* Grenze je Feld: mit maxKurz darf nur eine Seite darüber liegen. Die längere
+   Seite (bei Gleichstand die Länge) darf bis maxL; liegt sie über maxKurz, gilt
+   für die kürzere maxKurz. So wird nur das Feld rot, das wirklich zu groß ist. */
+function seitenMax(L,B){
+  const r=rules();
+  if(!r.maxKurz) return {L:r.maxL, B:r.maxB};
+  const lLang=(+L>=+B), lang=lLang?+L:+B, kurzMax=(lang>r.maxKurz)?r.maxKurz:r.maxL;
+  return lLang ? {L:r.maxL, B:kurzMax} : {L:kurzMax, B:r.maxB};
+}
 function baseEdge(){ return EDGEPROFILES[S.mat][0][0]; }
 function profileOf(id){ return EDGEPROFILES[S.mat].find(p=>p[0]===id)||EDGEPROFILES[S.mat][0]; }
 function edgeLabel(e){ const p=profileOf(e); return (e==='rund'||e==='halbrund')?`${p[1]} R${S.edgeR}`:p[1]; }
@@ -2526,6 +2537,8 @@ function clampDims(){
   const r=rules();
   if(+S.L>r.maxL){S.L=r.maxL;$('inL').value=S.L;}
   if(+S.B>r.maxB){S.B=r.maxB;$('inB').value=S.B;}
+  if(r.maxKurz && +S.L>r.maxKurz && +S.B>r.maxKurz){
+    if(+S.B<=+S.L){S.B=r.maxKurz;$('inB').value=S.B;} else {S.L=r.maxKurz;$('inL').value=S.L;} }
   if(+S.D>r.maxD){S.D=r.maxD;$('inD').value=S.D;}
 }
 
@@ -2537,10 +2550,10 @@ function validate(){
     $(eid).textContent=`Bitte ${min} bis ${max} cm eingeben`;
     const bad=!(v>=min&&v<=max); $(fid).classList.toggle('is-error',bad); if(bad)ok=false;
   };
-  if(S.form==='rect'){ chk('fL','errL','rangeL',+S.L,20,r.maxL); chk('fB','errB','rangeB',+S.B,20,r.maxB); }
+  if(S.form==='rect'){ const m=seitenMax(S.L,S.B); chk('fL','errL','rangeL',+S.L,20,m.L); chk('fB','errB','rangeB',+S.B,20,m.B); }
   else if(S.form==='round') chk('fD','errD','rangeD',+S.D,20,r.maxD);
   else if(S.form==='lform'){
-    chk('fLL','errLL','rangeLL',+S.lf.L,20,r.maxL); chk('fLB','errLB','rangeLB',+S.lf.B,20,r.maxB);
+    { const m=seitenMax(S.lf.L,S.lf.B); chk('fLL','errLL','rangeLL',+S.lf.L,20,m.L); chk('fLB','errLB','rangeLB',+S.lf.B,20,m.B); }
     chk('fAW','errAW','rangeAW',+S.lf.aw,10,Math.max(10,+S.lf.L-10)); chk('fAH','errAH','rangeAH',+S.lf.ah,10,Math.max(10,+S.lf.B-10));
     /* Innenradius still auf den gueltigen Bereich klemmen — wie die Aussenradien */
     { const mn=lfMinR()*10, v=Math.round(+S.lf.ri||0);
@@ -2551,7 +2564,7 @@ function validate(){
       const bad=!(v>=91&&v<=mx); $('fLW').classList.toggle('is-error',bad); $('errLW').textContent=bad?`91 bis ${mx}°`:''; if(bad)ok=false; }
   }
   else if(S.form==='bauch'){
-    chk('fBsL','errBsL','rangeBsL',+S.bs.L,20,r.maxL); chk('fBsBR','errBsBR','rangeBsBR',+S.bs.BR,20,r.maxB);
+    { const m=seitenMax(S.bs.L,S.bs.BR); chk('fBsL','errBsL','rangeBsL',+S.bs.L,20,m.L); chk('fBsBR','errBsBR','rangeBsBR',+S.bs.BR,20,m.B); }
     const g=bsGeo(), z=v=>(''+(Math.round(v*10)/10)).replace('.',',');
     const bad=(fid,eid,schlecht,txt)=>{ $(fid).classList.toggle('is-error',!!schlecht);
       $(eid).textContent=schlecht?txt:''; if(schlecht) ok=false; };
