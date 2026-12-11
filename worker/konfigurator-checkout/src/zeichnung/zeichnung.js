@@ -27,7 +27,7 @@ import { kontur, huelle, verrunden, pfadSVG, rechteck as rechteckEcken } from '.
 
 const BLATT = { b: 297, h: 210, rand: 8 };
 const SCHRIFTFELD = { b: 110, h: 62 };
-const MASSSTAEBE = [1, 2, 2.5, 5, 10, 20, 50];
+const MASSSTAEBE = [1, 2, 2.5, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100];
 
 const F = {
   linie: '#111111',
@@ -290,17 +290,42 @@ export function zeichnung(k, sprache) {
 
   const SPALTE = 46;                       // linke Randspalte: Legende, Kantenansicht
   const zx = BLATT.rand + 3, zy = BLATT.rand + 12;
-  const zb = BLATT.b - 2 * BLATT.rand - 6;
-  const zh = BLATT.h - BLATT.rand - SCHRIFTFELD.h - zy - 4;
-  const nutzB = zb - luftL - luftR - SPALTE;
+  const passend = (nb, nh) => MASSSTAEBE.find((m) => B / m <= nb && H / m <= nh) ?? MASSSTAEBE[MASSSTAEBE.length - 1];
+
+  /* Zwei Blattaufbauten (10.12.2026, Sascha: "L-Form super klein, besser lesbar"):
+     klassisch  Randspalte links, Tabelle unten neben dem Schriftfeld — gut fuer flache, breite Platten.
+     seitlich   rechte Spalte ueber dem Schriftfeld traegt Kanten, Kantenansicht, Tabelle und
+                Endkontrolle; die Zeichnung bekommt die volle Blatthoehe — gut fuer hohe/quadratische
+                Platten (L-Form, grosse Rechtecke). Genommen wird der Aufbau mit dem groesseren
+                Massstab, seitlich nur, wenn die Spalte sicher reicht. Die Pruefung rechnet fuer
+                Kunden- und Werkstattexemplar gleich (Endkontrolle immer eingeplant, jede
+                Tabellenzeile mit zwei Zeilen), damit beide Blaetter denselben Massstab tragen. */
+  const zbK = BLATT.b - 2 * BLATT.rand - 6;
+  const zhK = BLATT.h - BLATT.rand - SCHRIFTFELD.h - zy - 4;
+  const mstK = passend(zbK - luftL - luftR - SPALTE, zhK - luftO - luftU);
+  const colX = BLATT.b - BLATT.rand - SCHRIFTFELD.b, colB = SCHRIFTFELD.b;
+  const colOben = zy + 2, colUnten = BLATT.h - BLATT.rand - SCHRIFTFELD.h - 3;
+  const zbS = colX - 5 - zx, zhS = BLATT.h - BLATT.rand - 4 - zy;
+  const mstS = passend(zbS - luftL - luftR, zhS - luftO - luftU);
+  const kk0 = k.kante || {};
+  const legZeilen = (kk0.umlaufend !== undefined ? 1 : 4) + (k.kante_abs_farbe && k.kante_abs_farbe !== 'dekor' ? 1 : 0) + (k.kante_lackiert ? 1 : 0);
+  const kaH = k.kante_schweiz ? k.staerke_mm * 1.25 + 10 : 3 + Math.max(k.staerke_mm / mstS, 1.6) + ((k.material === 'mpx_hpl' || k.material === 'mpx_hpl2') ? 7 : 3);
+  const reiheA = Math.max(5 + legZeilen * 4.4, kaH + 4);
+  const hw0 = k.hinweise ? (Array.isArray(k.hinweise) ? k.hinweise : (k.hinweise[SPR] || k.hinweise.de || [])) : [];
+  const tabZeilen = ausschnitte.length + (k.massband && k.massband.len > 0 ? 1 : 0) + hw0.length;
+  const kontrollH = 9.5 + (6 + (k.material === 'mpx_hpl2' ? 1 : 0)) * 4.0 + 18;
+  const tabH = tabZeilen ? 4.2 + tabZeilen * 8.3 : 0;   // je Zeile hoechstens 2 Textzeilen (3,4) + Abstand
+  const spalteReicht = reiheA + 4 + tabH + 4 + kontrollH <= colUnten - colOben;
+  const seitlich = !rund && mstS < mstK && spalteReicht;
+
+  const mst = seitlich ? mstS : mstK;
+  const S = (v) => v / mst;
+  const zb = seitlich ? zbS : zbK, zh = seitlich ? zhS : zhK;
+  const nutzB = zb - luftL - luftR - (seitlich ? 0 : SPALTE);
   const nutzH = zh - luftO - luftU;
 
-  const mst = MASSSTAEBE.find((m) => B / m <= nutzB && H / m <= nutzH)
-            ?? MASSSTAEBE[MASSSTAEBE.length - 1];
-  const S = (v) => v / mst;
-
   const pb = S(B), ph = S(H);
-  const px = zx + SPALTE + luftL + (nutzB - pb) / 2;
+  const px = zx + (seitlich ? 0 : SPALTE) + luftL + (nutzB - pb) / 2;
   const py = zy + luftO + (nutzH - ph) / 2;
   const X = (v) => px + S(v), Y = (v) => py + S(v);
 
@@ -422,7 +447,7 @@ export function zeichnung(k, sprache) {
     let lx = cx, ly = cy;
     if (e.frei && e.c) { const d = Math.hypot(cx - e.c.x, cy - e.c.y) || 1; lx = e.c.x + (cx - e.c.x) / d * e.r; ly = e.c.y + (cy - e.c.y) / d * e.r; }
     s += txt(X(lx) + dx * 2.4, Y(ly) + dy * 2.4 + (dy > 0 ? 2.2 : 0),
-      lbl, { size: 2.5, fill: F.mass, bold: true, anchor: dx > 0 ? 'start' : 'end' });
+      lbl, { size: 2.9, fill: F.mass, bold: true, anchor: dx > 0 ? 'start' : 'end' });
   }
 
   // --- Innenliegende Ausschnitte, Konturen, Kanaele (mit Nummern)
@@ -438,16 +463,24 @@ export function zeichnung(k, sprache) {
         s += `<path d="${pfadSVG(ecken, S, px, py)}" fill="${F.ausschnitt}" stroke="${F.linie}" stroke-width="0.45"/>`;
       }
       const lbl = `${mm(a.b)} × ${mm(a.h)}`;
-      if (ab > 22 && ah > 8) s += txt(ax + ab / 2, ay + ah / 2 + 1.1, lbl, { size: 2.6, anchor: 'middle', fill: F.grau });
-      else s += txt(ax + ab / 2, ay + (tb.hinten ? ah + 3.6 : -2.2), lbl, { size: 2.4, anchor: 'middle', fill: F.grau });
+      if (ab > 22 && ah > 8) s += txt(ax + ab / 2, ay + ah / 2 + 1.1, lbl, { size: 3.0, anchor: 'middle', fill: F.grau });
+      else s += txt(ax + ab / 2, ay + (tb.hinten ? ah + 3.6 : -2.2), lbl, { size: 2.8, anchor: 'middle', fill: F.grau });
       marken.push([ax + (ab > 22 ? 3.2 : ab / 2), ay + (ah > 8 ? 3.2 : -5.5), nr]);
     } else if (a.typ === 'kreis') {
       const cx = X(a.cx), cy = Y(a.cy), r = Math.max(S(a.d / 2), 0.9);
       s += `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="${F.ausschnitt}" stroke="${F.linie}" stroke-width="0.45"/>`;
       s += linie(cx - r - 1.8, cy, cx + r + 1.8, cy, { c: F.hilfs, w: 0.18 });
       s += linie(cx, cy - r - 1.8, cx, cy + r + 1.8, { c: F.hilfs, w: 0.18 });
-      s += txt(cx + r + 2.2, cy + 1.0, `Ø ${mm(a.d)}`, { size: 2.6, fill: F.grau });
-      marken.push([cx + r + 2.2 + breite(`Ø ${mm(a.d)}`, 2.6) + 3.0, cy, nr]);
+      /* Beschriftung rechts der Bohrung; laeuft sie ueber die rechte Plattenkante, kommt sie nach links */
+      const lblD = `Ø ${mm(a.d)}`, wD = breite(lblD, 3.0, true);
+      const links = cx + r + 2.2 + wD + 6.2 > px + pb - 1 && cx - r - 2.2 - wD - 6.2 > px + 1;
+      if (links) {
+        s += txt(cx - r - 2.2, cy + 1.0, lblD, { size: 3.0, fill: F.mass, bold: true, anchor: 'end' });
+        marken.push([cx - r - 2.2 - wD - 3.2, cy, nr]);
+      } else {
+        s += txt(cx + r + 2.2, cy + 1.0, lblD, { size: 3.0, fill: F.mass, bold: true });
+        marken.push([cx + r + 2.2 + wD + 3.2, cy, nr]);
+      }
     } else if (a.typ === 'kontur') {
       const pts = (a.pts || []).map(([x, y]) => ({ x, y, r: a.r || 0 }));
       if (pts.length >= 3) {
@@ -528,9 +561,9 @@ export function zeichnung(k, sprache) {
      Beim Trapez kommen die beiden Winkel als Bogen an den Enden von C dazu. */
   if (bauch) {
     const y1 = py + ph + 11, xA1 = X(bs.a), xB0 = X(B - bs.b), xM = X(bs.a + bs.oeffnung / 2);
-    if (bs.a > 0.5) s += massH(px, xA1, y1, `A ${mm(bs.a)}`, { von: py + ph, size: 2.6 });
-    if (bs.b > 0.5) s += massH(xB0, px + pb, y1, `B ${mm(bs.b)}`, { von: py + ph, size: 2.6 });
-    s += massH(xA1, xB0, y1, mm(bs.oeffnung), { von: py + ph, size: 2.6 });
+    if (bs.a > 0.5) s += massH(px, xA1, y1, `A ${mm(bs.a)}`, { von: py + ph, size: 3.0 });
+    if (bs.b > 0.5) s += massH(xB0, px + pb, y1, `B ${mm(bs.b)}`, { von: py + ph, size: 3.0 });
+    s += massH(xA1, xB0, y1, mm(bs.oeffnung), { von: py + ph, size: 3.0 });
     /* Tiefe: rechts neben der Platte, auf der Hoehe des Ausschnitts (wie die
        Ausklinkungstiefe der L-Form) — im Ausschnitt selbst ist bei flachen Mulden
        kein Platz fuer Zahl und Pfeile. */
@@ -538,7 +571,7 @@ export function zeichnung(k, sprache) {
     /* Trapez: der Grund C mit den beiden Winkeln, eine Ebene unter A/Öffnung/B */
     if (!bs.welle) {
       const xC0 = X(bs.a + (bs.oeffnung - bs.c) / 2), xC1 = X(bs.a + (bs.oeffnung + bs.c) / 2);
-      s += massH(xC0, xC1, y1 + 8, `C ${mm(bs.c)} · ${bs.w1}°/${bs.w2}°`, { von: py + ph, size: 2.6 });
+      s += massH(xC0, xC1, y1 + 8, `C ${mm(bs.c)} · ${bs.w1}°/${bs.w2}°`, { von: py + ph, size: 3.0 });
     }
   }
 
@@ -584,11 +617,11 @@ export function zeichnung(k, sprache) {
         const v = (x, y) => { const dx = x - Ax, dy = y - Ay, l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
         const v1 = v(Bx, By), v2 = v(X(xC), Ay);
         let nx = v1[0] + v2[0], ny = v1[1] + v2[1]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
-        s += txt(Ax + nx * 5.2, Ay + ny * 5.2 + 1, `R ${mm(eA.r)}*`, { size: 2.5, fill: F.mass, bold: true, anchor: nx > 0.2 ? 'start' : nx < -0.2 ? 'end' : 'middle' });
+        s += txt(Ax + nx * 5.2, Ay + ny * 5.2 + 1, `R ${mm(eA.r)}*`, { size: 2.9, fill: F.mass, bold: true, anchor: nx > 0.2 ? 'start' : nx < -0.2 ? 'end' : 'middle' });
       }
       // Mass A–C (gerades Stueck der inneren Kante), zweite Ebene an der Kante der Ausklinkung
       const yM = notchOben ? py - 13 : py + ph + 19;
-      s += massH(X(xA), X(xC), yM, mm(ac), { von: Y(yA), size: 2.6 });
+      s += massH(X(xA), X(xC), yM, mm(ac), { von: Y(yA), size: 3.0 });
     }
   }
 
@@ -597,20 +630,20 @@ export function zeichnung(k, sprache) {
   bem.forEach((a, i) => {
     const yo = py - 6 - (i + ebeneOben0) * 7;
     if (a.typ === 'rechteck') {
-      if (a.x > 0.5) s += massH(px, X(a.x), yo, mm(a.x), { von: py, size: 2.6 });
-      s += massH(X(a.x), X(a.x + a.b), yo, mm(a.b), { von: py, size: 2.6 });
-      if (a.y > 0.5) s += massV(py, Y(a.y), px - 8 - (i + ebeneLinks0) * 7, mm(a.y), { von: px, size: 2.6 });
-      s += massV(Y(a.y), Y(a.y + a.h), px - 8 - (i + ebeneLinks0) * 7, mm(a.h), { von: px, size: 2.6 });
+      if (a.x > 0.5) s += massH(px, X(a.x), yo, mm(a.x), { von: py, size: 3.0 });
+      s += massH(X(a.x), X(a.x + a.b), yo, mm(a.b), { von: py, size: 3.0 });
+      if (a.y > 0.5) s += massV(py, Y(a.y), px - 8 - (i + ebeneLinks0) * 7, mm(a.y), { von: px, size: 3.0 });
+      s += massV(Y(a.y), Y(a.y + a.h), px - 8 - (i + ebeneLinks0) * 7, mm(a.h), { von: px, size: 3.0 });
     } else if (a.typ === 'kreis') {
-      s += massH(px, X(a.cx), yo, mm(a.cx), { von: py, size: 2.6 });
-      s += massV(py, Y(a.cy), px - 8 - (i + ebeneLinks0) * 7, mm(a.cy), { von: px, size: 2.6 });
+      s += massH(px, X(a.cx), yo, mm(a.cx), { von: py, size: 3.0 });
+      s += massV(py, Y(a.cy), px - 8 - (i + ebeneLinks0) * 7, mm(a.cy), { von: px, size: 3.0 });
     } else if (a.typ === 'kontur') {
       const xs = a.pts.map((p) => p[0]), ys = a.pts.map((p) => p[1]);
       const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
-      if (x1 > 0.5) s += massH(px, X(x1), yo, mm(x1), { von: py, size: 2.6 });
-      s += massH(X(x1), X(x2), yo, mm(x2 - x1), { von: py, size: 2.6 });
-      if (y1 > 0.5) s += massV(py, Y(y1), px - 8 - (i + ebeneLinks0) * 7, mm(y1), { von: px, size: 2.6 });
-      s += massV(Y(y1), Y(y2), px - 8 - (i + ebeneLinks0) * 7, mm(y2 - y1), { von: px, size: 2.6 });
+      if (x1 > 0.5) s += massH(px, X(x1), yo, mm(x1), { von: py, size: 3.0 });
+      s += massH(X(x1), X(x2), yo, mm(x2 - x1), { von: py, size: 3.0 });
+      if (y1 > 0.5) s += massV(py, Y(y1), px - 8 - (i + ebeneLinks0) * 7, mm(y1), { von: px, size: 3.0 });
+      s += massV(Y(y1), Y(y2), px - 8 - (i + ebeneLinks0) * 7, mm(y2 - y1), { von: px, size: 3.0 });
     }
   });
 
@@ -624,19 +657,19 @@ export function zeichnung(k, sprache) {
     const yb = py + ph + 3 + 8 * (ebU + 1), xb = px + pb + 3 + 8 * (ebR + 1);
     const xs = [...new Set(bohrungen.map((b) => Math.round(b.x * 10) / 10))].sort((a, b) => a - b);
     let prev = 0;
-    for (const x of xs) { if (x - prev > 0.5) s += massH(X(prev), X(x), yb, mm(x - prev), { von: py + ph, size: 2.5 }); prev = x; }
-    if (B - prev > 0.5) s += massH(X(prev), px + pb, yb, mm(B - prev), { von: py + ph, size: 2.5 });
+    for (const x of xs) { if (x - prev > 0.5) s += massH(X(prev), X(x), yb, mm(x - prev), { von: py + ph, size: 2.9 }); prev = x; }
+    if (B - prev > 0.5) s += massH(X(prev), px + pb, yb, mm(B - prev), { von: py + ph, size: 2.9 });
     const ys = [...new Set(bohrungen.map((b) => Math.round(b.y * 10) / 10))].sort((a, b) => a - b);
     let pv = 0;
-    for (const y of ys) { if (y - pv > 0.5) s += massV(Y(pv), Y(y), xb, mm(y - pv), { von: px + pb, size: 2.5 }); pv = y; }
-    if (H - pv > 0.5) s += massV(Y(pv), py + ph, xb, mm(H - pv), { von: px + pb, size: 2.5 });
+    for (const y of ys) { if (y - pv > 0.5) s += massV(Y(pv), Y(y), xb, mm(y - pv), { von: px + pb, size: 2.9 }); pv = y; }
+    if (H - pv > 0.5) s += massV(Y(pv), py + ph, xb, mm(H - pv), { von: px + pb, size: 2.9 });
   }
 
   // --- Randspalte links: Kantenlegende und Kantenansicht
-  const lx = zx + 4;
-  const leg = kantenLegende(lx, zy + 4, k);
+  const lx = seitlich ? colX + 58 : zx + 4;              // x der Kantenansicht
+  const leg = kantenLegende(seitlich ? colX + 2 : zx + 4, zy + 4, k);
   s += leg.svg;
-  const ky = zy + zh - 20;
+  const ky = seitlich ? zy + 7 : zy + zh - 20;
   const kb = Math.min(S(B), 34), kh = Math.max(S(k.staerke_mm), 1.6);
   const ks = k.kante_schweiz;
   if (ks) {
@@ -671,11 +704,15 @@ export function zeichnung(k, sprache) {
 
   /* --- Endkontrolle, nur Werkstattexemplar (Sascha 23.11.): eine zweite Person prueft
      die Platte vor dem Verpacken gegen diese Zeichnung und unterschreibt hier. */
-  if (k.exemplar === 'produktion') s += kontrollfeld(lx, ky - 7, SPALTE - 4, k.material === 'mpx_hpl2' ? [t('kontrolle_hpl2')] : []);
+  if (k.exemplar === 'produktion') {
+    const extra = k.material === 'mpx_hpl2' ? [t('kontrolle_hpl2')] : [];
+    s += seitlich ? kontrollfeld(colX, colUnten, colB, extra) : kontrollfeld(lx, ky - 7, SPALTE - 4, extra);
+  }
 
   // --- Tabelle der Bearbeitungen + Hinweise: unten links neben dem Schriftfeld
-  const tx0 = BLATT.rand + 2, ty0 = BLATT.h - BLATT.rand - SCHRIFTFELD.h + 2.5;
-  const tb0 = BLATT.b - 2 * BLATT.rand - SCHRIFTFELD.b - 6;
+  const tx0 = seitlich ? colX : BLATT.rand + 2;
+  const ty0 = seitlich ? colOben + reiheA + 4 : BLATT.h - BLATT.rand - SCHRIFTFELD.h + 2.5;
+  const tb0 = seitlich ? colB : BLATT.b - 2 * BLATT.rand - SCHRIFTFELD.b - 6;
   const zeilenTxt = [];
   ausschnitte.forEach((a, i) => zeilenTxt.push([String(i + 1), bearbeitungText(a, B, H)]));
   const hw = k.hinweise ? (Array.isArray(k.hinweise) ? k.hinweise : (k.hinweise[SPR] || k.hinweise.de || [])) : [];
@@ -689,13 +726,14 @@ export function zeichnung(k, sprache) {
   if (zeilenTxt.length) {
     s += linie(tx0, ty0, tx0 + tb0, ty0, { w: 0.3 });
     let yy = ty0 + 4.2;
-    const maxY = BLATT.h - BLATT.rand - 1.5;
+    const maxY = seitlich ? colUnten - kontrollH - 2 : BLATT.h - BLATT.rand - 1.5;
     for (const [nn, text, rot] of zeilenTxt) {
       if (yy > maxY) break;
-      const zeilen = umbrechen(text, tb0 - 8, 2.5, 2);
+      const ts = seitlich ? 2.8 : 2.5, tz = seitlich ? 3.4 : 3.1;   /* seitlich: mehr Platz, groessere Schrift */
+      const zeilen = umbrechen(text, tb0 - 8, ts, 2);
       if (nn) s += marke(tx0 + 2.6, yy - 0.9, nn);
-      zeilen.forEach((z, j) => { if (yy + j * 3.1 <= maxY) s += txt(tx0 + 6.5, yy + j * 3.1, z, { size: 2.5, bold: !!rot, fill: rot ? F.kante : nn ? F.linie : F.grau }); });
-      yy += 3.1 * zeilen.length + 0.9;
+      zeilen.forEach((z, j) => { if (yy + j * tz <= maxY) s += txt(tx0 + 6.5, yy + j * tz, z, { size: ts, bold: !!rot, fill: rot ? F.kante : nn ? F.linie : F.grau }); });
+      yy += tz * zeilen.length + 0.9 + (seitlich ? 0.6 : 0);
     }
   }
 

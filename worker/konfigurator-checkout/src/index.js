@@ -381,7 +381,7 @@ function pruefeFertigungsmasse(S, K){
         B = S.form==='lform' ? S.lf.B : S.form==='bauch' ? S.bs.BR : S.B;
   if(!(L>=20 && L<=r.maxL)) bad(`Länge 20–${r.maxL} cm`);
   if(!(B>=20 && B<=r.maxB)) bad(`Breite 20–${r.maxB} cm`);
-  /* Möbelplatte (11.12.2026): nur eine Seite über maxKurz, egal welche. */
+  /* Holzplatten (11.12.2026): nur eine Seite über maxKurz, egal welche. */
   if(r.maxKurz && Math.min(L,B)>r.maxKurz) bad(`eine Seite bis ${r.maxL} cm, die andere höchstens ${r.maxKurz} cm`);
   if(S.form==='lform'){
     if(!(S.lf.aw>=10 && S.lf.aw<=Math.max(10, L-10))) bad('Ausklinkung Breite');
