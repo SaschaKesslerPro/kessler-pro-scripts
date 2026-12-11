@@ -65,7 +65,7 @@ catch(e){ check('Manipulierter Preis abgelehnt (409)', e.status===409, e.message
 const L = { ...S, form:'rect', L:120, B:60, lf:{L:180,B:120,aw:90,ah:60,pos:null,schnitt:'gerade'} };
 r = await checkout({ kanal:'pln', sprache:'pl', preis:313.9, konfig:L }, env, null);
 check('Lager PL 313,90 zl', r.preis===313.9 && r.waehrung==='PLN' && letzterAufruf.variables.input.lineItems[0].originalUnitPriceWithCurrency.currencyCode==='PLN' && letzterAufruf.variables.input.lineItems[0].originalUnitPriceWithCurrency.amount==='313.90', r);
-check('PL: Versand pauschal 124,90 zl', letzterAufruf.variables.input.shippingLine.price==='124.90' && /ryczałt/.test(letzterAufruf.variables.input.shippingLine.title), letzterAufruf.variables.input.shippingLine);
+check('PL: Versand pauschal 99,00 zl', letzterAufruf.variables.input.shippingLine.price==='99.00' && /ryczałt/.test(letzterAufruf.variables.input.shippingLine.title), letzterAufruf.variables.input.shippingLine);
 check('Token nur einmal geholt (Cache)', tokenAufrufe===1, tokenAufrufe);
 check('Lager-SKU als Attribut', letzterAufruf.variables.input.lineItems[0].customAttributes.some(a=>a.key==='_kfg_lager_sku' && a.value==='5907255093892'));
 
@@ -344,7 +344,7 @@ warenkorbLeerBis = 0;
   aufrufe = [];
   await checkout({ kanal:'pln', sprache:'pl', konfig:breit }, env, null);
   const db = aufrufe.find(a=>/draftOrderCreate/.test(a.query));
-  check('Versand: 100x150 (Breite zaehlt) PL → 199,90 zl', db && db.variables.input.shippingLine.price==='199.90' && /od 150 cm/.test(db.variables.input.shippingLine.title), db && db.variables.input.shippingLine);
+  check('Versand: 100x150 (Breite zaehlt) PL → 149,90 zl', db && db.variables.input.shippingLine.price==='149.90' && /od 150 cm/.test(db.variables.input.shippingLine.title), db && db.variables.input.shippingLine);
   reserven = []; aufrufe = []; storefront = [];
   const rr = await warenkorb({ kanal:'eur', konfig:rund }, env, null);
   const pr = aufrufe.filter(a=>/deliveryProfileUpdate/.test(a.query) && a.variables.p.variantsToAssociate.includes(rr.variantId));

@@ -6,9 +6,9 @@
    "pl",
    "en"
   ],
-  "anzahl": 545,
+  "anzahl": 549,
   "muster": 103,
-  "stand": "2026-12-09 HPL beidseitig"
+  "stand": "2026-12-11 Versand AT 49,90/69,90"
  },
  "pl": {
   "Ab Lager": "Z magazynu",
@@ -555,7 +555,9 @@
   "HPL beidseitig": "HPL dwustronnie",
   "oben und unten": "góra i spód",
   "Dasselbe Laminat kommt auf Ober- und Unterseite. Die Kante bleibt sichtbare Birkenschicht.": "Ten sam laminat trafia na górę i na spód. Krawędź pozostaje widoczną warstwą brzozy.",
-  "HPL-Laminat beidseitig": "Laminat HPL dwustronnie"
+  "HPL-Laminat beidseitig": "Laminat HPL dwustronnie",
+  "Nach Österreich ab 120 cm per Spedition: 49,90 € Versand.": "Do Austrii od 120 cm spedycją: 49,90 € za wysyłkę.",
+  "Nach Österreich: 69,90 € Versand.": "Do Austrii: 69,90 € za wysyłkę."
  },
  "en": {
   "Ab Lager": "From stock",
@@ -1090,9 +1092,9 @@
   "Lieferung 5 bis 7 Werktage nach Freigabe": "Delivery 5 to 7 working days after approval",
   "Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet. Ab 150 cm kommt sie per Spedition, die Lieferung dauert 5 bis 7 Werktage.": "This version is a stock item. It goes into the shop basket without custom production; shipping is calculated at checkout. From 150 cm it ships by freight carrier; delivery takes 5 to 7 working days.",
   "Ab 150 cm liefern wir per Spedition: 5 bis 7 Werktage nach Freigabe.": "From 150 cm we deliver by freight carrier: 5 to 7 working days after approval.",
-  "Nach Österreich ab 120 cm nur per Spedition: 250 € Versand.": "To Austria, plates from 120 cm ship by freight only: €250 shipping.",
-  "Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet. Nach Österreich ab 120 cm nur per Spedition: 250 € Versand.": "This version is a stock item. It goes into the shop basket without custom production; shipping is calculated at checkout. To Austria, plates from 120 cm ship by freight only: €250 shipping.",
-  "Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet. Ab 150 cm kommt sie per Spedition, die Lieferung dauert 5 bis 7 Werktage. Nach Österreich ab 120 cm nur per Spedition: 250 € Versand.": "This version is a stock item. It goes into the shop basket without custom production; shipping is calculated at checkout. From 150 cm it ships by freight carrier; delivery takes 5 to 7 working days. To Austria, plates from 120 cm ship by freight only: €250 shipping.",
+  "Nach Österreich ab 120 cm per Spedition: 49,90 € Versand.": "To Austria, plates from 120 cm ship by freight: €49.90 shipping.",
+  "Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet. Nach Österreich ab 120 cm per Spedition: 49,90 € Versand.": "This version is a stock item. It goes into the shop basket without custom production; shipping is calculated at checkout. To Austria, plates from 120 cm ship by freight: €49.90 shipping.",
+  "Diese Ausführung liegt bei uns als Lagerartikel. Sie geht ohne Sonderfertigung in den Warenkorb des Shops; der Versand wird an der Kasse berechnet. Ab 150 cm kommt sie per Spedition, die Lieferung dauert 5 bis 7 Werktage. Nach Österreich ab 120 cm per Spedition: 49,90 € Versand.": "This version is a stock item. It goes into the shop basket without custom production; shipping is calculated at checkout. From 150 cm it ships by freight carrier; delivery takes 5 to 7 working days. To Austria, plates from 120 cm ship by freight: €49.90 shipping.",
   "Schweizer Kante": "Swiss edge",
   "Schweizer Kante gibt es nur umlaufend — Kanten zurückgesetzt": "The Swiss edge is only available all round — edges reset",
   "Schweizer Kante gibt es nur bei Rechteck und Rund": "The Swiss edge is only available for rectangles and rounds",
@@ -1105,7 +1107,8 @@
   "HPL beidseitig": "HPL both sides",
   "oben und unten": "top and underside",
   "Dasselbe Laminat kommt auf Ober- und Unterseite. Die Kante bleibt sichtbare Birkenschicht.": "The same laminate goes on the top and the underside. The edge stays visible birch ply.",
-  "HPL-Laminat beidseitig": "HPL laminate both sides"
+  "HPL-Laminat beidseitig": "HPL laminate both sides",
+  "Nach Österreich: 69,90 € Versand.": "To Austria: €69.90 shipping."
  },
  "muster": {
   "pl": [

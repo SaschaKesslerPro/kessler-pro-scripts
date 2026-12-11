@@ -92,18 +92,18 @@ const DICHTE = { dekor:0.00070, mpx:0.00068, compact:0.00140, szwal:0.00072 };
    verspricht es der Konfigurator), darueber die Sperrgut-Staffel aus dem Shopify-
    Profil "Dostawa (przesylka niestandardowa)" nach berechnetem Gewicht.
    Ueberschreibbar per Umgebungsvariable VERSAND (gleiche Struktur als JSON). */
-/* Versand fuer Massanfertigungen: Pauschale 29,99 EUR / 124,90 zl — wie das Shopify-Profil
-   "Massanfertigung (pauschal)" seit 08.10.2026 (Sascha 18.11.: Shopify gilt; vorher 19,99 / 84,90). Lagerartikel
+/* Versand fuer Massanfertigungen: Pauschale 29,99 EUR / 99,00 zl (Polen seit 11.12.2026, vorher 124,90) — wie das Shopify-Profil
+   "Massanfertigung (pauschal)", EUR seit 08.10.2026 (Sascha 18.11.: Shopify gilt; vorher 19,99 / 84,90). Lagerartikel
    laufen nicht hier, sondern als Cart-Permalink mit Shopifys eigenen Versandregeln.
    Ueberschreibbar
-   per Variable VERSAND, z. B. {"pauschal":{"eur":29.99,"pln":124.90}}. Der Konfigurator
+   per Variable VERSAND, z. B. {"pauschal":{"eur":29.99,"pln":99.00}}. Der Konfigurator
    zeigt denselben Betrag (VERSAND_MASS) unter dem Preis. */
 const VERSAND_STANDARD = {
-  pauschal: { eur: 29.99, pln: 124.90 },
+  pauschal: { eur: 29.99, pln: 99.00 },
   titel: { eur: 'Versand Maßanfertigung (pauschal)', pln: 'Dostawa produktu na wymiar (ryczałt)' },
   /* Ab 150 cm laengster Seite (Sascha 24.09.): eine 200er Platte hat im Versand knapp
      100 EUR gekostet. Gleicher Betrag wie im Shopify-Profil "Massanfertigung gross". */
-  gross: { eur: 49.99, pln: 199.90 },
+  gross: { eur: 49.99, pln: 149.90 },   /* Polen seit 11.12.2026, vorher 199,90 */
   grossTitel: { eur: 'Versand Maßanfertigung ab 150 cm (pauschal)', pln: 'Dostawa produktu na wymiar od 150 cm (ryczałt)' },
   grossAbCm: 150,
 };
@@ -114,7 +114,7 @@ export function istGross(S, K, env){
   if(env && env.VERSAND){ try{ const o = JSON.parse(env.VERSAND); if(o.grossAbCm) ab = +o.grossAbCm; }catch(e){} }
   return laengsteSeite(S, K) >= ab;
 }
-/** Ab 120 cm laengster Seite: nach Oesterreich nur per Spedition (250 EUR im Shopify-Profil). */
+/** Ab 120 cm laengster Seite: eigenes Profil (seit 11.12.2026 Oesterreich 69,90 EUR wie alle Massplatten, vorher 250). */
 export function istMittel(S, K){ return laengsteSeite(S, K) >= ((VARIANTEN._meta || {}).versand_mittel_ab_cm || 120); }
 function versandZeile(S, K, gewichtKg, kanal, env){
   let V = VERSAND_STANDARD;
@@ -554,7 +554,7 @@ export async function warenkorb(body, env, ctx, ip){
     /* Ab 150 cm laengster Seite ins Profil "Massanfertigung gross" (49,99) — auch eine
        Reserve, die noch im Pauschal-Profil steckt; Shopify haengt die Variante um. */
     /* 120 bis 149 cm ins Profil "Massanfertigung 120 bis 149 cm": DE/PL wie pauschal,
-       Oesterreich 250 EUR Spedition (seit 08.12.2026). */
+       Oesterreich 69,90 EUR (seit 11.12.2026, vorher 250). */
     const gross = istGross(S, K, env) && meta.versandprofil_gross;
     const mittel = !gross && istMittel(S, K) && meta.versandprofil_mittel;
     if(gross) await SH.versandprofilZuordnen(env, meta.versandprofil_gross, [variante.id]);

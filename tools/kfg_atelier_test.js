@@ -655,11 +655,11 @@ const pruef=(name,ok,detail)=>{ if(ok)gruen++; else rot.push(name+(detail?' — 
     pruef('⑪ Mass 163x60: 49,99 (laengste Seite 163 ≥ 150)', !r.standard&&r.versand.art==='gross'&&r.versand.betrag===49.99&&/49,99/.test(r.steuer), JSON.stringify(r));
     await p.feld('#inL','140');
     r=await lies();
-    pruef('⑪ Mass 140x60: 19,99', !r.standard&&r.versand.art==='mass'&&r.versand.betrag===19.99&&/19,99/.test(r.steuer), JSON.stringify(r));
+    pruef('⑪ Mass 140x60: 29,99', !r.standard&&r.versand.art==='mass'&&r.versand.betrag===29.99&&/29,99/.test(r.steuer), JSON.stringify(r));
     /* Breite zaehlt auch */
     await p.feld('#inL','100'); await p.feld('#inB','110');
     r=await lies();
-    pruef('⑪ Mass 100x110 unter 150: 19,99', !r.standard&&r.versand.betrag===19.99, JSON.stringify(r));
+    pruef('⑪ Mass 100x110 unter 150: 29,99', !r.standard&&r.versand.betrag===29.99, JSON.stringify(r));
     /* Rundplatte ab Lager: eigenes Profil 19,90 */
     await p.klick('[data-shape="round"]'); await p.feld('#inD','80');
     r=await lies();
@@ -670,7 +670,7 @@ const pruef=(name,ok,detail)=>{ if(ok)gruen++; else rot.push(name+(detail?' — 
     pruef('⑪ Uebersicht nennt 19,90 € fuer die Lager-Rundplatte', /19,90 €/.test(hinweis)&&/Lagerartikel/.test(hinweis), hinweis);
     /* Vertrauenszeile im Kern (versteckt, aber gesetzt) */
     const trust=await p.evaluate(()=>[...document.querySelectorAll('.kfg_trust span')].map(x=>x.textContent).join(' | '));
-    pruef('⑪ Trust-Zeile: 19,99 · ab 150 cm 49,99, kein "versandkostenfrei" mehr', /19,99 €/.test(trust)&&/ab 150 cm 49,99 €/.test(trust)&&!/versandkostenfrei/.test(trust), trust);
+    pruef('⑪ Trust-Zeile: 29,99 · ab 150 cm 49,99, kein "versandkostenfrei" mehr', /29,99 €/.test(trust)&&/ab 150 cm 49,99 €/.test(trust)&&!/versandkostenfrei/.test(trust), trust);
     await ctx.close();
     /* Polnisch: Betraege in zl, Muster uebersetzt */
     const pl=await seite({width:1440,height:1000},'pl');
