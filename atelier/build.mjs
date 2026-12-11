@@ -278,7 +278,7 @@ core=core.split(cornerSummary).join('    inner+=atelierCornerMarkers(x,y,sc,pw,p
 for(const name of ['updateSticky','updateBottomBar','placeSummary']) core=core.replace(`function ${name}(){`,`function ${name}(){ return; // Layout owned by atelier UI\n`);
 core=core.replace('function kopfleisteZeigen(zeigen){','function kopfleisteZeigen(zeigen){ return;\n');
 core=core.replace('function weiterZu(n){','function weiterZu(n){ return;\n');
-core=core.replace('Object.assign(S, patch||{}); buildAll(); render();','Object.assign(S, patch||{}); [["inL",S.L],["inB",S.B],["inD",S.D]].forEach(([id,v])=>{if($(id))$(id).value=v;}); buildAll(); render();');
+core=core.replace('Object.assign(S, patch||{}); buildAll(); render();','Object.assign(S, patch||{}); [["inL",S.L],["inB",S.B],["inD",S.D]].forEach(([id,v])=>{if($(id))$(id).value=massText(v);}); buildAll(); render();');
 if(!LIVE){
   core=core.replace("const CHECKOUT_DEFAULT='https://kessler-konfigurator-checkout.kessler-konfigurator-checkout.workers.dev/checkout';","const CHECKOUT_DEFAULT='';");
   core=core.replace('function ga(ev, p){','function ga(ev, p){ return;\n');

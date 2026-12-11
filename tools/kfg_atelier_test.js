@@ -273,13 +273,13 @@ const pruef=(name,ok,detail)=>{ if(ok)gruen++; else rot.push(name+(detail?' — 
       knopf:document.getElementById('dekorMore').textContent.trim(),
       standardZu:!document.querySelector('.standard_sizes').open,
       standardAnzahl:(document.querySelector('.standard_sizes summary i')||{}).textContent||''}));
-    pruef(`⑥ ${name} geschlossen steht genau eine Dekorreihe`, zu.sichtbar===5&&zu.gesamt===11, JSON.stringify(zu));
+    pruef(`⑥ ${name} geschlossen steht genau eine Dekorreihe`, zu.sichtbar===5&&zu.gesamt===10, JSON.stringify(zu));
     pruef(`⑥ ${name} gewaehltes Dekor bleibt sichtbar`, zu.aktivSichtbar, JSON.stringify(zu));
-    pruef(`⑥ ${name} Knopf nennt die Gesamtzahl`, /Alle Dekore zeigen/.test(zu.knopf)&&/11/.test(zu.knopf), zu.knopf);
+    pruef(`⑥ ${name} Knopf nennt die Gesamtzahl`, /Alle Dekore zeigen/.test(zu.knopf)&&/10/.test(zu.knopf), zu.knopf);
     pruef(`⑥ ${name} Standardmasse starten zugeklappt mit Anzahl`, zu.standardZu&&zu.standardAnzahl==='18', JSON.stringify(zu));
     /* Viele Dekore haben keinen Lagerartikel — dann darf keine leere Schublade
-       stehen bleiben (Sascha, 11.09.). Weiss 25 mm hat null Lagergroessen. */
-    await p.evaluate(()=>{const b=[...document.querySelectorAll('.kfg_dekor')].find(x=>x.dataset.d==='weiss');b.style.display='';b.click();});
+       stehen bleiben (Sascha, 11.09.). Kaschmir 25 mm hat null Lagergroessen (Weiss ist seit 11.12.2026 raus). */
+    await p.evaluate(()=>{const b=[...document.querySelectorAll('.kfg_dekor')].find(x=>x.dataset.d==='kaszmir');b.style.display='';b.click();});
     await p.waitForTimeout(400);
     const ohne=await p.evaluate(()=>({chips:document.querySelectorAll('#quickChips .kfg_quick-chip').length,
       versteckt:document.querySelector('.standard_sizes').hidden,
@@ -310,7 +310,7 @@ const pruef=(name,ok,detail)=>{ if(ok)gruen++; else rot.push(name+(detail?' — 
     const auf=await p.evaluate(()=>({
       sichtbar:[...document.querySelectorAll('.kfg_dekor')].filter(b=>b.getClientRects().length).length,
       knopf:document.getElementById('dekorMore').textContent.trim()}));
-    pruef(`⑥ ${name} Knopf zeigt alle Dekore`, auf.sichtbar===11&&/Weniger/.test(auf.knopf), JSON.stringify(auf));
+    pruef(`⑥ ${name} Knopf zeigt alle Dekore`, auf.sichtbar===10&&/Weniger/.test(auf.knopf), JSON.stringify(auf));
     /* Ein Dekor aus dem hinteren Teil waehlen, wieder zuklappen — es muss stehen bleiben. */
     await p.klick('.kfg_dekor:last-of-type');
     await p.klick('#dekorMore');
@@ -701,7 +701,16 @@ const pruef=(name,ok,detail)=>{ if(ok)gruen++; else rot.push(name+(detail?' — 
     await p.evaluate(()=>document.querySelector('#mpxSurfaceChips [data-sf="hpl"]').click()); await p.waitForTimeout(500);
     const hpl=await dekore();
     const weg=['alaska-weiss','sosna-bielona','sonoma-eiche','eiche-artison'];
-    pruef('⑫ Moebelplatte behaelt alle elf Dekore', moebel.length===11&&weg.every(k=>moebel.includes(k)), moebel.join(','));
+    pruef('⑫ Moebelplatte: zehn Dekore, Weiss raus (11.12.2026)', moebel.length===10&&!moebel.includes('weiss')&&weg.every(k=>moebel.includes(k)), moebel.join(','));
+    /* Alter Link mit Weiss auf der Moebelplatte landet auf Alaska Weiss */
+    await p.evaluate(()=>window.KFG.setConfig({mat:'dekor',dekor:'weiss'})); await p.waitForTimeout(400);
+    { const dw=await p.evaluate(()=>window.KFG.getConfig().dekor); pruef('⑫ Weiss aus altem Link wird Alaska Weiss', dw==='alaska-weiss', dw); }
+    /* Masse mit Komma (11.12.2026): 102,5 x 80 */
+    await p.evaluate(()=>window.KFG.setConfig({mat:'dekor',dekor:'alaska-weiss',form:'rect',thick:'25'})); await p.waitForTimeout(400);
+    await p.evaluate(()=>{const s=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));};s('inL','102,5');s('inB','80');});
+    await p.waitForTimeout(700);
+    { const k=await p.evaluate(()=>({L:window.KFG.getConfig().L,B:window.KFG.getConfig().B,typ:document.getElementById('inL').type,im:document.getElementById('inL').inputMode,fehler:document.getElementById('fL').classList.contains('is-error'),preis:document.getElementById('price').textContent}));
+      pruef('⑬ Komma: 102,5 wird 102.5 cm, ohne Fehler, mit Preis', k.L===102.5&&k.B===80&&!k.fehler&&/\d/.test(k.preis)&&k.typ==='text'&&k.im==='decimal', JSON.stringify(k)); }
     pruef('⑫ Multiplex + HPL: sieben Dekore, die vier fehlen', hpl.length===7&&weg.every(k=>!hpl.includes(k))&&['weiss','buk','hikora'].every(k=>hpl.includes(k)), hpl.join(','));
     /* Alter Link mit Artison auf HPL landet auf dem ersten HPL-Dekor */
     await p.evaluate(()=>window.KFG.setConfig({mat:'mpx',mpxSurface:'hpl',dekor:'eiche-artison'})); await p.waitForTimeout(500);
