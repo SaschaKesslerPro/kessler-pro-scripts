@@ -38,6 +38,12 @@ const faelle = {
            { t: 'r', cx: 160, cy: 5, w: 30, h: 10, r: 0 }] }, 'de', { exemplar: 'kunde' }],
   /* 08.12.2026: Schweizer Kante 30°, umlaufend (Compact) */
   'compact_schweiz_rect': [{ mat: 'compact', dekor: 'weiss', thick: '12', form: 'rect', L: 140, B: 70, edges: ['schweiz', 'schweiz', 'schweiz', 'schweiz'], cornerR: [30, 30, 30, 30], cuts: [] }, 'de', { exemplar: 'produktion' }],
+  /* 17.12.2026: ABS laeuft um die Eckradien mit, wenn beide Nachbarseiten bekantet sind;
+     bei gemischten Kanten endet der Umleimer am Beginn der Rundung */
+  'rect_abs_eckboegen': [{ mat: 'dekor', dekor: 'sonoma-eiche', thick: '36', form: 'rect', L: 135, B: 75, edges: ['abs', 'abs', 'abs', 'abs'],
+    cornerR: [100, 100, 100, 100], absColor: 'dekor', cuts: [] }, 'de', { exemplar: 'kunde' }],
+  'rect_abs_gemischt': [{ mat: 'mpx', dekor: 'sperrholz-natur', thick: '21', form: 'rect', L: 135, B: 75, edges: ['abs', 'abs', 'nicht', 'abs'],
+    cornerR: [100, 100, 100, 100], absColor: 'dekor', cuts: [] }, 'pl', { exemplar: 'produktion' }],
   /* 09.12.2026: Innenradius nach Kundenwunsch — R600 ueber die ganze Ausklinkungsbreite (Anfrage Mueller) und R200 mit Aussenradien */
   'lform_innen_R600_vl': [{ mat: 'dekor', dekor: 'hikora', thick: '25', form: 'lform', lf: { L: 120, B: 170, aw: 60, ah: 100, pos: 'vl', schnitt: 'gerade', ri: 600 },
     edges: ['abs', 'abs', 'abs', 'abs'], lfR: [0, 0, 0, 0, 0], absColor: 'dekor', bohr: false,

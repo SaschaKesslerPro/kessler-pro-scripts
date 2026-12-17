@@ -427,6 +427,21 @@ export function zeichnung(k, sprache) {
         for (const [a1, a2] of segmente(E.vl || 0, B - (E.vr || 0), luecken('vorne'))) s += dick(X(a1), py + ph + 0.9, X(a2), py + ph + 0.9);
       if (I.istBekantet(kk.links)) s += dick(px - 0.9, Y(E.hl || 0), px - 0.9, Y(H - (E.vl || 0)));
       if (I.istBekantet(kk.rechts)) s += dick(px + pb + 0.9, Y(E.hr || 0), px + pb + 0.9, Y(H - (E.vr || 0)));
+      /* Eckboegen (17.12.): Sind beide Nachbarseiten bekantet, laeuft der Umleimer um die
+         Rundung mit — vorher endete der Strich am Radius und die Ecke sah unbekantet aus.
+         Ist nur eine Seite bekantet, endet der Umleimer wie bisher am Beginn der Rundung.
+         Ecken in der Reihenfolge von kontur(): hl, hr, vr, vl. Ein Ausschnitt, der die Ecke
+         wegnimmt, bekommt keinen Bogen. */
+      const nachbarn = [[kk.links, kk.hinten], [kk.hinten, kk.rechts], [kk.rechts, kk.vorne], [kk.vorne, kk.links]];
+      eckenV.forEach((e, i) => {
+        if (!(e.r > 0) || !e.c || !nachbarn[i].every((c) => I.istBekantet(c))) return;
+        if (ausschnitte.some((a) => a.typ === 'rechteck' && e.ecke.x >= a.x - 0.5 && e.ecke.x <= a.x + a.b + 0.5
+          && e.ecke.y >= a.y - 0.5 && e.ecke.y <= a.y + a.h + 0.5)) return;
+        const ra = S(e.r) + 0.9;                          // gleicher Abstand wie die geraden Striche
+        const pt = (t) => `${n(X(e.c.x) + (t.x - e.c.x) / e.r * ra)} ${n(Y(e.c.y) + (t.y - e.c.y) / e.r * ra)}`;
+        s += `<path d="M ${pt(e.t1)} A ${n(ra)} ${n(ra)} 0 0 ${e.cross > 0 ? 1 : 0} ${pt(e.t2)}" fill="none" `
+           + `stroke="${F.kante}" stroke-width="1.3" stroke-linecap="round"/>`;
+      });
     }
   }
 
