@@ -316,8 +316,19 @@ function sync(){
   setText('flowTax',$('atelierTax').textContent);
   uebersetzen();dialogeNachziehen();
 }
+/* Trichter-Messung (22.12.2026): Schrittwechsel und Kaufweg gehoeren dieser
+   Oberflaeche, die ga()-Aufrufe im Kern haengen an den alten Knoepfen und feuern
+   hier nie. Der Tag Manager schickt alles mit kfg_ an GA4. Die Vorschau hat kein
+   api.checkout und misst nicht. Schritt 1 beim Start meldet schon der Kern.
+   grund wird immer mitgesetzt, sonst haengt der letzte Fehler am naechsten Ereignis. */
+function messen(event,daten){
+  if(!api||!api.checkout)return;
+  try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event,grund:undefined},daten));}catch(_){}
+}
 function goStep(next){
+  const vorher=step;
   step=Math.max(0,Math.min(3,next));
+  if(step!==vorher)messen('kfg_step_open',{step:step+1});
   for(let i=0;i<4;i++){ $('panel'+i).hidden=i!==step;const b=document.querySelector(`.step_nav [data-step="${i}"]`);b.toggleAttribute('data-complete',i<step);if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current'); }
   $('backStep').hidden=step===0;
   /* In der Uebersicht sitzt der Kaufknopf unter der Preisaufschluesselung — dort
@@ -400,6 +411,7 @@ function addToCart(){
   const existing=cart.find(item=>item.id===editingId);
   const item={id:existing?.id||Date.now(),quantity:existing?.quantity||1,config:structuredClone(snapshot.config),name:snapshot.material.name+' · '+snapshot.price.dekorName,dims:dimsText(snapshot),thick:snapshot.price.thickName,price:snapshot.price.total,shipping:versand().betrag,hash:location.hash,preview:capturePreview(),cuts:structuredClone(snapshot.cuts),workerBody:api.workerBody(),order:api.orderIntent?api.orderIntent():null};
   if(existing)cart=cart.map(row=>row.id===existing.id?item:row);else cart.push(item);
+  if(!existing)messen('kfg_cta',{typ:item.order&&item.order.lager?'lager':'warenkorb',preis:item.price});
   editingId=null;persistCart();renderCart();$('cartDialog').showModal();
   $('cartDialogTitle').textContent=existing?'Deine Platte wurde aktualisiert.':'Deine Platte ist gespeichert.';
   status('Deine Platte liegt bei deinen Platten. Du kannst die Stückzahl ändern oder eine weitere konfigurieren.');
@@ -413,6 +425,7 @@ function anotherPlate(){
 }
 function quotePreview(){
   api.syncLink();
+  messen('kfg_cta',{typ:'anfrage',preis:snapshot.price.total});
   if(api.inquiry){api.inquiry();status('Deine Anfrage wird als E-Mail vorbereitet.');return;}
   showDialog('quoteDialog',`<h2>Dein eigenes Bohrbild anfragen</h2><p>${esc(snapshot.material.name)} · ${esc(snapshot.price.dekorName)} · ${esc(dimsText(snapshot))}</p><p>${esc($('customText').value||'Ergänze deine Beschreibung und eine Skizze für das individuelle Bohrbild.')}</p><p>In dieser Vorschau wird keine Anfrage gesendet. Öffne die Auswahl im Live-Shop und ergänze dort Beschreibung und Skizze erneut.</p><a class="primary_button" href="https://www.kessler-pro.com/tischplatte-nach-mass${esc(location.hash)}" target="_blank" rel="noopener">Zum Live-Konfigurator</a>`);
 }
@@ -429,13 +442,17 @@ async function zurKasse(){
   const button=document.querySelector('[data-preview-checkout]');
   const label=button?button.innerHTML:'';
   if(button){button.disabled=true;button.textContent='Platten gehen in den Warenkorb …';}
-  const gesamt=cart.length;let fertig=0,fehler=null;
+  const gesamt=cart.length;let fertig=0,fehler=null,summe=0;const arten=new Set();
   for(const item of [...cart]){
     try{
       await api.checkout(item.order||{body:item.workerBody,lager:null},item.quantity);
       cart=cart.filter(row=>row.id!==item.id);fertig++;persistCart();
+      summe+=item.price*item.quantity;arten.add(item.order&&item.order.lager?'lager':'mass');
     }catch(e){fehler=e;break;}
   }
+  /* Ein Ereignis je Uebergabe, nicht je Platte — sonst zaehlt GA4 Platten statt Kaeufer. */
+  if(fertig)messen('kfg_warenkorb',{preis:Math.round(summe*100)/100,typ:arten.size>1?'gemischt':[...arten][0]});
+  if(fehler)messen('kfg_warenkorb_fehler',{grund:String(fehler&&fehler.message||fehler).slice(0,80)});
   renderCart();
   if(button){button.disabled=false;button.innerHTML=label;}
   checkoutBusy=false;
