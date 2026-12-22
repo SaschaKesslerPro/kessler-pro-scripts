@@ -12,7 +12,7 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
   const toast = ()=>{};
   const buildCorner = ()=>{};
   const DEKOR_MOEBEL = [
-    ['weiss','Weiß'],['alaska-weiss','Alaska Weiß'],['sosna-bielona','Kiefer Weiß'],['kaszmir','Kaschmir'],
+    ['alaska-weiss','Alaska Weiß'],['sosna-bielona','Kiefer Weiß'],['kaszmir','Kaschmir'],
     /* "Asche Grau" (Popiel) und "Grau" (Szary) sind dasselbe Dekor — die Draufsicht
        im Archiv ist byte-identisch. Geführt wird der Shop-Name Grau (36 Lagerartikel). */
     ['szary','Grau'],['schwarz','Schwarz'],
@@ -24,7 +24,7 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
     ['hikora','Eiche Hickory']
   ];
 
-  const DEKOR_HPL = DEKOR_MOEBEL.filter(([k]) => !['alaska-weiss','sosna-bielona','sonoma-eiche','eiche-artison'].includes(k));
+  const DEKOR_HPL = [['weiss','Weiß']].concat(DEKOR_MOEBEL).filter(([k]) => !['alaska-weiss','sosna-bielona','sonoma-eiche','eiche-artison'].includes(k));
 
   const DEKOR_SZWAL = [['sz-weiss','Weiß'],['sz-gewebe','Gewebestruktur Weiß'],
                        ['sz-grau','Grau'],['sz-schwarz','Schwarz']];
@@ -151,18 +151,30 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
 
   function kurvenDekor(){ return S.mat==='mpx' ? 'sperrholz-natur' : S.dekor; }
 
+  function kurveDa(k){ return !!(KURVEN[k] && (KURVEN[k].kanaele||{})[kanal()]); }
+
+  function festPreis(kv, ks){
+    if(!kv.fest) return null;
+    if(S.form==='round'){
+      const v=ks.indexOf('|round|')>=0 ? kv.fest['D'+fm1(S.D)] : null;
+      return v!=null ? v-rundAufpreis() : null;
+    }
+    const d=dims(), v=kv.fest[`${fm1(Math.max(d.w,d.h))}x${fm1(Math.min(d.w,d.h))}`];
+    return v!=null ? v : null;
+  }
+
   function kurvenSchluessel(){
     const form = S.form==='round' ? 'round' : 'rect';       /* L-Form rechnet wie Rechteck */
     const mat = S.mat==='szwal' ? 'mpx' : S.mat;
     let thick = S.thick;
-    if(!KURVEN[`${mat}|${thick}|${form}|standard`] && !KURVEN[`${mat}|${thick}|${form}|premium`] && STAERKE_FAKTOR[`${mat}|${thick}`]) thick = '25';
+    if(!kurveDa(`${mat}|${thick}|${form}|standard`) && !kurveDa(`${mat}|${thick}|${form}|premium`) && STAERKE_FAKTOR[`${mat}|${thick}`]) thick = '25';
     const dek=kurvenDekor();
     const suche=(roh)=>{
       for(const st of ['premium','basis','standard']){ const k=roh+'|'+st;
-        if(KURVEN[k] && (KURVEN[k].dekore||[]).indexOf(dek)>=0) return k; }
+        if(kurveDa(k) && (KURVEN[k].dekore||[]).indexOf(dek)>=0) return k; }
       const ersatz=DEKOR_STUFE_ERSATZ[dek];
-      if(ersatz && KURVEN[roh+'|'+ersatz]) return roh+'|'+ersatz;
-      for(const st of ['standard','premium','basis']) if(KURVEN[roh+'|'+st]) return roh+'|'+st;
+      if(ersatz && kurveDa(roh+'|'+ersatz)) return roh+'|'+ersatz;
+      for(const st of ['standard','premium','basis']) if(kurveDa(roh+'|'+st)) return roh+'|'+st;
       return null;
     };
     /* Runde Platten ohne eigene Kurve (Multiplex, 18er Moebelplatte) laufen
@@ -172,7 +184,7 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
   }
 
   function kurvenFlaeche(ks){
-    if(S.form==='round' && ks && ks.indexOf('|rect|')>=0) return Math.pow(S.D/100,2);
+    if(S.form==='round' && ks && (ks.indexOf('|rect|')>=0 || (KURVEN[ks]&&KURVEN[ks].quadrat))) return Math.pow(S.D/100,2);
     return areaM2();
   }
 
@@ -207,7 +219,8 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
     const ks=kurvenSchluessel(); if(!ks) return null;
     const kv=(KURVEN[ks].kanaele||{})[kanal()]; if(!kv) return null;
     const A=kurvenFlaeche(ks);
-    let p=aufDerKurve(kv, A); if(p===null) return null;
+    let p=festPreis(kv, ks); if(p===null) p=aufDerKurve(kv, A);
+    if(p===null) return null;
     const fak=STAERKE_FAKTOR[`${S.mat}|${S.thick}`];
     if(fak && ks.indexOf(`|${S.thick}|`)<0) p=auf90(p*fak);
     if(S.mat==='szwal' || (S.mat==='mpx'&&S.mpxSurface==='hpl')){

@@ -19,7 +19,7 @@
   if (window.__KFG_LOADED) return;                      /* Idempotenz-Guard (Bootstrap-Quirk) */
   window.__KFG_LOADED = true;
 
-  var VERSION = '1.30.0';
+  var VERSION = '1.31.0';
   /* Basis-URL aus dem eigenen <script src> ableiten — so zeigen Daten und Bilder
      IMMER auf denselben Commit wie das Script (vorher liefen sie auseinander). */
   /* Auf den Commit gezogen, der am 10.09.2026 live lief — dort liegen Preiskurven,
@@ -278,18 +278,33 @@ function rundAufpreis(D){
 }
 function kurvenDekor(){ return S.mat==='mpx' ? 'sperrholz-natur' : S.dekor; }
 /* Welche Kurve gilt? Erst die Dekorstufen (premium/basis), dann standard. */
+/* Eine Kurve zaehlt nur, wenn sie fuer den aktuellen Kanal Werte hat. Seit 22.12.2026
+   gibt es Gruppen nur fuer PLN (36 mm, runde Sondermasse) — in EUR rechnet dort
+   weiter die 25er-Kurve mal Faktor bzw. die Rechteck-Kurve. */
+function kurveDa(k){ return !!(KURVEN[k] && (KURVEN[k].kanaele||{})[kanal()]); }
+/* Groessen aus der Preistabelle kosten genau den Tabellenpreis, auch ohne
+   Lagerartikel ("fest", bisher nur PLN). Rund steht dort inklusive Aufpreis. */
+function festPreis(kv, ks){
+  if(!kv.fest) return null;
+  if(S.form==='round'){
+    const v=ks.indexOf('|round|')>=0 ? kv.fest['D'+fm1(S.D)] : null;
+    return v!=null ? v-rundAufpreis() : null;
+  }
+  const d=dims(), v=kv.fest[`${fm1(Math.max(d.w,d.h))}x${fm1(Math.min(d.w,d.h))}`];
+  return v!=null ? v : null;
+}
 function kurvenSchluessel(){
   const form = S.form==='round' ? 'round' : 'rect';       /* L-Form rechnet wie Rechteck */
   const mat = S.mat==='szwal' ? 'mpx' : S.mat;
   let thick = S.thick;
-  if(!KURVEN[`${mat}|${thick}|${form}|standard`] && !KURVEN[`${mat}|${thick}|${form}|premium`] && STAERKE_FAKTOR[`${mat}|${thick}`]) thick = '25';
+  if(!kurveDa(`${mat}|${thick}|${form}|standard`) && !kurveDa(`${mat}|${thick}|${form}|premium`) && STAERKE_FAKTOR[`${mat}|${thick}`]) thick = '25';
   const dek=kurvenDekor();
   const suche=(roh)=>{
     for(const st of ['premium','basis','standard']){ const k=roh+'|'+st;
-      if(KURVEN[k] && (KURVEN[k].dekore||[]).indexOf(dek)>=0) return k; }
+      if(kurveDa(k) && (KURVEN[k].dekore||[]).indexOf(dek)>=0) return k; }
     const ersatz=DEKOR_STUFE_ERSATZ[dek];
-    if(ersatz && KURVEN[roh+'|'+ersatz]) return roh+'|'+ersatz;
-    for(const st of ['standard','premium','basis']) if(KURVEN[roh+'|'+st]) return roh+'|'+st;
+    if(ersatz && kurveDa(roh+'|'+ersatz)) return roh+'|'+ersatz;
+    for(const st of ['standard','premium','basis']) if(kurveDa(roh+'|'+st)) return roh+'|'+st;
     return null;
   };
   /* Runde Platten ohne eigene Kurve (Multiplex, 18er Moebelplatte) laufen
@@ -299,7 +314,7 @@ function kurvenSchluessel(){
 }
 /* Flaeche, mit der die Kurve gerechnet wird: bei "rund ueber Rechteck" das Quadrat D x D */
 function kurvenFlaeche(ks){
-  if(S.form==='round' && ks && ks.indexOf('|rect|')>=0) return Math.pow(S.D/100,2);
+  if(S.form==='round' && ks && (ks.indexOf('|rect|')>=0 || (KURVEN[ks]&&KURVEN[ks].quadrat))) return Math.pow(S.D/100,2);
   return areaM2();
 }
 function aufDerKurve(kv, A){
@@ -341,7 +356,8 @@ function kurvenPreis(){
   const ks=kurvenSchluessel(); if(!ks) return null;
   const kv=(KURVEN[ks].kanaele||{})[kanal()]; if(!kv) return null;
   const A=kurvenFlaeche(ks);
-  let p=aufDerKurve(kv, A); if(p===null) return null;
+  let p=festPreis(kv, ks); if(p===null) p=aufDerKurve(kv, A);
+  if(p===null) return null;
   const fak=STAERKE_FAKTOR[`${S.mat}|${S.thick}`];
   if(fak && ks.indexOf(`|${S.thick}|`)<0) p=auf90(p*fak);
   if(S.mat==='szwal' || (S.mat==='mpx'&&S.mpxSurface==='hpl')){

@@ -63,8 +63,8 @@ catch(e){ check('Manipulierter Preis abgelehnt (409)', e.status===409, e.message
 
 /* ③ Lagerartikel PL in zl */
 const L = { ...S, form:'rect', L:120, B:60, lf:{L:180,B:120,aw:90,ah:60,pos:null,schnitt:'gerade'} };
-r = await checkout({ kanal:'pln', sprache:'pl', preis:313.9, konfig:L }, env, null);
-check('Lager PL 313,90 zl', r.preis===313.9 && r.waehrung==='PLN' && letzterAufruf.variables.input.lineItems[0].originalUnitPriceWithCurrency.currencyCode==='PLN' && letzterAufruf.variables.input.lineItems[0].originalUnitPriceWithCurrency.amount==='313.90', r);
+r = await checkout({ kanal:'pln', sprache:'pl', preis:244.9, konfig:L }, env, null);
+check('Lager PL 244,90 zl (Preistabelle 22.12.2026)', r.preis===244.9 && r.waehrung==='PLN' && letzterAufruf.variables.input.lineItems[0].originalUnitPriceWithCurrency.currencyCode==='PLN' && letzterAufruf.variables.input.lineItems[0].originalUnitPriceWithCurrency.amount==='244.90', r);
 check('PL: Versand pauschal 99,00 zl', letzterAufruf.variables.input.shippingLine.price==='99.00' && /ryczałt/.test(letzterAufruf.variables.input.shippingLine.title), letzterAufruf.variables.input.shippingLine);
 check('Token nur einmal geholt (Cache)', tokenAufrufe===1, tokenAufrufe);
 check('Lager-SKU als Attribut', letzterAufruf.variables.input.lineItems[0].customAttributes.some(a=>a.key==='_kfg_lager_sku' && a.value==='5907255093892'));
@@ -150,7 +150,7 @@ check('Lager + 4 Ecken: keine Lagervariante, eigene Variante mit 69,90 + 39,90',
 
 /* ⑧c2b Sascha 08.09.: PL-Aufschlaege = EUR x 4,24, aufgerundet auf ,90 (4 Ecken 39,90 € → 169,90 zł) */
 r = await warenkorb({ kanal:'pln', sprache:'pl', konfig:{ ...L, cornerR:[30,30,30,30] } }, env, null);
-check('PL: Lager 313,90 zł + Ecken 169,90 zł = 483,80 zł', Math.abs(r.preis-483.8)<0.001 && r.waehrung==='PLN', r.preis);
+check('PL: Lager 244,90 zł + Ecken 169,90 zł = 414,80 zł', Math.abs(r.preis-414.8)<0.001 && r.waehrung==='PLN', r.preis);
 /* ⑧c2c Sascha 08.09.: farbige ABS-Kante = Fertigungsauftrag ohne Aufpreis, nie die nackte Lagervariante */
 r = await warenkorb({ kanal:'eur', konfig:{ ...L, absColor:'gruen' } }, env, null);
 check('ABS Gruen auf Lagergroesse: eigene Variante, Preis unveraendert 69,90, Attribut ABS-Farbe Grün', !r.lager && Math.abs(r.preis-69.9)<0.001 && r.attribute.some(a=>/ABS-Farbe Grün/.test(a.value)), { lager:r.lager, preis:r.preis, kante:r.attribute.filter(a=>/ABS/.test(a.value)).map(a=>a.value) });
@@ -208,7 +208,10 @@ catch(e){ check('Warenkorb: manipulierter Preis abgelehnt (409), keine Variante'
     ['Buche 25 rund Ø 70 = 107,90 + 39,99', 'eur', R(70), 147.89],
     ['Buche 25 rund Ø 110 = 154,90 + 49,99', 'eur', R(110), 204.89],
     ['Buche 25 rund Ø 150 = 220,90 + 79,99', 'eur', R(150), 300.89],
-    ['Buche 25 rund Ø 70 PLN = 158,90 + 169,90', 'pln', R(70), 328.8],
+    ['Buche 25 rund Ø 70 PLN: Deckel Lager Ø 100 = 304,90', 'pln', R(70), 304.9],
+    ['Buche 25 rund Ø 110 PLN = 361,90 + 212,90', 'pln', R(110), 574.8],
+    ['Schwarz 25 100x60 PLN, kein Lagerartikel: Tabellenpreis', 'pln', { ...S, form:'rect', L:60, B:100, dekor:'schwarz' }, 265.9],
+    ['36 mm 140x80 PLN: Tabellenpreis', 'pln', { ...S, form:'rect', L:140, B:80, thick:'36' }, 549.9],
     ['Schwarz 18 rund Ø 60 = 25,90 + 39,99', 'eur', R(60, { thick:'18', dekor:'schwarz' }), 65.89],
   ]){
     try{ const x = await checkout({ kanal, sprache: kanal==='pln'?'pl':'de', preis:soll, konfig }, env, null);

@@ -9,13 +9,14 @@
    "5908453742155 = 5908453742209 (Moebelplatte rund D100 Grau 25 mm) — seit 08.12.2026 zeigt die Matrix auf die aktive 5908453742155, die -2209 ist archiviert"
   ],
   "versand": "je Lagerartikel: p = Shopify-Versandprofil (frei | sperrgut nach Gewicht | rund), kg = Gewicht laut Shopify. Stand 24.09.2026, tools/versand-shopify.json · Seit 08.12.2026: p = 'gross' fuer Lagerplatten ab 150 cm (Ø 160) im Profil 'ab 150 cm' (Spedition, 49,99 EUR / 199,90 zl).",
-  "rund_aufpreis": "Seit 08.12.2026 enthalten eur/pln runder Lagerplatten den Rund-Aufpreis (unter Ø100: 39,99 EUR / 169,90 zl · Ø100-119: 49,99 / 212,90 · ab Ø120: 79,99 / 339,90), wie in Shopify. kfg-preiskurven.json bleibt OHNE Aufpreis; der Kern addiert ihn auf Sondermasse (rundAufpreis)."
+  "rund_aufpreis": "Seit 08.12.2026 enthalten eur/pln runder Lagerplatten den Rund-Aufpreis (unter Ø100: 39,99 EUR / 169,90 zl · Ø100-119: 49,99 / 212,90 · ab Ø120: 79,99 / 339,90), wie in Shopify. kfg-preiskurven.json bleibt OHNE Aufpreis; der Kern addiert ihn auf Sondermasse (rundAufpreis).",
+  "pln": "Kanal pln seit 22.12.2026: Spalte Website PL der Preistabelle, ein Preis je Groesse fuer alle Dekore (tools/preise-pln-website.json). Runde Lagerplatten inkl. Rund-Aufpreis."
  },
  "produkte": {
   "compact|rect|szary|12|110x60": {
    "sku": "5908453740915",
    "eur": 119.9,
-   "pln": 816.9,
+   "pln": 880.9,
    "eur_amazon": 148.9,
    "pln_amazon": 859.9,
    "pln_allegro": 859.9,
@@ -34,7 +35,7 @@
   "compact|rect|marmor-schwarz|12|110x60": {
    "sku": "5908453741011",
    "eur": 119.9,
-   "pln": 911.9,
+   "pln": 880.9,
    "eur_amazon": 148.9,
    "pln_amazon": 959.9,
    "pln_allegro": 959.9,
@@ -53,7 +54,7 @@
   "compact|rect|weiss|12|110x60": {
    "sku": "5908453740861",
    "eur": 119.9,
-   "pln": 816.9,
+   "pln": 880.9,
    "eur_amazon": 148.9,
    "pln_amazon": 859.9,
    "pln_allegro": 859.9,
@@ -72,7 +73,7 @@
   "compact|rect|marmor-weiss|12|110x60": {
    "sku": "5908453740960",
    "eur": 119.9,
-   "pln": 911.9,
+   "pln": 880.9,
    "eur_amazon": 148.9,
    "pln_amazon": 959.9,
    "pln_allegro": 959.9,
@@ -91,7 +92,7 @@
   "compact|rect|szary|12|120x80": {
    "sku": "5908453740922",
    "eur": 179.9,
-   "pln": 1139.9,
+   "pln": 1203.9,
    "eur_amazon": 210.9,
    "pln_amazon": 1199.9,
    "pln_allegro": 1199.9,
@@ -110,7 +111,7 @@
   "compact|rect|marmor-schwarz|12|120x80": {
    "sku": "5908453741028",
    "eur": 179.9,
-   "pln": 1234.9,
+   "pln": 1203.9,
    "eur_amazon": 210.9,
    "pln_amazon": 1299.9,
    "pln_allegro": 1299.9,
@@ -129,7 +130,7 @@
   "compact|rect|weiss|12|120x80": {
    "sku": "5908453740878",
    "eur": 179.9,
-   "pln": 1139.9,
+   "pln": 1203.9,
    "eur_amazon": 210.9,
    "pln_amazon": 1199.9,
    "pln_allegro": 1199.9,
@@ -148,7 +149,7 @@
   "compact|rect|marmor-weiss|12|120x80": {
    "sku": "5908453740977",
    "eur": 179.9,
-   "pln": 1234.9,
+   "pln": 1203.9,
    "eur_amazon": 210.9,
    "pln_amazon": 1299.9,
    "pln_allegro": 1299.9,
@@ -167,7 +168,7 @@
   "compact|rect|szary|12|130x80": {
    "sku": "5908453740939",
    "eur": 198.9,
-   "pln": 1139.9,
+   "pln": 1229.9,
    "eur_amazon": 229.9,
    "pln_amazon": 1199.9,
    "pln_allegro": 1199.9,
@@ -186,7 +187,7 @@
   "compact|rect|marmor-schwarz|12|130x80": {
    "sku": "5908453741035",
    "eur": 198.9,
-   "pln": 1234.9,
+   "pln": 1229.9,
    "eur_amazon": 229.9,
    "pln_amazon": 1299.9,
    "pln_allegro": 1299.9,
@@ -205,7 +206,7 @@
   "compact|rect|weiss|12|130x80": {
    "sku": "5908453740885",
    "eur": 198.9,
-   "pln": 1139.9,
+   "pln": 1229.9,
    "eur_amazon": 229.9,
    "pln_amazon": 1199.9,
    "pln_allegro": 1199.9,
@@ -224,7 +225,7 @@
   "compact|rect|marmor-weiss|12|130x80": {
    "sku": "5908453740984",
    "eur": 198.9,
-   "pln": 1234.9,
+   "pln": 1229.9,
    "eur_amazon": 229.9,
    "pln_amazon": 1299.9,
    "pln_allegro": 1299.9,
@@ -243,7 +244,7 @@
   "compact|rect|szary|12|60x60": {
    "sku": "5908453740892",
    "eur": 69.0,
-   "pln": 474.9,
+   "pln": 408.9,
    "eur_amazon": 95.9,
    "pln_amazon": 499.9,
    "pln_allegro": 499.9,
@@ -262,7 +263,7 @@
   "compact|rect|marmor-schwarz|12|60x60": {
    "sku": "5908453740991",
    "eur": 69.0,
-   "pln": 569.9,
+   "pln": 408.9,
    "eur_amazon": 95.9,
    "pln_amazon": 599.9,
    "pln_allegro": 599.9,
@@ -281,7 +282,7 @@
   "compact|rect|weiss|12|60x60": {
    "sku": "5908453740847",
    "eur": 69.0,
-   "pln": 474.9,
+   "pln": 408.9,
    "eur_amazon": 95.9,
    "pln_amazon": 499.9,
    "pln_allegro": 499.9,
@@ -300,7 +301,7 @@
   "compact|rect|marmor-weiss|12|60x60": {
    "sku": "5908453740946",
    "eur": 69.0,
-   "pln": 569.9,
+   "pln": 408.9,
    "eur_amazon": 95.9,
    "pln_amazon": 599.9,
    "pln_allegro": 599.9,
@@ -319,7 +320,7 @@
   "compact|rect|szary|12|80x80": {
    "sku": "5908453740908",
    "eur": 112.9,
-   "pln": 693.9,
+   "pln": 570.9,
    "eur_amazon": 141.9,
    "pln_amazon": 729.9,
    "pln_allegro": 729.9,
@@ -338,7 +339,7 @@
   "compact|rect|marmor-schwarz|12|80x80": {
    "sku": "5908453741004",
    "eur": 112.9,
-   "pln": 788.9,
+   "pln": 570.9,
    "eur_amazon": 141.9,
    "pln_amazon": 829.9,
    "pln_allegro": 829.9,
@@ -357,7 +358,7 @@
   "compact|rect|weiss|12|80x80": {
    "sku": "5908453740854",
    "eur": 112.9,
-   "pln": 693.9,
+   "pln": 570.9,
    "eur_amazon": 141.9,
    "pln_amazon": 729.9,
    "pln_allegro": 729.9,
@@ -376,7 +377,7 @@
   "compact|rect|marmor-weiss|12|80x80": {
    "sku": "5908453740953",
    "eur": 112.9,
-   "pln": 788.9,
+   "pln": 570.9,
    "eur_amazon": 141.9,
    "pln_amazon": 829.9,
    "pln_allegro": 829.9,
@@ -395,7 +396,7 @@
   "compact|round|szary|12|D100": {
    "sku": "5908453741127",
    "eur": 234.89,
-   "pln": 1257.8,
+   "pln": 929.9,
    "eur_amazon": 215.9,
    "pln_amazon": 1099.9,
    "pln_allegro": 1099.9,
@@ -414,7 +415,7 @@
   "compact|round|marmor-schwarz|12|D100": {
    "sku": "5908453741240",
    "eur": 234.89,
-   "pln": 1352.8,
+   "pln": 929.9,
    "eur_amazon": 215.9,
    "pln_amazon": 1199.9,
    "pln_allegro": 1199.9,
@@ -433,7 +434,7 @@
   "compact|round|weiss|12|D100": {
    "sku": "5908453741066",
    "eur": 234.89,
-   "pln": 1257.8,
+   "pln": 929.9,
    "eur_amazon": 215.9,
    "pln_amazon": 1099.9,
    "pln_allegro": 1099.9,
@@ -452,7 +453,7 @@
   "compact|round|marmor-weiss|12|D100": {
    "sku": "5908453741189",
    "eur": 234.89,
-   "pln": 1352.8,
+   "pln": 929.9,
    "eur_amazon": 215.9,
    "pln_amazon": 1199.9,
    "pln_allegro": 1199.9,
@@ -471,7 +472,7 @@
   "compact|round|szary|12|D110": {
    "sku": "5908453741134",
    "eur": 264.89,
-   "pln": 1362.8,
+   "pln": 1426.9,
    "eur_amazon": 246.9,
    "pln_amazon": 1209.9,
    "pln_allegro": 1209.9,
@@ -490,7 +491,7 @@
   "compact|round|marmor-schwarz|12|D110": {
    "sku": "5908453741257",
    "eur": 264.89,
-   "pln": 1457.8,
+   "pln": 1426.9,
    "eur_amazon": 246.9,
    "pln_amazon": 1309.9,
    "pln_allegro": 1309.9,
@@ -509,7 +510,7 @@
   "compact|round|weiss|12|D110": {
    "sku": "5908453741073",
    "eur": 264.89,
-   "pln": 1362.8,
+   "pln": 1426.9,
    "eur_amazon": 246.9,
    "pln_amazon": 1209.9,
    "pln_allegro": 1209.9,
@@ -528,7 +529,7 @@
   "compact|round|marmor-weiss|12|D110": {
    "sku": "5908453741196",
    "eur": 264.89,
-   "pln": 1457.8,
+   "pln": 1426.9,
    "eur_amazon": 246.9,
    "pln_amazon": 1309.9,
    "pln_allegro": 1309.9,
@@ -547,7 +548,7 @@
   "compact|round|szary|12|D120": {
    "sku": "5908453741141",
    "eur": 334.89,
-   "pln": 1603.8,
+   "pln": 1709.9,
    "eur_amazon": 287.9,
    "pln_amazon": 1329.9,
    "pln_allegro": 1329.9,
@@ -566,7 +567,7 @@
   "compact|round|marmor-schwarz|12|D120": {
    "sku": "5908453741264",
    "eur": 334.89,
-   "pln": 1698.8,
+   "pln": 1709.9,
    "eur_amazon": 287.9,
    "pln_amazon": 1429.9,
    "pln_allegro": 1429.9,
@@ -585,7 +586,7 @@
   "compact|round|weiss|12|D120": {
    "sku": "5908453741080",
    "eur": 334.89,
-   "pln": 1603.8,
+   "pln": 1709.9,
    "eur_amazon": 287.9,
    "pln_amazon": 1329.9,
    "pln_allegro": 1329.9,
@@ -604,7 +605,7 @@
   "compact|round|marmor-weiss|12|D120": {
    "sku": "5908453741202",
    "eur": 334.89,
-   "pln": 1698.8,
+   "pln": 1709.9,
    "eur_amazon": 287.9,
    "pln_amazon": 1429.9,
    "pln_allegro": 1429.9,
@@ -623,7 +624,7 @@
   "compact|round|szary|12|D130": {
    "sku": "5908453741158",
    "eur": 374.89,
-   "pln": 1707.8,
+   "pln": 1813.9,
    "eur_amazon": 328.9,
    "pln_amazon": 1439.9,
    "pln_allegro": 1439.9,
@@ -642,7 +643,7 @@
   "compact|round|marmor-schwarz|12|D130": {
    "sku": "5908453741271",
    "eur": 374.89,
-   "pln": 1802.8,
+   "pln": 1813.9,
    "eur_amazon": 328.9,
    "pln_amazon": 1539.9,
    "pln_allegro": 1539.9,
@@ -661,7 +662,7 @@
   "compact|round|weiss|12|D130": {
    "sku": "5908453741097",
    "eur": 374.89,
-   "pln": 1707.8,
+   "pln": 1813.9,
    "eur_amazon": 328.9,
    "pln_amazon": 1439.9,
    "pln_allegro": 1439.9,
@@ -680,7 +681,7 @@
   "compact|round|marmor-weiss|12|D130": {
    "sku": "5908453741219",
    "eur": 374.89,
-   "pln": 1802.8,
+   "pln": 1813.9,
    "eur_amazon": 328.9,
    "pln_amazon": 1539.9,
    "pln_allegro": 1539.9,
@@ -699,7 +700,7 @@
   "compact|round|szary|12|D60": {
    "sku": "5908453741103",
    "eur": 124.89,
-   "pln": 806.8,
+   "pln": 429.9,
    "eur_amazon": 112.9,
    "pln_amazon": 669.9,
    "pln_allegro": 669.9,
@@ -718,7 +719,7 @@
   "compact|round|weiss|12|D60": {
    "sku": "5908453741042",
    "eur": 124.89,
-   "pln": 806.8,
+   "pln": 429.9,
    "eur_amazon": 112.9,
    "pln_amazon": 669.9,
    "pln_allegro": 669.9,
@@ -737,7 +738,7 @@
   "compact|round|marmor-weiss|12|D60": {
    "sku": "5908453741165",
    "eur": 124.89,
-   "pln": 901.8,
+   "pln": 429.9,
    "eur_amazon": 112.9,
    "pln_amazon": 769.9,
    "pln_allegro": 769.9,
@@ -756,7 +757,7 @@
   "compact|round|szary|12|D80": {
    "sku": "5908453741110",
    "eur": 159.89,
-   "pln": 1024.8,
+   "pln": 899.9,
    "eur_amazon": 148.9,
    "pln_amazon": 899.9,
    "pln_allegro": 899.9,
@@ -775,7 +776,7 @@
   "compact|round|marmor-schwarz|12|D80": {
    "sku": "5908453741233",
    "eur": 159.89,
-   "pln": 1119.8,
+   "pln": 899.9,
    "eur_amazon": 148.9,
    "pln_amazon": 999.9,
    "pln_allegro": 999.9,
@@ -794,7 +795,7 @@
   "compact|round|weiss|12|D80": {
    "sku": "5908453741059",
    "eur": 159.89,
-   "pln": 1024.8,
+   "pln": 899.9,
    "eur_amazon": 148.9,
    "pln_amazon": 899.9,
    "pln_allegro": 899.9,
@@ -813,7 +814,7 @@
   "compact|round|marmor-weiss|12|D80": {
    "sku": "5908453741172",
    "eur": 159.89,
-   "pln": 1119.8,
+   "pln": 899.9,
    "eur_amazon": 148.9,
    "pln_amazon": 999.9,
    "pln_allegro": 999.9,
@@ -832,7 +833,7 @@
   "mpx|rect|sperrholz-natur|21|100x40": {
    "sku": "5908453742421",
    "eur": 42.9,
-   "pln": 152.9,
+   "pln": 191.9,
    "eur_amazon": 46.9,
    "pln_amazon": 159.9,
    "pln_allegro": 159.9,
@@ -851,7 +852,7 @@
   "mpx|rect|sperrholz-natur|21|100x50": {
    "sku": "5908453742438",
    "eur": 54.9,
-   "pln": 190.9,
+   "pln": 229.9,
    "eur_amazon": 60.9,
    "pln_amazon": 199.9,
    "pln_allegro": 199.9,
@@ -870,7 +871,7 @@
   "mpx|rect|sperrholz-natur|21|100x60": {
    "sku": "5908453742445",
    "eur": 62.9,
-   "pln": 223.9,
+   "pln": 287.9,
    "eur_amazon": 74.9,
    "pln_amazon": 234.9,
    "pln_allegro": 234.9,
@@ -889,7 +890,7 @@
   "mpx|rect|sperrholz-natur|21|120x50": {
    "sku": "5908453742452",
    "eur": 62.9,
-   "pln": 223.9,
+   "pln": 287.9,
    "eur_amazon": 74.9,
    "pln_amazon": 234.9,
    "pln_allegro": 234.9,
@@ -908,7 +909,7 @@
   "mpx|rect|sperrholz-natur|21|120x60": {
    "sku": "5908453742469",
    "eur": 69.9,
-   "pln": 265.9,
+   "pln": 329.9,
    "eur_amazon": 90.9,
    "pln_amazon": 279.9,
    "pln_allegro": 279.9,
@@ -927,7 +928,7 @@
   "mpx|rect|sperrholz-natur|21|50x50": {
    "sku": "5908453742476",
    "eur": 29.9,
-   "pln": 99.9,
+   "pln": 159.9,
    "eur_amazon": 26.9,
    "pln_amazon": 104.9,
    "pln_allegro": 104.9,
@@ -946,7 +947,7 @@
   "mpx|rect|sperrholz-natur|21|60x60": {
    "sku": "5908453742483",
    "eur": 34.9,
-   "pln": 135.9,
+   "pln": 199.9,
    "eur_amazon": 41.9,
    "pln_amazon": 142.9,
    "pln_allegro": 142.9,
@@ -965,7 +966,7 @@
   "mpx|rect|sperrholz-natur|21|70x50": {
    "sku": "5908453742490",
    "eur": 37.9,
-   "pln": 133.9,
+   "pln": 178.9,
    "eur_amazon": 40.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -984,7 +985,7 @@
   "mpx|rect|sperrholz-natur|21|70x60": {
    "sku": "5908453742506",
    "eur": 44.9,
-   "pln": 161.9,
+   "pln": 225.9,
    "eur_amazon": 49.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -1003,7 +1004,7 @@
   "mpx|rect|sperrholz-natur|21|80x40": {
    "sku": "5908453742513",
    "eur": 34.9,
-   "pln": 123.9,
+   "pln": 162.9,
    "eur_amazon": 35.9,
    "pln_amazon": 129.9,
    "pln_allegro": 129.9,
@@ -1022,7 +1023,7 @@
   "mpx|rect|sperrholz-natur|21|80x50": {
    "sku": "5908453742520",
    "eur": 42.9,
-   "pln": 152.9,
+   "pln": 191.9,
    "eur_amazon": 46.9,
    "pln_amazon": 159.9,
    "pln_allegro": 159.9,
@@ -1041,7 +1042,7 @@
   "mpx|rect|sperrholz-natur|21|80x60": {
    "sku": "5908453742537",
    "eur": 52.9,
-   "pln": 180.9,
+   "pln": 244.9,
    "eur_amazon": 57.9,
    "pln_amazon": 189.9,
    "pln_allegro": 189.9,
@@ -1060,7 +1061,7 @@
   "mpx|rect|sperrholz-natur|21|90x40": {
    "sku": "5908453742544",
    "eur": 39.9,
-   "pln": 137.9,
+   "pln": 176.9,
    "eur_amazon": 41.9,
    "pln_amazon": 144.9,
    "pln_allegro": 144.9,
@@ -1079,7 +1080,7 @@
   "mpx|rect|sperrholz-natur|21|90x50": {
    "sku": "5908453742551",
    "eur": 49.9,
-   "pln": 171.9,
+   "pln": 210.9,
    "eur_amazon": 53.9,
    "pln_amazon": 179.9,
    "pln_allegro": 179.9,
@@ -1098,7 +1099,7 @@
   "mpx|rect|sperrholz-natur|21|90x60": {
    "sku": "5908453742568",
    "eur": 59.9,
-   "pln": 199.9,
+   "pln": 263.9,
    "eur_amazon": 66.9,
    "pln_amazon": 209.9,
    "pln_allegro": 209.9,
@@ -1117,7 +1118,7 @@
   "mpx|rect|sperrholz-natur|40|100x40": {
    "sku": "5908453740151",
    "eur": 59.9,
-   "pln": 242.9,
+   "pln": 281.9,
    "eur_amazon": 66.9,
    "pln_amazon": 254.9,
    "pln_allegro": 254.9,
@@ -1136,7 +1137,7 @@
   "mpx|rect|sperrholz-natur|40|100x50": {
    "sku": "5908453740007",
    "eur": 69.9,
-   "pln": 299.9,
+   "pln": 338.9,
    "eur_amazon": 83.9,
    "pln_amazon": 314.9,
    "pln_allegro": 314.9,
@@ -1155,7 +1156,7 @@
   "mpx|rect|sperrholz-natur|40|100x60": {
    "sku": "5908453740564",
    "eur": 79.9,
-   "pln": 360.9,
+   "pln": 424.9,
    "eur_amazon": 100.9,
    "pln_amazon": 379.9,
    "pln_allegro": 379.9,
@@ -1174,7 +1175,7 @@
   "mpx|rect|sperrholz-natur|40|120x50": {
    "sku": "5908453740168",
    "eur": 79.9,
-   "pln": 356.9,
+   "pln": 420.9,
    "eur_amazon": 100.9,
    "pln_amazon": 374.9,
    "pln_allegro": 374.9,
@@ -1193,7 +1194,7 @@
   "mpx|rect|sperrholz-natur|40|120x60": {
    "sku": "5908453740014",
    "eur": 89.9,
-   "pln": 427.9,
+   "pln": 491.9,
    "eur_amazon": 120.9,
    "pln_amazon": 449.9,
    "pln_allegro": 449.9,
@@ -1212,7 +1213,7 @@
   "mpx|rect|sperrholz-natur|40|50x50": {
    "sku": "5907255093670",
    "eur": 39.9,
-   "pln": 152.9,
+   "pln": 191.9,
    "eur_amazon": 41.9,
    "pln_amazon": 159.9,
    "pln_allegro": 159.9,
@@ -1231,7 +1232,7 @@
   "mpx|rect|sperrholz-natur|40|60x60": {
    "sku": "5907255093687",
    "eur": 55.9,
-   "pln": 218.9,
+   "pln": 282.9,
    "eur_amazon": 60.9,
    "pln_amazon": 229.9,
    "pln_allegro": 229.9,
@@ -1250,7 +1251,7 @@
   "mpx|rect|sperrholz-natur|40|70x50": {
    "sku": "5908453740298",
    "eur": 54.9,
-   "pln": 213.9,
+   "pln": 252.9,
    "eur_amazon": 58.9,
    "pln_amazon": 224.9,
    "pln_allegro": 224.9,
@@ -1269,7 +1270,7 @@
   "mpx|rect|sperrholz-natur|40|70x60": {
    "sku": "5908453740403",
    "eur": 62.9,
-   "pln": 256.9,
+   "pln": 320.9,
    "eur_amazon": 70.9,
    "pln_amazon": 269.9,
    "pln_allegro": 269.9,
@@ -1288,7 +1289,7 @@
   "mpx|rect|sperrholz-natur|40|70x70": {
    "sku": "5907255093694",
    "eur": 68.9,
-   "pln": 294.9,
+   "pln": 358.9,
    "eur_amazon": 82.9,
    "pln_amazon": 309.9,
    "pln_allegro": 309.9,
@@ -1307,7 +1308,7 @@
   "mpx|rect|sperrholz-natur|40|80x40": {
    "sku": "5907255093991",
    "eur": 49.9,
-   "pln": 199.9,
+   "pln": 238.9,
    "eur_amazon": 53.9,
    "pln_amazon": 209.9,
    "pln_allegro": 209.9,
@@ -1326,7 +1327,7 @@
   "mpx|rect|sperrholz-natur|40|80x49": {
    "sku": "5908453740304",
    "eur": 58.9,
-   "pln": 237.9,
+   "pln": 276.9,
    "eur_amazon": 65.9,
    "pln_amazon": 249.9,
    "pln_allegro": 249.9,
@@ -1345,7 +1346,7 @@
   "mpx|rect|sperrholz-natur|40|80x60": {
    "sku": "5908453740465",
    "eur": 66.9,
-   "pln": 284.9,
+   "pln": 348.9,
    "eur_amazon": 80.9,
    "pln_amazon": 299.9,
    "pln_allegro": 299.9,
@@ -1364,7 +1365,7 @@
   "mpx|rect|sperrholz-natur|40|80x70": {
    "sku": "5908453740410",
    "eur": 76.9,
-   "pln": 332.9,
+   "pln": 396.9,
    "eur_amazon": 93.9,
    "pln_amazon": 349.9,
    "pln_allegro": 349.9,
@@ -1383,7 +1384,7 @@
   "mpx|rect|sperrholz-natur|40|80x80": {
    "sku": "5907255093700",
    "eur": 82.9,
-   "pln": 379.9,
+   "pln": 443.9,
    "eur_amazon": 107.9,
    "pln_amazon": 399.9,
    "pln_allegro": 399.9,
@@ -1402,7 +1403,7 @@
   "mpx|rect|sperrholz-natur|40|90x40": {
    "sku": "5908453740144",
    "eur": 55.9,
-   "pln": 218.9,
+   "pln": 257.9,
    "eur_amazon": 60.9,
    "pln_amazon": 229.9,
    "pln_allegro": 229.9,
@@ -1421,7 +1422,7 @@
   "mpx|rect|sperrholz-natur|40|90x50": {
    "sku": "5908453740557",
    "eur": 64.9,
-   "pln": 265.9,
+   "pln": 304.9,
    "eur_amazon": 75.9,
    "pln_amazon": 279.9,
    "pln_allegro": 279.9,
@@ -1440,7 +1441,7 @@
   "mpx|rect|sperrholz-natur|40|90x60": {
    "sku": "5908453740311",
    "eur": 74.9,
-   "pln": 322.9,
+   "pln": 386.9,
    "eur_amazon": 90.9,
    "pln_amazon": 339.9,
    "pln_allegro": 339.9,
@@ -1459,7 +1460,7 @@
   "dekor|rect|ahorn|18|100x40": {
    "sku": "5908453744678",
    "eur": 44.9,
-   "pln": 95.9,
+   "pln": 179.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -1478,7 +1479,7 @@
   "dekor|rect|buk|18|100x40": {
    "sku": "5908453744975",
    "eur": 44.9,
-   "pln": 95.9,
+   "pln": 179.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -1497,7 +1498,7 @@
   "dekor|rect|hikora|18|100x40": {
    "sku": "5908453745576",
    "eur": 44.9,
-   "pln": 95.9,
+   "pln": 179.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -1516,7 +1517,7 @@
   "dekor|rect|sonoma-eiche|18|100x40": {
    "sku": "5908453745422",
    "eur": 44.9,
-   "pln": 95.9,
+   "pln": 179.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -1535,7 +1536,7 @@
   "dekor|rect|szary|18|100x40": {
    "sku": "5908453745125",
    "eur": 28.9,
-   "pln": 95.9,
+   "pln": 179.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -1554,7 +1555,7 @@
   "dekor|rect|sosna-bielona|18|100x40": {
    "sku": "5908453744821",
    "eur": 28.9,
-   "pln": 95.9,
+   "pln": 179.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -1573,7 +1574,7 @@
   "dekor|rect|schwarz|18|100x40": {
    "sku": "5908453745279",
    "eur": 28.9,
-   "pln": 95.9,
+   "pln": 179.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -1592,7 +1593,7 @@
   "dekor|rect|ahorn|18|100x50": {
    "sku": "5908453744685",
    "eur": 54.9,
-   "pln": 114.9,
+   "pln": 269.9,
    "eur_amazon": 59.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -1611,7 +1612,7 @@
   "dekor|rect|buk|18|100x50": {
    "sku": "5908453744982",
    "eur": 54.9,
-   "pln": 114.9,
+   "pln": 269.9,
    "eur_amazon": 59.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -1630,7 +1631,7 @@
   "dekor|rect|hikora|18|100x50": {
    "sku": "5908453745583",
    "eur": 54.9,
-   "pln": 114.9,
+   "pln": 269.9,
    "eur_amazon": 59.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -1649,7 +1650,7 @@
   "dekor|rect|sonoma-eiche|18|100x50": {
    "sku": "5908453745439",
    "eur": 54.9,
-   "pln": 114.9,
+   "pln": 269.9,
    "eur_amazon": 59.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -1668,7 +1669,7 @@
   "dekor|rect|szary|18|100x50": {
    "sku": "5908453745132",
    "eur": 32.9,
-   "pln": 114.9,
+   "pln": 269.9,
    "eur_amazon": 59.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -1687,7 +1688,7 @@
   "dekor|rect|sosna-bielona|18|100x50": {
    "sku": "5908453744838",
    "eur": 32.9,
-   "pln": 114.9,
+   "pln": 269.9,
    "eur_amazon": 59.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -1706,7 +1707,7 @@
   "dekor|rect|schwarz|18|100x50": {
    "sku": "5908453745286",
    "eur": 32.9,
-   "pln": 114.9,
+   "pln": 269.9,
    "eur_amazon": 59.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -1725,7 +1726,7 @@
   "dekor|rect|ahorn|18|100x60": {
    "sku": "5908453744692",
    "eur": 59.9,
-   "pln": 133.9,
+   "pln": 259.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1744,7 +1745,7 @@
   "dekor|rect|buk|18|100x60": {
    "sku": "5908453744999",
    "eur": 59.9,
-   "pln": 133.9,
+   "pln": 259.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1763,7 +1764,7 @@
   "dekor|rect|hikora|18|100x60": {
    "sku": "5908453745590",
    "eur": 59.9,
-   "pln": 133.9,
+   "pln": 259.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1782,7 +1783,7 @@
   "dekor|rect|sonoma-eiche|18|100x60": {
    "sku": "5908453745446",
    "eur": 59.9,
-   "pln": 133.9,
+   "pln": 259.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1801,7 +1802,7 @@
   "dekor|rect|szary|18|100x60": {
    "sku": "5908453745149",
    "eur": 39.9,
-   "pln": 133.9,
+   "pln": 259.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1820,7 +1821,7 @@
   "dekor|rect|sosna-bielona|18|100x60": {
    "sku": "5908453744845",
    "eur": 39.9,
-   "pln": 133.9,
+   "pln": 259.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1839,7 +1840,7 @@
   "dekor|rect|schwarz|18|100x60": {
    "sku": "5908453745293",
    "eur": 39.9,
-   "pln": 133.9,
+   "pln": 259.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1858,7 +1859,7 @@
   "dekor|rect|ahorn|18|120x50": {
    "sku": "5908453744708",
    "eur": 62.9,
-   "pln": 133.9,
+   "pln": 319.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1877,7 +1878,7 @@
   "dekor|rect|buk|18|120x50": {
    "sku": "5908453745002",
    "eur": 62.9,
-   "pln": 133.9,
+   "pln": 319.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1896,7 +1897,7 @@
   "dekor|rect|hikora|18|120x50": {
    "sku": "5908453745606",
    "eur": 62.9,
-   "pln": 133.9,
+   "pln": 319.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1915,7 +1916,7 @@
   "dekor|rect|sonoma-eiche|18|120x50": {
    "sku": "5908453745453",
    "eur": 62.9,
-   "pln": 133.9,
+   "pln": 319.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1934,7 +1935,7 @@
   "dekor|rect|szary|18|120x50": {
    "sku": "5908453745156",
    "eur": 39.9,
-   "pln": 133.9,
+   "pln": 319.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1953,7 +1954,7 @@
   "dekor|rect|sosna-bielona|18|120x50": {
    "sku": "5908453744852",
    "eur": 39.9,
-   "pln": 133.9,
+   "pln": 319.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1972,7 +1973,7 @@
   "dekor|rect|schwarz|18|120x50": {
    "sku": "5908453745309",
    "eur": 39.9,
-   "pln": 133.9,
+   "pln": 319.9,
    "eur_amazon": 67.9,
    "pln_amazon": 139.9,
    "pln_allegro": 139.9,
@@ -1991,7 +1992,7 @@
   "dekor|rect|ahorn|18|120x60": {
    "sku": "5908453744715",
    "eur": 69.9,
-   "pln": 161.9,
+   "pln": 299.9,
    "eur_amazon": 77.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -2010,7 +2011,7 @@
   "dekor|rect|buk|18|120x60": {
    "sku": "5908453745019",
    "eur": 69.9,
-   "pln": 161.9,
+   "pln": 299.9,
    "eur_amazon": 77.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -2029,7 +2030,7 @@
   "dekor|rect|hikora|18|120x60": {
    "sku": "5908453745613",
    "eur": 69.9,
-   "pln": 161.9,
+   "pln": 299.9,
    "eur_amazon": 77.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -2048,7 +2049,7 @@
   "dekor|rect|sonoma-eiche|18|120x60": {
    "sku": "5908453745460",
    "eur": 69.9,
-   "pln": 161.9,
+   "pln": 299.9,
    "eur_amazon": 77.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -2067,7 +2068,7 @@
   "dekor|rect|szary|18|120x60": {
    "sku": "5908453745163",
    "eur": 42.9,
-   "pln": 161.9,
+   "pln": 299.9,
    "eur_amazon": 77.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -2086,7 +2087,7 @@
   "dekor|rect|sosna-bielona|18|120x60": {
    "sku": "5908453744869",
    "eur": 42.9,
-   "pln": 161.9,
+   "pln": 299.9,
    "eur_amazon": 77.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -2105,7 +2106,7 @@
   "dekor|rect|schwarz|18|120x60": {
    "sku": "5908453745316",
    "eur": 42.9,
-   "pln": 161.9,
+   "pln": 299.9,
    "eur_amazon": 77.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -2124,7 +2125,7 @@
   "dekor|rect|ahorn|18|50x50": {
    "sku": "5908453744722",
    "eur": 34.9,
-   "pln": 76.9,
+   "pln": 134.9,
    "eur_amazon": 34.9,
    "pln_amazon": 79.9,
    "pln_allegro": 79.9,
@@ -2143,7 +2144,7 @@
   "dekor|rect|buk|18|50x50": {
    "sku": "5908453745026",
    "eur": 34.9,
-   "pln": 76.9,
+   "pln": 134.9,
    "eur_amazon": 34.9,
    "pln_amazon": 79.9,
    "pln_allegro": 79.9,
@@ -2162,7 +2163,7 @@
   "dekor|rect|hikora|18|50x50": {
    "sku": "5908453745620",
    "eur": 34.9,
-   "pln": 76.9,
+   "pln": 134.9,
    "eur_amazon": 34.9,
    "pln_amazon": 79.9,
    "pln_allegro": 79.9,
@@ -2181,7 +2182,7 @@
   "dekor|rect|sonoma-eiche|18|50x50": {
    "sku": "5908453745477",
    "eur": 34.9,
-   "pln": 76.9,
+   "pln": 134.9,
    "eur_amazon": 34.9,
    "pln_amazon": 79.9,
    "pln_allegro": 79.9,
@@ -2200,7 +2201,7 @@
   "dekor|rect|szary|18|50x50": {
    "sku": "5908453745170",
    "eur": 19.9,
-   "pln": 76.9,
+   "pln": 134.9,
    "eur_amazon": 34.9,
    "pln_amazon": 79.9,
    "pln_allegro": 79.9,
@@ -2219,7 +2220,7 @@
   "dekor|rect|sosna-bielona|18|50x50": {
    "sku": "5908453744876",
    "eur": 19.9,
-   "pln": 76.9,
+   "pln": 134.9,
    "eur_amazon": 34.9,
    "pln_amazon": 79.9,
    "pln_allegro": 79.9,
@@ -2238,7 +2239,7 @@
   "dekor|rect|schwarz|18|50x50": {
    "sku": "5908453745323",
    "eur": 19.9,
-   "pln": 76.9,
+   "pln": 134.9,
    "eur_amazon": 34.9,
    "pln_amazon": 79.9,
    "pln_allegro": 79.9,
@@ -2257,7 +2258,7 @@
   "dekor|rect|ahorn|18|60x60": {
    "sku": "5908453744739",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 159.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2276,7 +2277,7 @@
   "dekor|rect|buk|18|60x60": {
    "sku": "5908453745033",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 159.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2295,7 +2296,7 @@
   "dekor|rect|hikora|18|60x60": {
    "sku": "5908453745637",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 159.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2314,7 +2315,7 @@
   "dekor|rect|sonoma-eiche|18|60x60": {
    "sku": "5908453745484",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 159.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2333,7 +2334,7 @@
   "dekor|rect|szary|18|60x60": {
    "sku": "5908453745187",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 159.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2352,7 +2353,7 @@
   "dekor|rect|sosna-bielona|18|60x60": {
    "sku": "5908453744883",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 159.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2371,7 +2372,7 @@
   "dekor|rect|schwarz|18|60x60": {
    "sku": "5908453745330",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 159.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2390,7 +2391,7 @@
   "dekor|rect|ahorn|18|70x50": {
    "sku": "5908453744746",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 189.9,
    "eur_amazon": 44.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2409,7 +2410,7 @@
   "dekor|rect|buk|18|70x50": {
    "sku": "5908453745040",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 189.9,
    "eur_amazon": 44.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2428,7 +2429,7 @@
   "dekor|rect|hikora|18|70x50": {
    "sku": "5908453745644",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 189.9,
    "eur_amazon": 44.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2447,7 +2448,7 @@
   "dekor|rect|sonoma-eiche|18|70x50": {
    "sku": "5908453745491",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 189.9,
    "eur_amazon": 44.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2466,7 +2467,7 @@
   "dekor|rect|szary|18|70x50": {
    "sku": "5908453745194",
    "eur": 24.9,
-   "pln": 85.9,
+   "pln": 189.9,
    "eur_amazon": 44.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2485,7 +2486,7 @@
   "dekor|rect|sosna-bielona|18|70x50": {
    "sku": "5908453744890",
    "eur": 24.9,
-   "pln": 85.9,
+   "pln": 189.9,
    "eur_amazon": 44.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2504,7 +2505,7 @@
   "dekor|rect|schwarz|18|70x50": {
    "sku": "5908453745347",
    "eur": 24.9,
-   "pln": 85.9,
+   "pln": 189.9,
    "eur_amazon": 44.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -2523,7 +2524,7 @@
   "dekor|rect|ahorn|18|70x60": {
    "sku": "5908453744753",
    "eur": 49.9,
-   "pln": 99.9,
+   "pln": 189.9,
    "eur_amazon": 51.9,
    "pln_amazon": 104.9,
    "pln_allegro": 104.9,
@@ -2542,7 +2543,7 @@
   "dekor|rect|buk|18|70x60": {
    "sku": "5908453745057",
    "eur": 49.9,
-   "pln": 99.9,
+   "pln": 189.9,
    "eur_amazon": 51.9,
    "pln_amazon": 104.9,
    "pln_allegro": 104.9,
@@ -2561,7 +2562,7 @@
   "dekor|rect|hikora|18|70x60": {
    "sku": "5908453745651",
    "eur": 49.9,
-   "pln": 99.9,
+   "pln": 189.9,
    "eur_amazon": 51.9,
    "pln_amazon": 104.9,
    "pln_allegro": 104.9,
@@ -2580,7 +2581,7 @@
   "dekor|rect|sonoma-eiche|18|70x60": {
    "sku": "5908453745507",
    "eur": 49.9,
-   "pln": 99.9,
+   "pln": 189.9,
    "eur_amazon": 51.9,
    "pln_amazon": 104.9,
    "pln_allegro": 104.9,
@@ -2599,7 +2600,7 @@
   "dekor|rect|szary|18|70x60": {
    "sku": "5908453745200",
    "eur": 29.9,
-   "pln": 99.9,
+   "pln": 189.9,
    "eur_amazon": 51.9,
    "pln_amazon": 104.9,
    "pln_allegro": 104.9,
@@ -2618,7 +2619,7 @@
   "dekor|rect|sosna-bielona|18|70x60": {
    "sku": "5908453744906",
    "eur": 29.9,
-   "pln": 99.9,
+   "pln": 189.9,
    "eur_amazon": 51.9,
    "pln_amazon": 104.9,
    "pln_allegro": 104.9,
@@ -2637,7 +2638,7 @@
   "dekor|rect|schwarz|18|70x60": {
    "sku": "5908453745354",
    "eur": 29.9,
-   "pln": 99.9,
+   "pln": 189.9,
    "eur_amazon": 51.9,
    "pln_amazon": 104.9,
    "pln_allegro": 104.9,
@@ -2656,7 +2657,7 @@
   "dekor|rect|ahorn|18|80x40": {
    "sku": "5908453744760",
    "eur": 39.9,
-   "pln": 80.9,
+   "pln": 144.9,
    "eur_amazon": 41.9,
    "pln_amazon": 84.9,
    "pln_allegro": 84.9,
@@ -2675,7 +2676,7 @@
   "dekor|rect|buk|18|80x40": {
    "sku": "5908453745064",
    "eur": 39.9,
-   "pln": 80.9,
+   "pln": 144.9,
    "eur_amazon": 41.9,
    "pln_amazon": 84.9,
    "pln_allegro": 84.9,
@@ -2694,7 +2695,7 @@
   "dekor|rect|hikora|18|80x40": {
    "sku": "5908453745668",
    "eur": 39.9,
-   "pln": 80.9,
+   "pln": 144.9,
    "eur_amazon": 41.9,
    "pln_amazon": 84.9,
    "pln_allegro": 84.9,
@@ -2713,7 +2714,7 @@
   "dekor|rect|sonoma-eiche|18|80x40": {
    "sku": "5908453745514",
    "eur": 39.9,
-   "pln": 80.9,
+   "pln": 144.9,
    "eur_amazon": 41.9,
    "pln_amazon": 84.9,
    "pln_allegro": 84.9,
@@ -2732,7 +2733,7 @@
   "dekor|rect|szary|18|80x40": {
    "sku": "5908453745217",
    "eur": 22.9,
-   "pln": 80.9,
+   "pln": 144.9,
    "eur_amazon": 41.9,
    "pln_amazon": 84.9,
    "pln_allegro": 84.9,
@@ -2751,7 +2752,7 @@
   "dekor|rect|sosna-bielona|18|80x40": {
    "sku": "5908453744913",
    "eur": 22.9,
-   "pln": 80.9,
+   "pln": 144.9,
    "eur_amazon": 41.9,
    "pln_amazon": 84.9,
    "pln_allegro": 84.9,
@@ -2770,7 +2771,7 @@
   "dekor|rect|schwarz|18|80x40": {
    "sku": "5908453745361",
    "eur": 22.9,
-   "pln": 80.9,
+   "pln": 144.9,
    "eur_amazon": 41.9,
    "pln_amazon": 84.9,
    "pln_allegro": 84.9,
@@ -2789,7 +2790,7 @@
   "dekor|rect|ahorn|18|80x50": {
    "sku": "5908453744777",
    "eur": 44.9,
-   "pln": 95.9,
+   "pln": 209.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -2808,7 +2809,7 @@
   "dekor|rect|buk|18|80x50": {
    "sku": "5908453745071",
    "eur": 44.9,
-   "pln": 95.9,
+   "pln": 209.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -2827,7 +2828,7 @@
   "dekor|rect|hikora|18|80x50": {
    "sku": "5908453745675",
    "eur": 44.9,
-   "pln": 95.9,
+   "pln": 209.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -2846,7 +2847,7 @@
   "dekor|rect|sonoma-eiche|18|80x50": {
    "sku": "5908453745521",
    "eur": 44.9,
-   "pln": 95.9,
+   "pln": 209.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -2865,7 +2866,7 @@
   "dekor|rect|szary|18|80x50": {
    "sku": "5908453745224",
    "eur": 28.9,
-   "pln": 95.9,
+   "pln": 209.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -2884,7 +2885,7 @@
   "dekor|rect|sosna-bielona|18|80x50": {
    "sku": "5908453744920",
    "eur": 28.9,
-   "pln": 95.9,
+   "pln": 209.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -2903,7 +2904,7 @@
   "dekor|rect|schwarz|18|80x50": {
    "sku": "5908453745378",
    "eur": 28.9,
-   "pln": 95.9,
+   "pln": 209.9,
    "eur_amazon": 48.9,
    "pln_amazon": 99.9,
    "pln_allegro": 99.9,
@@ -2922,7 +2923,7 @@
   "dekor|rect|ahorn|18|80x60": {
    "sku": "5908453744784",
    "eur": 59.9,
-   "pln": 114.9,
+   "pln": 199.9,
    "eur_amazon": 57.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -2941,7 +2942,7 @@
   "dekor|rect|buk|18|80x60": {
    "sku": "5908453745088",
    "eur": 59.9,
-   "pln": 114.9,
+   "pln": 199.9,
    "eur_amazon": 57.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -2960,7 +2961,7 @@
   "dekor|rect|hikora|18|80x60": {
    "sku": "5908453745682",
    "eur": 59.9,
-   "pln": 114.9,
+   "pln": 199.9,
    "eur_amazon": 57.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -2979,7 +2980,7 @@
   "dekor|rect|sonoma-eiche|18|80x60": {
    "sku": "5908453745538",
    "eur": 59.9,
-   "pln": 114.9,
+   "pln": 199.9,
    "eur_amazon": 57.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -2998,7 +2999,7 @@
   "dekor|rect|szary|18|80x60": {
    "sku": "5908453745231",
    "eur": 32.9,
-   "pln": 114.9,
+   "pln": 199.9,
    "eur_amazon": 57.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -3017,7 +3018,7 @@
   "dekor|rect|sosna-bielona|18|80x60": {
    "sku": "5908453744937",
    "eur": 32.9,
-   "pln": 114.9,
+   "pln": 199.9,
    "eur_amazon": 57.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -3036,7 +3037,7 @@
   "dekor|rect|schwarz|18|80x60": {
    "sku": "5908453745385",
    "eur": 32.9,
-   "pln": 114.9,
+   "pln": 199.9,
    "eur_amazon": 57.9,
    "pln_amazon": 119.9,
    "pln_allegro": 119.9,
@@ -3055,7 +3056,7 @@
   "dekor|rect|ahorn|18|90x40": {
    "sku": "5908453744791",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 162.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -3074,7 +3075,7 @@
   "dekor|rect|buk|18|90x40": {
    "sku": "5908453745095",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 162.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -3093,7 +3094,7 @@
   "dekor|rect|hikora|18|90x40": {
    "sku": "5908453745699",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 162.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -3112,7 +3113,7 @@
   "dekor|rect|sonoma-eiche|18|90x40": {
    "sku": "5908453745545",
    "eur": 44.9,
-   "pln": 85.9,
+   "pln": 162.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -3131,7 +3132,7 @@
   "dekor|rect|szary|18|90x40": {
    "sku": "5908453745248",
    "eur": 25.9,
-   "pln": 85.9,
+   "pln": 162.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -3150,7 +3151,7 @@
   "dekor|rect|sosna-bielona|18|90x40": {
    "sku": "5908453744944",
    "eur": 25.9,
-   "pln": 85.9,
+   "pln": 162.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -3169,7 +3170,7 @@
   "dekor|rect|schwarz|18|90x40": {
    "sku": "5908453745392",
    "eur": 25.9,
-   "pln": 85.9,
+   "pln": 162.9,
    "eur_amazon": 45.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -3188,7 +3189,7 @@
   "dekor|rect|ahorn|18|90x50": {
    "sku": "5908453744807",
    "eur": 54.9,
-   "pln": 104.9,
+   "pln": 239.9,
    "eur_amazon": 54.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -3207,7 +3208,7 @@
   "dekor|rect|buk|18|90x50": {
    "sku": "5908453745101",
    "eur": 54.9,
-   "pln": 104.9,
+   "pln": 239.9,
    "eur_amazon": 54.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -3226,7 +3227,7 @@
   "dekor|rect|hikora|18|90x50": {
    "sku": "5908453745705",
    "eur": 54.9,
-   "pln": 104.9,
+   "pln": 239.9,
    "eur_amazon": 54.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -3245,7 +3246,7 @@
   "dekor|rect|sonoma-eiche|18|90x50": {
    "sku": "5908453745552",
    "eur": 54.9,
-   "pln": 104.9,
+   "pln": 239.9,
    "eur_amazon": 54.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -3264,7 +3265,7 @@
   "dekor|rect|szary|18|90x50": {
    "sku": "5908453745255",
    "eur": 31.9,
-   "pln": 104.9,
+   "pln": 239.9,
    "eur_amazon": 54.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -3283,7 +3284,7 @@
   "dekor|rect|sosna-bielona|18|90x50": {
    "sku": "5908453744951",
    "eur": 31.9,
-   "pln": 104.9,
+   "pln": 239.9,
    "eur_amazon": 54.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -3302,7 +3303,7 @@
   "dekor|rect|schwarz|18|90x50": {
    "sku": "5908453745408",
    "eur": 31.9,
-   "pln": 104.9,
+   "pln": 239.9,
    "eur_amazon": 54.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -3321,7 +3322,7 @@
   "dekor|rect|ahorn|18|90x60": {
    "sku": "5908453744814",
    "eur": 54.9,
-   "pln": 123.9,
+   "pln": 239.9,
    "eur_amazon": 61.9,
    "pln_amazon": 129.9,
    "pln_allegro": 129.9,
@@ -3340,7 +3341,7 @@
   "dekor|rect|buk|18|90x60": {
    "sku": "5908453745118",
    "eur": 54.9,
-   "pln": 123.9,
+   "pln": 239.9,
    "eur_amazon": 61.9,
    "pln_amazon": 129.9,
    "pln_allegro": 129.9,
@@ -3359,7 +3360,7 @@
   "dekor|rect|hikora|18|90x60": {
    "sku": "5908453745712",
    "eur": 54.9,
-   "pln": 123.9,
+   "pln": 239.9,
    "eur_amazon": 61.9,
    "pln_amazon": 129.9,
    "pln_allegro": 129.9,
@@ -3378,7 +3379,7 @@
   "dekor|rect|sonoma-eiche|18|90x60": {
    "sku": "5908453745569",
    "eur": 54.9,
-   "pln": 123.9,
+   "pln": 239.9,
    "eur_amazon": 61.9,
    "pln_amazon": 129.9,
    "pln_allegro": 129.9,
@@ -3397,7 +3398,7 @@
   "dekor|rect|szary|18|90x60": {
    "sku": "5908453745262",
    "eur": 34.9,
-   "pln": 123.9,
+   "pln": 239.9,
    "eur_amazon": 61.9,
    "pln_amazon": 129.9,
    "pln_allegro": 129.9,
@@ -3416,7 +3417,7 @@
   "dekor|rect|sosna-bielona|18|90x60": {
    "sku": "5908453744968",
    "eur": 34.9,
-   "pln": 123.9,
+   "pln": 239.9,
    "eur_amazon": 61.9,
    "pln_amazon": 129.9,
    "pln_allegro": 129.9,
@@ -3435,7 +3436,7 @@
   "dekor|rect|schwarz|18|90x60": {
    "sku": "5908453745415",
    "eur": 34.9,
-   "pln": 123.9,
+   "pln": 239.9,
    "eur_amazon": 61.9,
    "pln_amazon": 129.9,
    "pln_allegro": 129.9,
@@ -3454,7 +3455,7 @@
   "dekor|rect|ahorn|25|100x40": {
    "sku": "5908453740069",
    "eur": 40.9,
-   "pln": 180.9,
+   "pln": 214.9,
    "eur_amazon": 52.9,
    "pln_amazon": 189.9,
    "pln_allegro": 189.9,
@@ -3473,7 +3474,7 @@
   "dekor|rect|buk|25|100x40": {
    "sku": "5908453740038",
    "eur": 40.9,
-   "pln": 180.9,
+   "pln": 214.9,
    "eur_amazon": 52.9,
    "pln_amazon": 189.9,
    "pln_allegro": 189.9,
@@ -3492,7 +3493,7 @@
   "dekor|rect|sosna-bielona|25|100x40": {
    "sku": "5908453740120",
    "eur": 40.9,
-   "pln": 180.9,
+   "pln": 214.9,
    "eur_amazon": 52.9,
    "pln_amazon": 189.9,
    "pln_allegro": 189.9,
@@ -3511,7 +3512,7 @@
   "dekor|rect|ahorn|25|100x50": {
    "sku": "5907255093915",
    "eur": 49.9,
-   "pln": 223.9,
+   "pln": 257.9,
    "eur_amazon": 63.9,
    "pln_amazon": 234.9,
    "pln_allegro": 234.9,
@@ -3530,7 +3531,7 @@
   "dekor|rect|buk|25|100x50": {
    "sku": "5907255093885",
    "eur": 49.9,
-   "pln": 223.9,
+   "pln": 257.9,
    "eur_amazon": 63.9,
    "pln_amazon": 234.9,
    "pln_allegro": 234.9,
@@ -3549,7 +3550,7 @@
   "dekor|rect|sosna-bielona|25|100x50": {
    "sku": "5907255093977",
    "eur": 49.9,
-   "pln": 223.9,
+   "pln": 257.9,
    "eur_amazon": 63.9,
    "pln_amazon": 234.9,
    "pln_allegro": 234.9,
@@ -3625,7 +3626,7 @@
   "dekor|rect|ahorn|25|120x50": {
    "sku": "5908453740076",
    "eur": 57.9,
-   "pln": 265.9,
+   "pln": 325.9,
    "eur_amazon": 70.9,
    "pln_amazon": 279.9,
    "pln_allegro": 279.9,
@@ -3644,7 +3645,7 @@
   "dekor|rect|buk|25|120x50": {
    "sku": "5908453740045",
    "eur": 57.9,
-   "pln": 265.9,
+   "pln": 325.9,
    "eur_amazon": 70.9,
    "pln_amazon": 279.9,
    "pln_allegro": 279.9,
@@ -3663,7 +3664,7 @@
   "dekor|rect|sosna-bielona|25|120x50": {
    "sku": "5908453740137",
    "eur": 57.9,
-   "pln": 265.9,
+   "pln": 325.9,
    "eur_amazon": 70.9,
    "pln_amazon": 279.9,
    "pln_allegro": 279.9,
@@ -3682,7 +3683,7 @@
   "dekor|rect|ahorn|25|120x60": {
    "sku": "5907255093922",
    "eur": 69.9,
-   "pln": 313.9,
+   "pln": 244.9,
    "eur_amazon": 81.9,
    "pln_amazon": 329.9,
    "pln_allegro": 329.9,
@@ -3701,7 +3702,7 @@
   "dekor|rect|buk|25|120x60": {
    "sku": "5907255093892",
    "eur": 69.9,
-   "pln": 313.9,
+   "pln": 244.9,
    "eur_amazon": 81.9,
    "pln_amazon": 329.9,
    "pln_allegro": 329.9,
@@ -3720,7 +3721,7 @@
   "dekor|rect|sosna-bielona|25|120x60": {
    "sku": "5907255093984",
    "eur": 69.9,
-   "pln": 313.9,
+   "pln": 244.9,
    "eur_amazon": 81.9,
    "pln_amazon": 329.9,
    "pln_allegro": 329.9,
@@ -3739,7 +3740,7 @@
   "dekor|rect|ahorn|25|50x50": {
    "sku": "5907255093755",
    "eur": 26.9,
-   "pln": 118.9,
+   "pln": 157.9,
    "eur_amazon": 38.9,
    "pln_amazon": 124.9,
    "pln_allegro": 124.9,
@@ -3758,7 +3759,7 @@
   "dekor|rect|buk|25|50x50": {
    "sku": "5907255093717",
    "eur": 26.9,
-   "pln": 118.9,
+   "pln": 157.9,
    "eur_amazon": 38.9,
    "pln_amazon": 124.9,
    "pln_allegro": 124.9,
@@ -3777,7 +3778,7 @@
   "dekor|rect|sosna-bielona|25|50x50": {
    "sku": "5907255093830",
    "eur": 26.9,
-   "pln": 118.9,
+   "pln": 157.9,
    "eur_amazon": 38.9,
    "pln_amazon": 124.9,
    "pln_allegro": 124.9,
@@ -3796,7 +3797,7 @@
   "dekor|rect|ahorn|25|60x60": {
    "sku": "5907255093809",
    "eur": 39.9,
-   "pln": 161.9,
+   "pln": 199.9,
    "eur_amazon": 48.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -3815,7 +3816,7 @@
   "dekor|rect|buk|25|60x60": {
    "sku": "5907255093724",
    "eur": 39.9,
-   "pln": 161.9,
+   "pln": 199.9,
    "eur_amazon": 48.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -3834,7 +3835,7 @@
   "dekor|rect|sosna-bielona|25|60x60": {
    "sku": "5907255093847",
    "eur": 39.9,
-   "pln": 161.9,
+   "pln": 199.9,
    "eur_amazon": 48.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -3853,7 +3854,7 @@
   "dekor|rect|ahorn|25|70x50": {
    "sku": "5908453740205",
    "eur": 35.9,
-   "pln": 161.9,
+   "pln": 195.9,
    "eur_amazon": 47.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -3872,7 +3873,7 @@
   "dekor|rect|buk|25|70x50": {
    "sku": "5908453740175",
    "eur": 35.9,
-   "pln": 161.9,
+   "pln": 195.9,
    "eur_amazon": 47.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -3891,7 +3892,7 @@
   "dekor|rect|sosna-bielona|25|70x50": {
    "sku": "5908453740267",
    "eur": 35.9,
-   "pln": 161.9,
+   "pln": 195.9,
    "eur_amazon": 47.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -3910,7 +3911,7 @@
   "dekor|rect|ahorn|25|70x60": {
    "sku": "5908453740342",
    "eur": 41.9,
-   "pln": 190.9,
+   "pln": 249.9,
    "eur_amazon": 54.9,
    "pln_amazon": 199.9,
    "pln_allegro": 199.9,
@@ -3929,7 +3930,7 @@
   "dekor|rect|buk|25|70x60": {
    "sku": "5908453740328",
    "eur": 41.9,
-   "pln": 190.9,
+   "pln": 249.9,
    "eur_amazon": 54.9,
    "pln_amazon": 199.9,
    "pln_allegro": 199.9,
@@ -3948,7 +3949,7 @@
   "dekor|rect|sosna-bielona|25|70x60": {
    "sku": "5908453740380",
    "eur": 41.9,
-   "pln": 190.9,
+   "pln": 249.9,
    "eur_amazon": 54.9,
    "pln_amazon": 199.9,
    "pln_allegro": 199.9,
@@ -3967,7 +3968,7 @@
   "dekor|rect|ahorn|25|70x70": {
    "sku": "5907255093779",
    "eur": 64.9,
-   "pln": 218.9,
+   "pln": 282.9,
    "eur_amazon": 62.9,
    "pln_amazon": 229.9,
    "pln_allegro": 229.9,
@@ -3986,7 +3987,7 @@
   "dekor|rect|buk|25|70x70": {
    "sku": "5907255093731",
    "eur": 64.9,
-   "pln": 218.9,
+   "pln": 282.9,
    "eur_amazon": 62.9,
    "pln_amazon": 229.9,
    "pln_allegro": 229.9,
@@ -4005,7 +4006,7 @@
   "dekor|rect|sosna-bielona|25|70x70": {
    "sku": "5907255093854",
    "eur": 64.9,
-   "pln": 218.9,
+   "pln": 282.9,
    "eur_amazon": 62.9,
    "pln_amazon": 229.9,
    "pln_allegro": 229.9,
@@ -4024,7 +4025,7 @@
   "dekor|rect|ahorn|25|80x40": {
    "sku": "5907255093908",
    "eur": 32.9,
-   "pln": 142.9,
+   "pln": 181.9,
    "eur_amazon": 44.9,
    "pln_amazon": 149.9,
    "pln_allegro": 149.9,
@@ -4043,7 +4044,7 @@
   "dekor|rect|buk|25|80x40": {
    "sku": "5907255093878",
    "eur": 32.9,
-   "pln": 142.9,
+   "pln": 181.9,
    "eur_amazon": 44.9,
    "pln_amazon": 149.9,
    "pln_allegro": 149.9,
@@ -4062,7 +4063,7 @@
   "dekor|rect|sosna-bielona|25|80x40": {
    "sku": "5907255093960",
    "eur": 32.9,
-   "pln": 142.9,
+   "pln": 181.9,
    "eur_amazon": 44.9,
    "pln_amazon": 149.9,
    "pln_allegro": 149.9,
@@ -4081,7 +4082,7 @@
   "dekor|rect|ahorn|25|80x50": {
    "sku": "5908453740212",
    "eur": 39.9,
-   "pln": 180.9,
+   "pln": 219.9,
    "eur_amazon": 52.9,
    "pln_amazon": 189.9,
    "pln_allegro": 189.9,
@@ -4100,7 +4101,7 @@
   "dekor|rect|buk|25|80x50": {
    "sku": "5908453740182",
    "eur": 39.9,
-   "pln": 180.9,
+   "pln": 219.9,
    "eur_amazon": 52.9,
    "pln_amazon": 189.9,
    "pln_allegro": 189.9,
@@ -4119,7 +4120,7 @@
   "dekor|rect|sosna-bielona|25|80x50": {
    "sku": "5908453740274",
    "eur": 39.9,
-   "pln": 180.9,
+   "pln": 219.9,
    "eur_amazon": 52.9,
    "pln_amazon": 189.9,
    "pln_allegro": 189.9,
@@ -4138,7 +4139,7 @@
   "dekor|rect|ahorn|25|80x60": {
    "sku": "5908453740434",
    "eur": 44.9,
-   "pln": 209.9,
+   "pln": 273.9,
    "eur_amazon": 59.9,
    "pln_amazon": 219.9,
    "pln_allegro": 219.9,
@@ -4157,7 +4158,7 @@
   "dekor|rect|buk|25|80x60": {
    "sku": "5908453740427",
    "eur": 44.9,
-   "pln": 209.9,
+   "pln": 273.9,
    "eur_amazon": 59.9,
    "pln_amazon": 219.9,
    "pln_allegro": 219.9,
@@ -4176,7 +4177,7 @@
   "dekor|rect|sosna-bielona|25|80x60": {
    "sku": "5908453740458",
    "eur": 44.9,
-   "pln": 209.9,
+   "pln": 273.9,
    "eur_amazon": 59.9,
    "pln_amazon": 219.9,
    "pln_allegro": 219.9,
@@ -4195,7 +4196,7 @@
   "dekor|rect|ahorn|25|80x70": {
    "sku": "5908453740359",
    "eur": 72.9,
-   "pln": 246.9,
+   "pln": 310.9,
    "eur_amazon": 66.9,
    "pln_amazon": 259.9,
    "pln_allegro": 259.9,
@@ -4214,7 +4215,7 @@
   "dekor|rect|buk|25|80x70": {
    "sku": "5908453740335",
    "eur": 72.9,
-   "pln": 246.9,
+   "pln": 310.9,
    "eur_amazon": 66.9,
    "pln_amazon": 259.9,
    "pln_allegro": 259.9,
@@ -4233,7 +4234,7 @@
   "dekor|rect|sosna-bielona|25|80x70": {
    "sku": "5908453740397",
    "eur": 72.9,
-   "pln": 246.9,
+   "pln": 310.9,
    "eur_amazon": 66.9,
    "pln_amazon": 259.9,
    "pln_allegro": 259.9,
@@ -4252,7 +4253,7 @@
   "dekor|rect|ahorn|25|80x80": {
    "sku": "5907255093786",
    "eur": 79.9,
-   "pln": 275.9,
+   "pln": 229.9,
    "eur_amazon": 76.9,
    "pln_amazon": 289.9,
    "pln_allegro": 289.9,
@@ -4271,7 +4272,7 @@
   "dekor|rect|buk|25|80x80": {
    "sku": "5907255093748",
    "eur": 79.9,
-   "pln": 275.9,
+   "pln": 229.9,
    "eur_amazon": 76.9,
    "pln_amazon": 289.9,
    "pln_allegro": 289.9,
@@ -4290,7 +4291,7 @@
   "dekor|rect|sosna-bielona|25|80x80": {
    "sku": "5907255093861",
    "eur": 79.9,
-   "pln": 275.9,
+   "pln": 229.9,
    "eur_amazon": 76.9,
    "pln_amazon": 289.9,
    "pln_allegro": 289.9,
@@ -4309,7 +4310,7 @@
   "dekor|rect|ahorn|25|90x40": {
    "sku": "5908453740052",
    "eur": 36.9,
-   "pln": 161.9,
+   "pln": 200.9,
    "eur_amazon": 48.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -4328,7 +4329,7 @@
   "dekor|rect|buk|25|90x40": {
    "sku": "5908453740021",
    "eur": 36.9,
-   "pln": 161.9,
+   "pln": 200.9,
    "eur_amazon": 48.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -4347,7 +4348,7 @@
   "dekor|rect|sosna-bielona|25|90x40": {
    "sku": "5908453740113",
    "eur": 36.9,
-   "pln": 161.9,
+   "pln": 200.9,
    "eur_amazon": 48.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -4366,7 +4367,7 @@
   "dekor|rect|ahorn|25|90x50": {
    "sku": "5908453740496",
    "eur": 44.9,
-   "pln": 199.9,
+   "pln": 238.9,
    "eur_amazon": 56.9,
    "pln_amazon": 209.9,
    "pln_allegro": 209.9,
@@ -4385,7 +4386,7 @@
   "dekor|rect|buk|25|90x50": {
    "sku": "5908453740472",
    "eur": 44.9,
-   "pln": 199.9,
+   "pln": 238.9,
    "eur_amazon": 56.9,
    "pln_amazon": 209.9,
    "pln_allegro": 209.9,
@@ -4404,7 +4405,7 @@
   "dekor|rect|sosna-bielona|25|90x50": {
    "sku": "5908453740533",
    "eur": 44.9,
-   "pln": 199.9,
+   "pln": 238.9,
    "eur_amazon": 56.9,
    "pln_amazon": 209.9,
    "pln_allegro": 209.9,
@@ -4423,7 +4424,7 @@
   "dekor|rect|ahorn|25|90x60": {
    "sku": "5908453740229",
    "eur": 52.9,
-   "pln": 237.9,
+   "pln": 301.9,
    "eur_amazon": 65.9,
    "pln_amazon": 249.9,
    "pln_allegro": 249.9,
@@ -4442,7 +4443,7 @@
   "dekor|rect|buk|25|90x60": {
    "sku": "5908453740199",
    "eur": 52.9,
-   "pln": 237.9,
+   "pln": 301.9,
    "eur_amazon": 65.9,
    "pln_amazon": 249.9,
    "pln_allegro": 249.9,
@@ -4461,7 +4462,7 @@
   "dekor|rect|sosna-bielona|25|90x60": {
    "sku": "5908453740281",
    "eur": 52.9,
-   "pln": 237.9,
+   "pln": 301.9,
    "eur_amazon": 65.9,
    "pln_amazon": 249.9,
    "pln_allegro": 249.9,
@@ -4480,7 +4481,7 @@
   "dekor|rect|hikora|25|100x40": {
    "sku": "5908453744524",
    "eur": 39.9,
-   "pln": 175.9,
+   "pln": 214.9,
    "eur_amazon": 52.9,
    "pln_amazon": 184.9,
    "pln_allegro": 184.9,
@@ -4499,7 +4500,7 @@
   "dekor|rect|hikora|25|100x50": {
    "sku": "5908453744531",
    "eur": 49.9,
-   "pln": 218.9,
+   "pln": 257.9,
    "eur_amazon": 63.9,
    "pln_amazon": 229.9,
    "pln_allegro": 229.9,
@@ -4518,7 +4519,7 @@
   "dekor|rect|hikora|25|100x60": {
    "sku": "5908453744548",
    "eur": 57.9,
-   "pln": 261.9,
+   "pln": 265.9,
    "eur_amazon": 70.9,
    "pln_amazon": 274.9,
    "pln_allegro": 274.9,
@@ -4537,7 +4538,7 @@
   "dekor|rect|hikora|25|120x50": {
    "sku": "5908453744555",
    "eur": 57.9,
-   "pln": 261.9,
+   "pln": 325.9,
    "eur_amazon": 70.9,
    "pln_amazon": 274.9,
    "pln_allegro": 274.9,
@@ -4556,7 +4557,7 @@
   "dekor|rect|hikora|25|120x60": {
    "sku": "5908453744562",
    "eur": 69.9,
-   "pln": 313.9,
+   "pln": 244.9,
    "eur_amazon": 81.9,
    "pln_amazon": 329.9,
    "pln_allegro": 329.9,
@@ -4575,7 +4576,7 @@
   "dekor|rect|hikora|25|50x50": {
    "sku": "5908453744579",
    "eur": 26.9,
-   "pln": 118.9,
+   "pln": 157.9,
    "eur_amazon": 38.9,
    "pln_amazon": 124.9,
    "pln_allegro": 124.9,
@@ -4594,7 +4595,7 @@
   "dekor|rect|hikora|25|60x60": {
    "sku": "5908453744586",
    "eur": 36.9,
-   "pln": 161.9,
+   "pln": 199.9,
    "eur_amazon": 48.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -4613,7 +4614,7 @@
   "dekor|rect|hikora|25|70x50": {
    "sku": "5908453744593",
    "eur": 35.9,
-   "pln": 156.9,
+   "pln": 195.9,
    "eur_amazon": 47.9,
    "pln_amazon": 164.9,
    "pln_allegro": 164.9,
@@ -4632,7 +4633,7 @@
   "dekor|rect|hikora|25|70x60": {
    "sku": "5908453744609",
    "eur": 41.9,
-   "pln": 185.9,
+   "pln": 249.9,
    "eur_amazon": 54.9,
    "pln_amazon": 194.9,
    "pln_allegro": 194.9,
@@ -4651,7 +4652,7 @@
   "dekor|rect|hikora|25|80x40": {
    "sku": "5908453744616",
    "eur": 32.9,
-   "pln": 142.9,
+   "pln": 181.9,
    "eur_amazon": 44.9,
    "pln_amazon": 149.9,
    "pln_allegro": 149.9,
@@ -4670,7 +4671,7 @@
   "dekor|rect|hikora|25|80x50": {
    "sku": "5908453744623",
    "eur": 39.9,
-   "pln": 180.9,
+   "pln": 219.9,
    "eur_amazon": 52.9,
    "pln_amazon": 189.9,
    "pln_allegro": 189.9,
@@ -4689,7 +4690,7 @@
   "dekor|rect|hikora|25|80x60": {
    "sku": "5908453744630",
    "eur": 44.9,
-   "pln": 213.9,
+   "pln": 273.9,
    "eur_amazon": 59.9,
    "pln_amazon": 224.9,
    "pln_allegro": 224.9,
@@ -4708,7 +4709,7 @@
   "dekor|rect|hikora|25|90x40": {
    "sku": "5908453744647",
    "eur": 36.9,
-   "pln": 161.9,
+   "pln": 200.9,
    "eur_amazon": 48.9,
    "pln_amazon": 169.9,
    "pln_allegro": 169.9,
@@ -4727,7 +4728,7 @@
   "dekor|rect|hikora|25|90x50": {
    "sku": "5908453744654",
    "eur": 44.9,
-   "pln": 199.9,
+   "pln": 238.9,
    "eur_amazon": 56.9,
    "pln_amazon": 209.9,
    "pln_allegro": 209.9,
@@ -4746,7 +4747,7 @@
   "dekor|rect|sonoma-eiche|25|90x50": {
    "sku": "5908453744500",
    "eur": 44.9,
-   "pln": 199.9,
+   "pln": 238.9,
    "eur_amazon": 56.9,
    "pln_amazon": 209.9,
    "pln_allegro": 209.9,
@@ -4765,7 +4766,7 @@
   "dekor|rect|hikora|25|90x60": {
    "sku": "5908453744661",
    "eur": 52.9,
-   "pln": 237.9,
+   "pln": 301.9,
    "eur_amazon": 65.9,
    "pln_amazon": 249.9,
    "pln_allegro": 249.9,
@@ -4784,7 +4785,7 @@
   "dekor|rect|sonoma-eiche|25|90x60": {
    "sku": "5908453744517",
    "eur": 52.9,
-   "pln": 237.9,
+   "pln": 301.9,
    "eur_amazon": 65.9,
    "pln_amazon": 249.9,
    "pln_allegro": 249.9,
@@ -4803,7 +4804,7 @@
   "dekor|round|ahorn|25|D100": {
    "sku": "5908453742193",
    "eur": 189.89,
-   "pln": 488.8,
+   "pln": 304.9,
    "eur_amazon": 139.9,
    "pln_amazon": 289.9,
    "pln_allegro": 289.9,
@@ -4822,7 +4823,7 @@
   "dekor|round|buk|25|D100": {
    "sku": "5908453742179",
    "eur": 189.89,
-   "pln": 488.8,
+   "pln": 304.9,
    "eur_amazon": 139.9,
    "pln_amazon": 289.9,
    "pln_allegro": 289.9,
@@ -4841,7 +4842,7 @@
   "dekor|round|sonoma-eiche|25|D100": {
    "sku": "5908453742162",
    "eur": 189.89,
-   "pln": 488.8,
+   "pln": 304.9,
    "eur_amazon": 139.9,
    "pln_amazon": 289.9,
    "pln_allegro": 289.9,
@@ -4860,7 +4861,7 @@
   "dekor|round|szary|25|D100": {
    "sku": "5908453742155",
    "eur": 189.89,
-   "pln": 488.8,
+   "pln": 304.9,
    "eur_amazon": 139.9,
    "pln_amazon": 289.9,
    "pln_allegro": 289.9,
@@ -4879,7 +4880,7 @@
   "dekor|round|sosna-bielona|25|D100": {
    "sku": "5908453742186",
    "eur": 189.89,
-   "pln": 488.8,
+   "pln": 304.9,
    "eur_amazon": 139.9,
    "pln_amazon": 289.9,
    "pln_allegro": 289.9,
@@ -4898,7 +4899,7 @@
   "dekor|round|schwarz|25|D100": {
    "sku": "5908453742148",
    "eur": 189.89,
-   "pln": 488.8,
+   "pln": 304.9,
    "eur_amazon": 139.9,
    "pln_amazon": 289.9,
    "pln_allegro": 289.9,
@@ -4917,7 +4918,7 @@
   "dekor|round|ahorn|25|D120": {
    "sku": "5908453742261",
    "eur": 249.89,
-   "pln": 710.8,
+   "pln": 816.9,
    "eur_amazon": 179.9,
    "pln_amazon": 389.9,
    "pln_allegro": 389.9,
@@ -4936,7 +4937,7 @@
   "dekor|round|buk|25|D120": {
    "sku": "5908453742247",
    "eur": 249.89,
-   "pln": 710.8,
+   "pln": 816.9,
    "eur_amazon": 179.9,
    "pln_amazon": 389.9,
    "pln_allegro": 389.9,
@@ -4955,7 +4956,7 @@
   "dekor|round|hikora|25|D120": {
    "sku": "5908453742278",
    "eur": 249.89,
-   "pln": 710.8,
+   "pln": 816.9,
    "eur_amazon": 179.9,
    "pln_amazon": 389.9,
    "pln_allegro": 389.9,
@@ -4974,7 +4975,7 @@
   "dekor|round|sonoma-eiche|25|D120": {
    "sku": "5908453742230",
    "eur": 249.89,
-   "pln": 710.8,
+   "pln": 816.9,
    "eur_amazon": 179.9,
    "pln_amazon": 389.9,
    "pln_allegro": 389.9,
@@ -4993,7 +4994,7 @@
   "dekor|round|szary|25|D120": {
    "sku": "5908453742223",
    "eur": 249.89,
-   "pln": 710.8,
+   "pln": 816.9,
    "eur_amazon": 179.9,
    "pln_amazon": 389.9,
    "pln_allegro": 389.9,
@@ -5012,7 +5013,7 @@
   "dekor|round|sosna-bielona|25|D120": {
    "sku": "5908453742254",
    "eur": 249.89,
-   "pln": 710.8,
+   "pln": 816.9,
    "eur_amazon": 179.9,
    "pln_amazon": 389.9,
    "pln_allegro": 389.9,
@@ -5031,7 +5032,7 @@
   "dekor|round|schwarz|25|D120": {
    "sku": "5908453742216",
    "eur": 249.89,
-   "pln": 710.8,
+   "pln": 816.9,
    "eur_amazon": 179.9,
    "pln_amazon": 389.9,
    "pln_allegro": 389.9,
@@ -5050,7 +5051,7 @@
   "dekor|round|ahorn|25|D139": {
    "sku": "5908453742339",
    "eur": 279.89,
-   "pln": 814.8,
+   "pln": 929.9,
    "eur_amazon": 229.9,
    "pln_amazon": 499.9,
    "pln_allegro": 499.9,
@@ -5069,7 +5070,7 @@
   "dekor|round|buk|25|D139": {
    "sku": "5908453742315",
    "eur": 279.89,
-   "pln": 814.8,
+   "pln": 929.9,
    "eur_amazon": 229.9,
    "pln_amazon": 499.9,
    "pln_allegro": 499.9,
@@ -5088,7 +5089,7 @@
   "dekor|round|hikora|25|D139": {
    "sku": "5908453742346",
    "eur": 279.89,
-   "pln": 814.8,
+   "pln": 929.9,
    "eur_amazon": 229.9,
    "pln_amazon": 499.9,
    "pln_allegro": 499.9,
@@ -5107,7 +5108,7 @@
   "dekor|round|sonoma-eiche|25|D139": {
    "sku": "5908453742308",
    "eur": 279.89,
-   "pln": 814.8,
+   "pln": 929.9,
    "eur_amazon": 229.9,
    "pln_amazon": 499.9,
    "pln_allegro": 499.9,
@@ -5126,7 +5127,7 @@
   "dekor|round|szary|25|D139": {
    "sku": "5908453742292",
    "eur": 279.89,
-   "pln": 814.8,
+   "pln": 929.9,
    "eur_amazon": 229.9,
    "pln_amazon": 499.9,
    "pln_allegro": 499.9,
@@ -5145,7 +5146,7 @@
   "dekor|round|sosna-bielona|25|D139": {
    "sku": "5908453742322",
    "eur": 279.89,
-   "pln": 814.8,
+   "pln": 929.9,
    "eur_amazon": 229.9,
    "pln_amazon": 499.9,
    "pln_allegro": 499.9,
@@ -5164,7 +5165,7 @@
   "dekor|round|schwarz|25|D139": {
    "sku": "5908453742285",
    "eur": 279.89,
-   "pln": 814.8,
+   "pln": 929.9,
    "eur_amazon": 229.9,
    "pln_amazon": 499.9,
    "pln_allegro": 499.9,
@@ -5183,7 +5184,7 @@
   "dekor|round|ahorn|25|D160": {
    "sku": "5908453742407",
    "eur": 319.89,
-   "pln": 957.8,
+   "pln": 1079.9,
    "eur_amazon": 299.9,
    "pln_amazon": 649.9,
    "pln_allegro": 649.9,
@@ -5202,7 +5203,7 @@
   "dekor|round|buk|25|D160": {
    "sku": "5908453742384",
    "eur": 319.89,
-   "pln": 957.8,
+   "pln": 1079.9,
    "eur_amazon": 299.9,
    "pln_amazon": 649.9,
    "pln_allegro": 649.9,
@@ -5221,7 +5222,7 @@
   "dekor|round|hikora|25|D160": {
    "sku": "5908453742414",
    "eur": 319.89,
-   "pln": 957.8,
+   "pln": 1079.9,
    "eur_amazon": 299.9,
    "pln_amazon": 649.9,
    "pln_allegro": 649.9,
@@ -5240,7 +5241,7 @@
   "dekor|round|sonoma-eiche|25|D160": {
    "sku": "5908453742377",
    "eur": 319.89,
-   "pln": 957.8,
+   "pln": 1079.9,
    "eur_amazon": 299.9,
    "pln_amazon": 649.9,
    "pln_allegro": 649.9,
@@ -5259,7 +5260,7 @@
   "dekor|round|szary|25|D160": {
    "sku": "5908453742360",
    "eur": 319.89,
-   "pln": 957.8,
+   "pln": 1079.9,
    "eur_amazon": 299.9,
    "pln_amazon": 649.9,
    "pln_allegro": 649.9,
@@ -5278,7 +5279,7 @@
   "dekor|round|sosna-bielona|25|D160": {
    "sku": "5908453742391",
    "eur": 319.89,
-   "pln": 957.8,
+   "pln": 1079.9,
    "eur_amazon": 299.9,
    "pln_amazon": 649.9,
    "pln_allegro": 649.9,
@@ -5297,7 +5298,7 @@
   "dekor|round|schwarz|25|D160": {
    "sku": "5908453742353",
    "eur": 319.89,
-   "pln": 957.8,
+   "pln": 1079.9,
    "eur_amazon": 299.9,
    "pln_amazon": 649.9,
    "pln_allegro": 649.9,
@@ -5316,7 +5317,7 @@
   "dekor|round|ahorn|25|D40": {
    "sku": "5908453741776",
    "eur": 89.89,
-   "pln": 255.8,
+   "pln": 293.9,
    "eur_amazon": 49.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -5335,7 +5336,7 @@
   "dekor|round|buk|25|D40": {
    "sku": "5908453745897",
    "eur": 89.89,
-   "pln": 255.8,
+   "pln": 293.9,
    "eur_amazon": 49.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -5354,7 +5355,7 @@
   "dekor|round|hikora|25|D40": {
    "sku": "5908453741783",
    "eur": 89.89,
-   "pln": 255.8,
+   "pln": 293.9,
    "eur_amazon": 49.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -5373,7 +5374,7 @@
   "dekor|round|sonoma-eiche|25|D40": {
    "sku": "5908453745880",
    "eur": 89.89,
-   "pln": 255.8,
+   "pln": 293.9,
    "eur_amazon": 49.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -5392,7 +5393,7 @@
   "dekor|round|szary|25|D40": {
    "sku": "5908453745873",
    "eur": 89.89,
-   "pln": 255.8,
+   "pln": 293.9,
    "eur_amazon": 49.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -5411,7 +5412,7 @@
   "dekor|round|sosna-bielona|25|D40": {
    "sku": "5908453741769",
    "eur": 89.89,
-   "pln": 255.8,
+   "pln": 293.9,
    "eur_amazon": 49.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -5430,7 +5431,7 @@
   "dekor|round|schwarz|25|D40": {
    "sku": "5908453745866",
    "eur": 89.89,
-   "pln": 255.8,
+   "pln": 293.9,
    "eur_amazon": 49.9,
    "pln_amazon": 89.9,
    "pln_allegro": 89.9,
@@ -5449,7 +5450,7 @@
   "dekor|round|ahorn|25|D50": {
    "sku": "5908453741844",
    "eur": 96.89,
-   "pln": 274.8,
+   "pln": 312.9,
    "eur_amazon": 56.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -5468,7 +5469,7 @@
   "dekor|round|buk|25|D50": {
    "sku": "5908453741820",
    "eur": 96.89,
-   "pln": 274.8,
+   "pln": 312.9,
    "eur_amazon": 56.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -5487,7 +5488,7 @@
   "dekor|round|hikora|25|D50": {
    "sku": "5908453741851",
    "eur": 96.89,
-   "pln": 274.8,
+   "pln": 312.9,
    "eur_amazon": 56.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -5506,7 +5507,7 @@
   "dekor|round|sonoma-eiche|25|D50": {
    "sku": "5908453741813",
    "eur": 96.89,
-   "pln": 274.8,
+   "pln": 312.9,
    "eur_amazon": 56.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -5525,7 +5526,7 @@
   "dekor|round|szary|25|D50": {
    "sku": "5908453741806",
    "eur": 96.89,
-   "pln": 274.8,
+   "pln": 312.9,
    "eur_amazon": 56.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -5544,7 +5545,7 @@
   "dekor|round|sosna-bielona|25|D50": {
    "sku": "5908453741837",
    "eur": 96.89,
-   "pln": 274.8,
+   "pln": 312.9,
    "eur_amazon": 56.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -5563,7 +5564,7 @@
   "dekor|round|schwarz|25|D50": {
    "sku": "5908453741790",
    "eur": 96.89,
-   "pln": 274.8,
+   "pln": 312.9,
    "eur_amazon": 56.9,
    "pln_amazon": 109.9,
    "pln_allegro": 109.9,
@@ -5582,7 +5583,7 @@
   "dekor|round|ahorn|25|D59": {
    "sku": "5908453741912",
    "eur": 102.89,
-   "pln": 298.8,
+   "pln": 362.9,
    "eur_amazon": 62.9,
    "pln_amazon": 134.9,
    "pln_allegro": 134.9,
@@ -5601,7 +5602,7 @@
   "dekor|round|buk|25|D59": {
    "sku": "5908453741899",
    "eur": 102.89,
-   "pln": 298.8,
+   "pln": 362.9,
    "eur_amazon": 62.9,
    "pln_amazon": 134.9,
    "pln_allegro": 134.9,
@@ -5620,7 +5621,7 @@
   "dekor|round|hikora|25|D59": {
    "sku": "5908453741929",
    "eur": 102.89,
-   "pln": 298.8,
+   "pln": 362.9,
    "eur_amazon": 62.9,
    "pln_amazon": 134.9,
    "pln_allegro": 134.9,
@@ -5639,7 +5640,7 @@
   "dekor|round|sonoma-eiche|25|D59": {
    "sku": "5908453741882",
    "eur": 102.89,
-   "pln": 298.8,
+   "pln": 362.9,
    "eur_amazon": 62.9,
    "pln_amazon": 134.9,
    "pln_allegro": 134.9,
@@ -5658,7 +5659,7 @@
   "dekor|round|szary|25|D59": {
    "sku": "5908453741875",
    "eur": 102.89,
-   "pln": 298.8,
+   "pln": 362.9,
    "eur_amazon": 62.9,
    "pln_amazon": 134.9,
    "pln_allegro": 134.9,
@@ -5677,7 +5678,7 @@
   "dekor|round|sosna-bielona|25|D59": {
    "sku": "5908453741905",
    "eur": 102.89,
-   "pln": 298.8,
+   "pln": 362.9,
    "eur_amazon": 62.9,
    "pln_amazon": 134.9,
    "pln_allegro": 134.9,
@@ -5696,7 +5697,7 @@
   "dekor|round|schwarz|25|D59": {
    "sku": "5908453741868",
    "eur": 102.89,
-   "pln": 298.8,
+   "pln": 362.9,
    "eur_amazon": 62.9,
    "pln_amazon": 134.9,
    "pln_allegro": 134.9,
@@ -5715,7 +5716,7 @@
   "dekor|round|ahorn|25|D68": {
    "sku": "5908453741981",
    "eur": 144.89,
-   "pln": 322.8,
+   "pln": 386.9,
    "eur_amazon": 114.9,
    "pln_amazon": 159.9,
    "pln_allegro": 159.9,
@@ -5734,7 +5735,7 @@
   "dekor|round|buk|25|D68": {
    "sku": "5908453741967",
    "eur": 144.89,
-   "pln": 322.8,
+   "pln": 386.9,
    "eur_amazon": 114.9,
    "pln_amazon": 159.9,
    "pln_allegro": 159.9,
@@ -5753,7 +5754,7 @@
   "dekor|round|hikora|25|D68": {
    "sku": "5908453741998",
    "eur": 144.89,
-   "pln": 322.8,
+   "pln": 386.9,
    "eur_amazon": 114.9,
    "pln_amazon": 159.9,
    "pln_allegro": 159.9,
@@ -5772,7 +5773,7 @@
   "dekor|round|sonoma-eiche|25|D68": {
    "sku": "5908453741950",
    "eur": 144.89,
-   "pln": 322.8,
+   "pln": 386.9,
    "eur_amazon": 114.9,
    "pln_amazon": 159.9,
    "pln_allegro": 159.9,
@@ -5791,7 +5792,7 @@
   "dekor|round|szary|25|D68": {
    "sku": "5908453741943",
    "eur": 144.89,
-   "pln": 322.8,
+   "pln": 386.9,
    "eur_amazon": 114.9,
    "pln_amazon": 159.9,
    "pln_allegro": 159.9,
@@ -5810,7 +5811,7 @@
   "dekor|round|sosna-bielona|25|D68": {
    "sku": "5908453741974",
    "eur": 144.89,
-   "pln": 322.8,
+   "pln": 386.9,
    "eur_amazon": 114.9,
    "pln_amazon": 159.9,
    "pln_allegro": 159.9,
@@ -5829,7 +5830,7 @@
   "dekor|round|schwarz|25|D68": {
    "sku": "5908453741936",
    "eur": 144.89,
-   "pln": 322.8,
+   "pln": 386.9,
    "eur_amazon": 114.9,
    "pln_amazon": 159.9,
    "pln_allegro": 159.9,
@@ -5848,7 +5849,7 @@
   "dekor|round|ahorn|25|D80": {
    "sku": "5908453742056",
    "eur": 159.89,
-   "pln": 360.8,
+   "pln": 549.9,
    "eur_amazon": 119.9,
    "pln_amazon": 199.9,
    "pln_allegro": 199.9,
@@ -5867,7 +5868,7 @@
   "dekor|round|buk|25|D80": {
    "sku": "5908453742032",
    "eur": 159.89,
-   "pln": 360.8,
+   "pln": 549.9,
    "eur_amazon": 119.9,
    "pln_amazon": 199.9,
    "pln_allegro": 199.9,
@@ -5886,7 +5887,7 @@
   "dekor|round|hikora|25|D80": {
    "sku": "5908453742063",
    "eur": 159.89,
-   "pln": 360.8,
+   "pln": 549.9,
    "eur_amazon": 119.9,
    "pln_amazon": 199.9,
    "pln_allegro": 199.9,
@@ -5905,7 +5906,7 @@
   "dekor|round|sonoma-eiche|25|D80": {
    "sku": "5908453742025",
    "eur": 159.89,
-   "pln": 360.8,
+   "pln": 549.9,
    "eur_amazon": 119.9,
    "pln_amazon": 199.9,
    "pln_allegro": 199.9,
@@ -5924,7 +5925,7 @@
   "dekor|round|szary|25|D80": {
    "sku": "5908453742018",
    "eur": 159.89,
-   "pln": 360.8,
+   "pln": 549.9,
    "eur_amazon": 119.9,
    "pln_amazon": 199.9,
    "pln_allegro": 199.9,
@@ -5943,7 +5944,7 @@
   "dekor|round|sosna-bielona|25|D80": {
    "sku": "5908453742049",
    "eur": 159.89,
-   "pln": 360.8,
+   "pln": 549.9,
    "eur_amazon": 119.9,
    "pln_amazon": 199.9,
    "pln_allegro": 199.9,
@@ -5962,7 +5963,7 @@
   "dekor|round|schwarz|25|D80": {
    "sku": "5908453742001",
    "eur": 159.89,
-   "pln": 360.8,
+   "pln": 549.9,
    "eur_amazon": 119.9,
    "pln_amazon": 199.9,
    "pln_allegro": 199.9,
@@ -5981,7 +5982,7 @@
   "dekor|round|ahorn|25|D90": {
    "sku": "5908453742124",
    "eur": 169.89,
-   "pln": 402.8,
+   "pln": 466.9,
    "eur_amazon": 129.9,
    "pln_amazon": 244.9,
    "pln_allegro": 244.9,
@@ -6000,7 +6001,7 @@
   "dekor|round|buk|25|D90": {
    "sku": "5908453742100",
    "eur": 169.89,
-   "pln": 402.8,
+   "pln": 466.9,
    "eur_amazon": 129.9,
    "pln_amazon": 244.9,
    "pln_allegro": 244.9,
@@ -6019,7 +6020,7 @@
   "dekor|round|hikora|25|D90": {
    "sku": "5908453742131",
    "eur": 169.89,
-   "pln": 402.8,
+   "pln": 466.9,
    "eur_amazon": 129.9,
    "pln_amazon": 244.9,
    "pln_allegro": 244.9,
@@ -6038,7 +6039,7 @@
   "dekor|round|sonoma-eiche|25|D90": {
    "sku": "5908453742094",
    "eur": 169.89,
-   "pln": 402.8,
+   "pln": 466.9,
    "eur_amazon": 129.9,
    "pln_amazon": 244.9,
    "pln_allegro": 244.9,
@@ -6057,7 +6058,7 @@
   "dekor|round|szary|25|D90": {
    "sku": "5908453742087",
    "eur": 169.89,
-   "pln": 402.8,
+   "pln": 466.9,
    "eur_amazon": 129.9,
    "pln_amazon": 244.9,
    "pln_allegro": 244.9,
@@ -6076,7 +6077,7 @@
   "dekor|round|sosna-bielona|25|D90": {
    "sku": "5908453742117",
    "eur": 169.89,
-   "pln": 402.8,
+   "pln": 466.9,
    "eur_amazon": 129.9,
    "pln_amazon": 244.9,
    "pln_allegro": 244.9,
@@ -6095,7 +6096,7 @@
   "dekor|round|schwarz|25|D90": {
    "sku": "5908453742070",
    "eur": 169.89,
-   "pln": 402.8,
+   "pln": 466.9,
    "eur_amazon": 129.9,
    "pln_amazon": 244.9,
    "pln_allegro": 244.9,
