@@ -10,7 +10,7 @@
  * inklusive ą ę ł ż und Ø × · ab. Wird als Subset eingebettet.
  */
 
-import { PDFDocument, rgb, degrees, LineCapStyle } from 'pdf-lib';
+import { PDFDocument, rgb, degrees, LineCapStyle, Duplex } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 
 const PT = 72 / 25.4;
@@ -28,9 +28,9 @@ const farbe = (hex) => {
 const unesc = (s) => String(s).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 /**
- * @param {string} svg              SVG-Text aus zeichnung()
+ * @param {string|string[]} svg     SVG-Text aus zeichnung(); eine Liste ergibt je Eintrag eine Seite
  * @param {{regular:ArrayBuffer|Uint8Array, bold:ArrayBuffer|Uint8Array}} fonts
- * @param {{titel?:string, autor?:string}} meta
+ * @param {{titel?:string, autor?:string, beidseitig?:boolean}} meta   beidseitig: Druckvorgabe Vorder-/Rueckseite
  * @returns {Promise<Uint8Array>}
  */
 export async function svgZuPdf(svg, fonts, meta = {}) {
@@ -42,8 +42,16 @@ export async function svgZuPdf(svg, fonts, meta = {}) {
   doc.setAuthor(meta.autor || 'Kessler PRO');
   doc.setProducer('kessler-pro konfigurator');
   doc.setCreationDate(new Date());
+  /* Druckvorgabe im PDF: beidseitig, an der kurzen Kante wenden (Querformat, wie ein Buch).
+     Acrobat uebernimmt sie in den Druckdialog; Browser ignorieren sie. */
+  if (meta.beidseitig) doc.catalog.getOrCreateViewerPreferences().setDuplex(Duplex.DuplexFlipShortEdge);
 
-  const page = doc.addPage([BLATT.b * PT, BLATT.h * PT]);
+  for (const seite of Array.isArray(svg) ? svg : [svg]) seiteZeichnen(doc.addPage([BLATT.b * PT, BLATT.h * PT]), seite, fReg, fBold);
+  return doc.save({ useObjectStreams: true });
+}
+
+/** Ein SVG auf eine Seite zeichnen. */
+function seiteZeichnen(page, svg, fReg, fBold) {
   const X = (x) => x * PT, Y = (y) => (BLATT.h - y) * PT;
 
   // Tokenizer: Elemente in Reihenfolge, <g rotate> als Kontext
@@ -145,5 +153,4 @@ export async function svgZuPdf(svg, fonts, meta = {}) {
     }
     if (++i > 20000) break;
   }
-  return doc.save({ useObjectStreams: true });
 }

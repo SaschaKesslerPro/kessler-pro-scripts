@@ -746,7 +746,7 @@ export function zeichnung(k, sprache) {
   s += txt(BLATT.b - BLATT.rand - bw / 2, BLATT.rand + 5.7, badge,
     { size: 2.9, anchor: 'middle', bold: true, fill: prod ? '#ffffff' : F.mass });
   if (prod && k.zeichnungsnummer) {
-    s += txt(BLATT.b - BLATT.rand, BLATT.rand + 10.8, t('entspricht')(k.zeichnungsnummer, k.version),
+    s += txt(BLATT.b - BLATT.rand, BLATT.rand + 10.8, `${t('entspricht')(k.zeichnungsnummer, k.version)} · ${t('karte_hinten')}`,
       { size: 2.4, anchor: 'end', fill: F.grau });
   }
 

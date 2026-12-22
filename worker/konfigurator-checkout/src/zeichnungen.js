@@ -16,6 +16,7 @@
 
 import { konfigAusAttributen, konfigAusRoh, konfigZuZeichnung } from './zeichnung/adapter.js';
 import { zeichnung } from './zeichnung/zeichnung.js';
+import { kontrollkarte } from './zeichnung/kontrollkarte.js';
 import { dxf } from './zeichnung/dxf.js';
 import { svgZuPdf } from './zeichnung/pdf.js';
 import * as I from './zeichnung/i18n.js';
@@ -145,11 +146,16 @@ export async function dateienFuerPosition(best, pos, idx, n, spr, freigabe){
   const kKunde = { ...k, exemplar:'kunde' }, kWerk = { ...k, exemplar:'produktion' };
   const svgKunde = zeichnung(kKunde, spr);
   const svgWerk = zeichnung(kWerk, 'pl');
+  /* Kontrollkarte (Sascha 21.12.2026): steht immer auf der Rueckseite der Zeichnung.
+     Je Platte ein Blatt: vorne Zeichnung, hinten ihre Karte. Darum wiederholt sich die
+     Zeichnung bei mehreren Stueck, sonst laegen zwei Karten auf einem Blatt. */
+  const stueck = Math.max(1, Math.round(+meta.menge) || 1);
+  const blaetter = Array.from({ length: stueck }, (_, i) => [svgWerk, kontrollkarte(kWerk, 'pl', i + 1, stueck)]).flat();
   const F = await schriften();
   const titel = `${meta.bestellnummer} · ${meta.zeichnungsnummer}`;
   const [pdfKunde, pdfWerk] = await Promise.all([
     svgZuPdf(svgKunde, F, { titel: `${titel} · Kundenzeichnung` }),
-    svgZuPdf(svgWerk, F, { titel: `${titel} · Werkstatt` }),
+    svgZuPdf(blaetter, F, { titel: `${titel} · Werkstatt`, beidseitig: true }),
   ]);
   const stamm = `${String(best.name||nummerAus(best)).replace(/[^A-Za-z0-9-]/g,'')}-P${idx}`;
   const dateien = {

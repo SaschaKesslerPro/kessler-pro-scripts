@@ -222,12 +222,14 @@ const STATUS_PL = {
   aenderung: () => 'Klient zgłasza zmianę. <b>Wstrzymać produkcję.</b>',
 };
 const KASTEN = (inhalt) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px"><tr><td style="border:1px solid #1E1E1E;border-radius:8px;padding:16px 16px 8px;font-size:14px;line-height:1.5;color:#1E1E1E">${inhalt}</td></tr></table>`;
-export const KONTROLLE_PL = `<p style="margin:0 0 8px;font-size:16px;line-height:1.3;font-weight:700">Kontrola przed pakowaniem (obowiązkowa)</p>
+/* 21.12.2026: die Kontrollkarte (kontrollkarte.js) haengt als weitere Seite am Werkstatt-PDF. */
+export const KONTROLLE_PL = `<p style="margin:0 0 8px;font-size:16px;line-height:1.3;font-weight:700">Kontrola blatu (obowiązkowa)</p>
 <ol style="margin:0 0 8px;padding-left:20px">
-<li style="margin:0 0 4px">Blat sprawdza druga osoba, a nie ta, która go wykonała.</li>
-<li style="margin:0 0 4px">Sprawdzamy z rysunkiem warsztatowym z załącznika: dekor, grubość, wymiary, narożniki i promienie, otwory i wycięcia, obrzeże, ilość sztuk, akcesoria.</li>
-<li style="margin:0 0 4px">Osoba sprawdzająca podpisuje wydruk rysunku w polu „Kontrola końcowa”: data i podpis.</li>
-<li style="margin:0 0 4px">Dopiero po podpisie pakujemy. Bez kontroli żaden blat nie wychodzi.</li>
+<li style="margin:0 0 4px">Plik „werkstatt” drukujemy dwustronnie (krótka krawędź): z przodu rysunek, z tyłu karta kontroli. Każdy blat ma swoją kartkę.</li>
+<li style="margin:0 0 4px">Po cięciu, po klejeniu krawędzi i przy pakowaniu sprawdzamy, czy blat nie ma rys, pęknięć i odprysków. Każda osoba podpisuje swój krok na karcie.</li>
+<li style="margin:0 0 4px">Przed pakowaniem druga osoba, a nie ta, która wykonała blat, sprawdza go z rysunkiem: dekor, grubość, wymiary, narożniki i promienie, otwory i wycięcia, obrzeże, ilość sztuk, akcesoria. Podpisuje rysunek w polu „Kontrola końcowa”: data i podpis.</li>
+<li style="margin:0 0 4px">Pakowanie: pianka na wszystkich krawędziach i narożnikach. Przy dużym blacie, od 150 cm, zabezpieczenie sprawdza i podpisuje druga osoba.</li>
+<li style="margin:0 0 4px">Wada = stop. Bez wszystkich podpisów żaden blat nie wychodzi.</li>
 </ol>
 <p style="margin:0 0 8px;color:#6D6A63">Dotyczy także ponownej wysyłki po reklamacji: zawsze według tego rysunku.</p>`;
 /** Stueckzahl und Bearbeitung einer Position, kurz fuer den Betreff. */
@@ -237,7 +239,7 @@ const posKurz = (p) => `${(p.menge || 1) > 1 ? p.menge + ' szt. ' : ''}${p.kurz}
 export function internMail(auftrag, urls, was){
   const st = { neu: 'Neue Konfigurator-Bestellung — Zeichnungen erzeugt', freigegeben: 'Kunde hat die Maße BESTÄTIGT', aenderung: 'Kunde meldet eine ÄNDERUNG — Fertigung stoppen', auto: 'Auto-Freigabe nach 72 h ohne Antwort' }[was] || was;
   /* Interne Links mit dem internen Token — der Kundenlink liefert Werkstatt-PDF und DXF nicht */
-  const zeilen = auftrag.positionen.map(p => ZEILE(`Position ${p.idx}`, `${esc(p.titel)}<br><a href="${urls.intern(p.dateien.kunde_pdf)}" style="color:#1E1E1E">Kundenzeichnung (PDF)</a> · <a href="${urls.intern(p.dateien.werkstatt_pdf)}" style="color:#1E1E1E">Werkstatt PL (PDF)</a> · <a href="${urls.intern(p.dateien.dxf)}" style="color:#1E1E1E">DXF</a> · <a href="${urls.intern(p.dateien.svg)}" style="color:#1E1E1E">SVG</a>`)
+  const zeilen = auftrag.positionen.map(p => ZEILE(`Position ${p.idx}`, `${esc(p.titel)}<br><a href="${urls.intern(p.dateien.kunde_pdf)}" style="color:#1E1E1E">Kundenzeichnung (PDF)</a> · <a href="${urls.intern(p.dateien.werkstatt_pdf)}" style="color:#1E1E1E">Werkstatt PL + Kontrollkarte (PDF)</a> · <a href="${urls.intern(p.dateien.dxf)}" style="color:#1E1E1E">DXF</a> · <a href="${urls.intern(p.dateien.svg)}" style="color:#1E1E1E">SVG</a>`)
       /* aeltere Auftraege ohne Bearbeitungsliste: Zeile weglassen statt Falsches behaupten */
       + (Array.isArray(p.bearb) ? ZEILE('Ilość · Obróbka', `<b>${p.menge || 1} szt.</b><br>${p.bearb.length ? p.bearb.map(b => `<b>${esc(b)}</b>`).join('<br>') : 'bez dodatkowej obróbki'}`) : '')).join('')
     + ZEILE('Status', `<b>${esc(auftrag.status)}</b>${auftrag.status==='offen' ? ` · Frist ${fristText(auftrag.frist,'de')}` : ''}${auftrag.freigabe ? ` · ${esc(auftrag.freigabe.name||'')} ${esc(auftrag.freigabe.zeit||'')}` : ''}`, true);
