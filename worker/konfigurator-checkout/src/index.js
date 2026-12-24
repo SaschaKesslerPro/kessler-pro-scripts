@@ -82,7 +82,7 @@ import { freigabeSeite, seiteHtml } from './freigabe.js';
 import { fristText, sendeMail } from './mail.js';
 
 const REPO = 'SaschaKesslerPro/kessler-pro-scripts';
-const MATERIAL = { dekor:'Möbelplatte', mpx:'Multiplex Birke', compact:'Compact / HPL', szwal:'Nähtischplatte' };
+const MATERIAL = { dekor:'Möbelplatte', mpx:'Multiplex Pappel', compact:'Compact / HPL', szwal:'Nähtischplatte' };
 const ABS_NAME = { weiss:'Weiß', popiel:'Asche Grau', dunkelgrau:'Dunkelgrau', schwarz:'Schwarz', gruen:'Grün', rot:'Rot', gelb:'Gelb', blau:'Blau' };
 const KANTE_NAME = { abs:'ABS-Kante 2 mm', nicht:'nicht gefräst', f45:'gefräst 45°', halbrund:'halbrund', roh:'geschliffen', fase:'gefast 45°', schweiz:'Schweizer Kante 30°' };
 const LF_POS = { hr:'hinten rechts', hl:'hinten links', vr:'vorne rechts', vl:'vorne links' };
@@ -691,7 +691,7 @@ function attributeFuer(S, K, c, body, waehrung){
   const f = v => (''+(Math.round(v*10)/10)).replace('.',',');
   const d = K.dims(), a = [];
   const add = (k,v)=>{ if(v!==undefined && v!==null && String(v)!=='') a.push({ key:k, value:sfSicher(String(v)).slice(0,250) }); };
-  add('Material', MATERIAL[S.mat] + (S.mat==='mpx' ? (S.mpxSurface==='hpl' ? (S.hplBeide ? ' + HPL-Laminat beidseitig' : ' + HPL-Laminat') : ' · Birke natur') : ''));
+  add('Material', MATERIAL[S.mat] + (S.mat==='mpx' ? (S.mpxSurface==='hpl' ? (S.hplBeide ? ' + HPL-Laminat beidseitig' : ' + HPL-Laminat') : ' · Pappel natur') : ''));
   add('Dekor', c.dekorName);
   add('Stärke', c.thickName);
   if(S.form==='round') add('Form & Maß', `Rund Ø ${S.D} cm`);

@@ -402,7 +402,7 @@ warenkorbLeerBis = 0;
   const natur = await checkout({ kanal:'eur', konfig:{ ...M, mpxSurface:'natur', dekor:'sperrholz-natur', hplBeide:true } }, env, null);
   const A = 1.37*0.83, d1 = eins.preis - natur.preis, d2 = beide.preis - eins.preis;
   check('HPL beidseitig: zweite Seite kostet so viel wie die erste (36 €/m², auf ,90 gerundet)', Math.abs(d1 - A*36) < 1.01 && Math.abs(d2 - A*36) < 1.01 && d2 > 30, { natur:natur.preis, eins:eins.preis, beide:beide.preis });
-  check('HPL beidseitig: Titel und Material-Attribut', /Multiplex Birke \+ HPL beidseitig/.test(li3.title) && li3.customAttributes.some(a=>a.key==='Material' && /HPL-Laminat beidseitig/.test(a.value)), li3.title);
+  check('HPL beidseitig: Titel und Material-Attribut', /Multiplex Pappel \+ HPL beidseitig/.test(li3.title) && li3.customAttributes.some(a=>a.key==='Material' && /HPL-Laminat beidseitig/.test(a.value)), li3.title);
   check('HPL beidseitig: Rohdaten tragen hplBeide', (()=>{ const t=li3.customAttributes.filter(a=>/^_kfg_konfig_\d$/.test(a.key)).sort((x,y)=>x.key.localeCompare(y.key)).map(a=>a.value).join(''); try{ return JSON.parse(t).hplBeide===true; }catch(e){ return false; } })());
   check('Kennzeichen ohne HPL verworfen: Natur bleibt Natur', !/HPL/.test(letzterAufruf.variables.input.lineItems[0].title), letzterAufruf.variables.input.lineItems[0].title);
   const hik1 = await checkout({ kanal:'eur', konfig:{ ...M, dekor:'hikora' } }, env, null), hik2 = await checkout({ kanal:'eur', konfig:{ ...M, dekor:'hikora', hplBeide:true } }, env, null);

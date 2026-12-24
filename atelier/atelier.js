@@ -22,7 +22,7 @@ const shapes={rect:['Rechteck','<rect x="3" y="6" width="18" height="12" rx="1"/
 /* Die Naehtischplatte stand bis 11.09. nur hinter einem Textlink "Vorlage fuer
    Naehtische" — zu dezent, man sah nicht, dass sie waehlbar ist (Sascha).
    Sie ist im Kern ein eigenes Material und steht jetzt auch als Karte. */
-const materials={dekor:{name:'Möbelplatte',desc:'Beschichtet, mit passender ABS-Kante',image:'buk_28',meta:'18 / 25 / 36 mm'},mpx:{name:'Multiplex Birke',desc:'Sichtbare Furnierlagen, natur oder HPL',image:'mpx_21',meta:'21 / 40 mm'},compact:{name:'Compact / HPL',desc:'Schlanker Vollkern, markante Schnittkante',image:'compact_12',meta:'12 mm'},szwal:{name:'Nähtischplatte',desc:'Mit Ausschnitt für die Maschine und Maßband',image:'szwal_21',meta:'21 mm'}};
+const materials={dekor:{name:'Möbelplatte',desc:'Beschichtet, mit passender ABS-Kante',image:'buk_28',meta:'18 / 25 / 36 mm'},mpx:{name:'Multiplex Pappel',desc:'Sichtbare Furnierlagen, natur oder HPL',image:'mpx_21',meta:'21 / 40 mm'},compact:{name:'Compact / HPL',desc:'Schlanker Vollkern, markante Schnittkante',image:'compact_12',meta:'12 mm'},szwal:{name:'Nähtischplatte',desc:'Mit Ausschnitt für die Maschine und Maßband',image:'szwal_21',meta:'21 mm'}};
 let step=0,api,snapshot,errors=[],timer,started=false,previousKey='',returnFocus=null,editingId=null;
 let cart=[];try{cart=JSON.parse(sessionStorage.getItem('kessler-atelier-cart')||'[]');if(!Array.isArray(cart))cart=[];}catch{}
 cart=cart.map(item=>({...item,quantity:Number.isSafeInteger(item.quantity)&&item.quantity>0?item.quantity:1}));

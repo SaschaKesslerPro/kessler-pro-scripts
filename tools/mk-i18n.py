@@ -69,7 +69,7 @@ T = {
 # Schritt 01
 "Material & Dekor": ["Materiał i dekor", "Material & decor"],
 "Oberfläche": ["Powierzchnia", "Surface"],
-"Birke natur": ["Brzoza natura", "Natural birch"],
+"Pappel natur": ["Topola natura", "Natural poplar"],
 "geschliffen": ["szlifowana", "sanded"],
 "HPL-Laminat": ["Laminat HPL", "HPL laminate"],
 "alle Dekore": ["wszystkie dekory", "all decors"],
@@ -84,9 +84,9 @@ T = {
 "Original-Produktfotos aus dem Kessler-Archiv. Farbige ABS-Kanten sind für 18 und 25 mm verfügbar.":
   ["Oryginalne zdjęcia produktów z archiwum Kessler. Kolorowe obrzeża ABS są dostępne dla 18 i 25 mm.",
    "Original product photos from the Kessler archive. Coloured ABS edges are available for 18 and 25 mm."],
-"Auf Multiplex lässt sich jedes Laminat unserer Möbelplatten-Palette aufkleben, die Kante bleibt sichtbare Birkenschicht.":
-  ["Na sklejkę można nakleić każdy laminat z naszej palety płyt meblowych, krawędź pozostaje widoczną warstwą brzozy.",
-   "Any laminate from our furniture board range can be bonded to plywood; the edge stays visible birch."],
+"Auf Multiplex lässt sich jedes Laminat unserer Möbelplatten-Palette aufkleben, die Kante bleibt sichtbare Pappelschicht.":
+  ["Na sklejkę można nakleić każdy laminat z naszej palety płyt meblowych, krawędź pozostaje widoczną warstwą topoli.",
+   "Any laminate from our furniture board range can be bonded to plywood; the edge stays visible poplar."],
 
 # Schritt 02
 "Form": ["Kształt", "Shape"],
@@ -128,9 +128,9 @@ T = {
 "Rundungsradius der Kante": ["Promień zaokrąglenia krawędzi", "Edge rounding radius"],
 "ABS-Kante 2 mm · R2": ["Obrzeże ABS 2 mm · R2", "ABS edge 2 mm · R2"],
 "serienmäßig": ["w standardzie", "as standard"],
-"Multiplex: sichtbare Birkenschichtkante — leicht gefast ist serienmäßig. 45° gefräst oder halbrund gegen Aufpreis; Seiten auf Wunsch mit ABS oder klarlackiert (Angebot).":
-  ["Sklejka: widoczna warstwowa krawędź brzozy — lekka faza w standardzie. Faza 45° lub półokrągła za dopłatą; boki na życzenie z ABS lub lakierowane bezbarwnie (oferta).",
-   "Plywood: visible layered birch edge — a light chamfer comes as standard. A 45° chamfer or half round costs extra; sides with ABS or clear lacquer on request (quote)."],
+"Multiplex: sichtbare Pappelschichtkante — leicht gefast ist serienmäßig. 45° gefräst oder halbrund gegen Aufpreis; Seiten auf Wunsch mit ABS oder klarlackiert (Angebot).":
+  ["Sklejka: widoczna warstwowa krawędź topoli — lekka faza w standardzie. Faza 45° lub półokrągła za dopłatą; boki na życzenie z ABS lub lakierowane bezbarwnie (oferta).",
+   "Plywood: visible layered poplar edge — a light chamfer comes as standard. A 45° chamfer or half round costs extra; sides with ABS or clear lacquer on request (quote)."],
 "Tipp: Klicke in der 2D-Vorschau direkt auf eine Kante, um sie einzeln zu ändern.":
   ["Wskazówka: kliknij krawędź w podglądzie 2D, aby zmienić ją pojedynczo.",
    "Tip: click an edge directly in the 2D preview to change it on its own."],
@@ -245,7 +245,7 @@ T = {
 "Dekorgleich": ["Zgodny z dekorem", "Matching the decor"],
 "Standard": ["Standard", "Standard"],
 "Möbelplatte": ["Płyta meblowa", "Furniture board"],
-"Multiplex Birke": ["Sklejka brzozowa", "Birch plywood"],
+"Multiplex Pappel": ["Sklejka topolowa", "Poplar plywood"],
 "Compact / HPL": ["Compact / HPL", "Compact / HPL"],
 
 # Kanten

@@ -142,7 +142,7 @@ export const T = {
 /* Codes wie in dist/konfigurator.js (MATERIALS, DEKOR_*, EDGEPROFILES) */
 export const MATERIAL = {
   dekor:   { de: 'Möbelplatte',      pl: 'Płyta meblowa',        en: 'Furniture board' },
-  mpx:     { de: 'Multiplex Birke',  pl: 'Sklejka brzozowa',     en: 'Birch plywood' },
+  mpx:     { de: 'Multiplex Pappel',  pl: 'Sklejka topolowa',     en: 'Poplar plywood' },
   mpx_hpl: { de: 'Multiplex + HPL',  pl: 'Sklejka + HPL',        en: 'Plywood + HPL' },
   mpx_hpl2: { de: 'Multiplex + HPL beidseitig', pl: 'Sklejka + HPL 2-stronnie', en: 'Plywood + HPL both sides' },   /* Kern 1.27.0 */
   compact: { de: 'Compact / HPL',    pl: 'Płyta kompaktowa HPL', en: 'Compact HPL' },
@@ -162,7 +162,7 @@ export const DEKOR = {
   'sonoma-eiche':   { de: 'Eiche Sonoma',         pl: 'Dąb sonoma',         en: 'Sonoma oak' },
   'eiche-artison':  { de: 'Eiche Artison',        pl: 'Dąb artisan',        en: 'Artisan oak' },
   'hikora':         { de: 'Eiche Hickory',        pl: 'Dąb hickory',        en: 'Hickory oak' },
-  'sperrholz-natur':{ de: 'Birke natur',          pl: 'Brzoza naturalna',   en: 'Natural birch' },
+  'sperrholz-natur':{ de: 'Pappel natur',          pl: 'Topola naturalna',   en: 'Natural poplar' },
   'marmor-weiss':   { de: 'Weißer Marmor',        pl: 'Marmur biały',       en: 'White marble' },
   'marmor-schwarz': { de: 'Schwarzer Marmor',     pl: 'Marmur czarny',      en: 'Black marble' },
   'sz-weiss':       { de: 'Weiß',                 pl: 'Biały',              en: 'White' },

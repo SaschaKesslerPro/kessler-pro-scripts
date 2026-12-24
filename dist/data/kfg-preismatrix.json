@@ -49,9 +49,9 @@
     },
     "mpx": {
       "name": {
-        "de": "Multiplex Birke",
-        "pl": "Sklejka brzozowa",
-        "en": "Birch plywood"
+        "de": "Multiplex Pappel",
+        "pl": "Sklejka topolowa",
+        "en": "Poplar plywood"
       },
       "staerken_mm": [
         21,
@@ -59,7 +59,7 @@
       ],
       "oberflaechen": {
         "natur": {
-          "label": "Birke natur",
+          "label": "Pappel natur",
           "satz_zl_m2": {
             "21": 446,
             "40": 515

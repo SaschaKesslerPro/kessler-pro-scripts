@@ -35,8 +35,8 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
     compact: { name:'Compact / HPL', sub:'ab 69 € · 12 mm',
                thick:[['12','12 mm Vollkern']], def:'12',
                dekore:[['weiss','Weiß'],['czarny','Schwarz'],['szary','Grau'],['marmor-weiss','Weißer Marmor'],['marmor-schwarz','Schwarzer Marmor']], hasABS:false },
-    mpx:     { name:'Multiplex Birke', sub:'ab 29,90 € · 21/40 mm · alle Dekore',
-               thick:[['21','21 mm'],['40','40 mm']], def:'21', dekore:[['sperrholz-natur','Birke natur']], hasABS:true },
+    mpx:     { name:'Multiplex Pappel', sub:'ab 29,90 € · 21/40 mm · alle Dekore',
+               thick:[['21','21 mm'],['40','40 mm']], def:'21', dekore:[['sperrholz-natur','Pappel natur']], hasABS:true },
     /* Bis v1.15.0 war die Naehtischplatte eine FORM. Seit v1.16.0 ist sie eine
        eigene Kategorie neben Moebelplatte/Compact/Multiplex (Senior 30.07.). */
     szwal:   { name:'Nähtischplatte', sub:'ab 89 € · 21 mm · 4 Farben',
@@ -290,7 +290,7 @@ function preisKern(S, SHOP, KURVEN, KFG_LANG){
 
   function dekorList(){
     if(S.mat!=='mpx') return MATERIALS[S.mat].dekore;
-    return S.mpxSurface==='hpl'?DEKOR_HPL:[['sperrholz-natur','Birke natur']];
+    return S.mpxSurface==='hpl'?DEKOR_HPL:[['sperrholz-natur','Pappel natur']];
   }
 
   function ensureDekor(){
