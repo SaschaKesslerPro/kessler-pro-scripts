@@ -196,3 +196,12 @@ body.preview_open{overflow:hidden}#atelier.preview_expanded .work_preview{positi
   #atelier .flow_next .primary_button>svg{width:14px;min-width:14px}
 }
 .schweiz_schnitt{margin:16px 0 4px;color:var(--ink)}.schweiz_schnitt svg{display:block;max-width:100%;height:auto}
+/* Hinweis "Naturprodukt Holz": Fragezeichen, darunter eine Sprechblase im Textfluss */
+#atelier .natur_hint{margin-top:8px}
+#atelier .natur_hint[hidden]{display:none}
+#atelier .natur_hint summary{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 18px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;list-style:none}
+#atelier .natur_hint summary::-webkit-details-marker{display:none}
+#atelier .natur_hint summary:hover{background:#f5f5f5}
+#atelier .natur_hint summary>svg{width:20px;height:20px;flex:none}
+#atelier .natur_text{position:relative;margin:8px 0 0;padding:16px;border-radius:8px;background:#f4f4f5;color:#0a0a0a;font-size:14px;line-height:1.55}
+#atelier .natur_text::before{content:"";position:absolute;top:-6px;left:22px;width:12px;height:12px;background:#f4f4f5;transform:rotate(45deg)}

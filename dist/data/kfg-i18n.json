@@ -6,11 +6,13 @@
    "pl",
    "en"
   ],
-  "anzahl": 549,
+  "anzahl": 551,
   "muster": 103,
   "stand": "2026-12-11 Versand AT 49,90/69,90"
  },
  "pl": {
+  "Naturprodukt Holz": "Drewno to produkt naturalny",
+  "Multiplex besteht aus vielen Lagen Pappelfurnier. An der Kante sieht man die inneren Lagen. Kleine Fehlstellen, Äste, feine Risse und Farbunterschiede sind dort typisch und kein Mangel. Das gilt auch für Platten mit HPL, wenn die Kante offen bleibt.": "Sklejka składa się z wielu warstw forniru topolowego. Na krawędzi widać warstwy wewnętrzne. Drobne ubytki, sęki, drobne pęknięcia i różnice w kolorze są tam typowe i nie są wadą. Dotyczy to także płyt z HPL, jeśli krawędź pozostaje odkryta.",
   "Ab Lager": "Z magazynu",
   "Kante & Material im Detail": "Obrzeże i materiał w szczegółach",
   "Vorschaubild": "Podgląd",
@@ -560,6 +562,8 @@
   "Nach Österreich: 69,90 € Versand.": "Do Austrii: 69,90 € za wysyłkę."
  },
  "en": {
+  "Naturprodukt Holz": "Wood is a natural product",
+  "Multiplex besteht aus vielen Lagen Pappelfurnier. An der Kante sieht man die inneren Lagen. Kleine Fehlstellen, Äste, feine Risse und Farbunterschiede sind dort typisch und kein Mangel. Das gilt auch für Platten mit HPL, wenn die Kante offen bleibt.": "Plywood is made of many layers of poplar veneer. The inner layers are visible at the edge. Small voids, knots, fine cracks and colour differences are typical there and not a defect. This also applies to boards with HPL if the edge is left exposed.",
   "Ab Lager": "From stock",
   "Kante & Material im Detail": "Edge & material in detail",
   "Vorschaubild": "Preview image",

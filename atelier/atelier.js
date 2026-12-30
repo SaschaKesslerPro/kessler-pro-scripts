@@ -111,6 +111,7 @@ function boot(){
           <div class="material_choices" id="materialChoices">${Object.entries(materials).map(([k,m])=>`<button class="material_choice" type="button" data-material="${k}" aria-pressed="false"><img src="${assetUrl('kante/'+m.image+'.webp')}" width="104" height="76" alt=""><span><b>${m.name}</b><small>${m.desc}</small></span><span class="selection_check">${check}</span></button>`).join('')}</div>
           <button type="button" class="helper_button" data-dialog="materialDialog">${frage}<span>Welches Material passt?</span>${chevron}</button>
           <div id="sewingNotice" class="info_note" hidden>Maschinen-Ausschnitt und Maßband findest du bei Kanten & Extras.</div>
+          <details class="natur_hint" id="naturHint" hidden><summary>${frage}<span>Naturprodukt Holz</span></summary><p class="natur_text">Multiplex besteht aus vielen Lagen Pappelfurnier. An der Kante sieht man die inneren Lagen. Kleine Fehlstellen, Äste, feine Risse und Farbunterschiede sind dort typisch und kein Mangel. Das gilt auch für Platten mit HPL, wenn die Kante offen bleibt.</p></details>
           <div id="surfaceMount"></div><div class="field_heading"><h3>Oberfläche</h3></div><div id="dekorMount"></div>
           <div class="field_heading"><h3>Plattenstärke</h3></div><div id="thicknessMount"></div>
         </section>
@@ -267,6 +268,8 @@ function sync(){
   document.querySelectorAll('[data-material]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.material===c.mat)));
   document.querySelectorAll('[data-shape]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.shape===c.form));b.disabled=sewing&&b.dataset.shape==='round';});
   $('sewingNotice').hidden=!sewing;
+  /* Offene Holzkante gibt es nur bei Multiplex und der Naehtischplatte (Sascha, 30.12.). */
+  $('naturHint').hidden=!(c.mat==='mpx'||sewing);
   /* Runde Platten durften bis 11.09. gar nichts bekommen. Jetzt fehlen ihnen
      nur die Kuechen-Ausschnitte und der Kabelkanal — Ecken hat eine runde
      Platte ohnehin keine. */
